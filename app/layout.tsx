@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Bebas_Neue, Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { SiteNav } from "@/components/SiteNav";
@@ -49,6 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         {/* skript analytiky existuje jen na Vercelu; mimo něj (lokálně, CI) by vracel 404 */}
         {process.env.VERCEL && <Analytics />}
+        {/* Google Analytics až po souhlasu návštěvníka – viz public/ga-consent.js */}
+        <Script src="/ga-consent.js" data-ga-id="G-C57KBSCNGS" strategy="afterInteractive" />
       </body>
     </html>
   );
