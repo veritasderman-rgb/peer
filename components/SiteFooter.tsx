@@ -43,6 +43,7 @@ export function SiteFooter() {
             <li><a href="https://peer.pirati.cz/hospodarska-strategie/" target="_blank" rel="noreferrer">Strategie na peer.pirati.cz</a></li>
             <li><a href="https://majak.pirati.cz/documents/647/Piratska_Hospodarska_strategie.pdf" target="_blank" rel="noreferrer">Celé PDF (99 stran)</a></li>
             <li><a href="https://www.pirati.cz/" target="_blank" rel="noreferrer">Česká pirátská strana</a></li>
+            <li><a href="#cookies" data-cookie-settings>Nastavení cookies</a></li>
           </ul>
           <p className={styles.note}>
             Hospodářskou strategii 2026–2035 zpracovala Pirátská expertní ekonomická rada (PEER) ve spolupráci s Institutem π
