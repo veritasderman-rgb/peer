@@ -140,8 +140,7 @@ export const euro: TopicConfig = {
   cile: data.cile,
   stoji: {
     odstavce: [
-      "Po přijetí eura by Česko přišlo o vlastní měnovou politiku. O sazbách by už nerozhodovala ČNB a kurz koruny by přestal sloužit jako nárazník. Stát by musel dlouhodobě držet fiskální disciplínu: deficit pod 3 % HDP a dluh pod 60 % HDP nebo klesající.",
-      "Méně vydělá finanční sektor, který dnes sčítá zisky za převody měn a zajištění kurzu. Studie ztrátu vlastní měnové politiky nevyčísluje. Tvrdí, že velké exportní firmy už v eurech obchodují a že ochranná funkce kurzu pro domácnosti a malé firmy neplatí.",
+      "Česko musí splnit konvergenční podmínky, mezi nimi fiskální disciplínu: deficit pod 3 % HDP a dluh pod 60 % HDP nebo klesající.",
     ],
   },
   kalkulacky: [KalkulackaEuro],

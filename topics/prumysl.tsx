@@ -146,10 +146,8 @@ export const prumysl: TopicConfig = {
   cile: data.cile,
   stoji: {
     odstavce: [
-      "Okamžité odpisy krátkodobě sníží výběr daně z příjmů firem. Studie to označuje z velké části za odklad příjmu, který se vrátí. Část výpadku je ale trvalý náklad a studie s ním počítá.",
-      "Přepnutí pobídek na přidanou hodnotu záměrně pošle část velkých objemových investic jinam.",
-      "Podmínka udržení práv k výsledkům může odradit část korporátních vývojových center. Studie to chce vyvážit tím, že Česko bude nejrychlejším a nejpředvídatelnějším místem pro pokročilé podnikání v regionu.",
-      "Studie neslibuje vyšší mzdy příští rok. Chce vytvořit místa, která vyšší mzdy unesou: vývojová pracoviště, vlastní produkty a podíly zaměstnanců na úspěchu firem.",
+      "Okamžité odpisy krátkodobě sníží výběr daně z příjmů firem. Studie to označuje z velké části za odklad příjmu.",
+      "Podmínku udržení práv k výsledkům studie kompenzuje tím, že Česko bude nejrychlejším a nejvíce předvídatelným místem pro pokročilé podnikání v regionu.",
     ],
   },
   kalkulacky: [KalkulackaPenze],

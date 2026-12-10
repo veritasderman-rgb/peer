@@ -71,8 +71,7 @@ export default function OWebuPage() {
         <div className={`card ${styles.rucimeBox}`}>
           <p>
             Každé číslo na webu má pod sebou zdroj ze studie (stranu nebo kapitolu) a <Link href="/strategie">plné znění
-            kapitoly</Link> s rejstříkem zdrojů je o jedno kliknutí dál. Za správnost strategie ručí její autoři. Kde si
-            studie odporuje nebo kde bylo potřeba něco dopočítat, je to u čísla napsané.
+            kapitoly</Link> s rejstříkem zdrojů je o jedno kliknutí dál. Za správnost strategie ručí její autoři.
           </p>
           <p>
             Web spravuje <a href="https://josefpavlovic.cz" target="_blank" rel="noreferrer">Josef Pavlovic</a>, člen PEER.

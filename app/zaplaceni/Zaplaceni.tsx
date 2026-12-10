@@ -7,31 +7,12 @@ type Tema = (typeof z.temata)[number];
 
 const KDO: Record<string, string> = { stát: "Stát", obce: "Obce", firmy: "Firmy", lidé: "Lidé", investoři: "Investoři" };
 
-function Blok({ nadpis, items, prazdne }: { nadpis: string; items: string[]; prazdne: string }) {
-  return (
-    <div className={styles.blok}>
-      <h4>{nadpis}</h4>
-      {items.length ? (
-        <ul>
-          {items.map((t, i) => (
-            <li key={i}>{t}</li>
-          ))}
-        </ul>
-      ) : (
-        <p className="muted">{prazdne}</p>
-      )}
-    </div>
-  );
-}
-
 function TemaKarta({ t }: { t: Tema }) {
   const topic = getTopic(t.slug);
   if (!topic) return null;
   const pocty = [
     [t.zaplati.length, "kdo zaplatí"],
     [t.prinese.length, "co přinese"],
-    [t.neutralni.length, "neutrální"],
-    [t.nevycisleno.length, "nevyčísleno"],
   ] as const;
   return (
     <li className={`card ${styles.tema}`} id={t.slug}>
@@ -49,8 +30,7 @@ function TemaKarta({ t }: { t: Tema }) {
       <div className={styles.bloky}>
         <div className={styles.blok}>
           <h4>Kdo zaplatí</h4>
-          {t.zaplati.length ? (
-            <ul>
+          <ul>
               {t.zaplati.map((p, i) => (
                 <li key={i}>
                   <span className={styles.kdo}>{KDO[p.kdo] ?? p.kdo}</span> {p.co}
@@ -58,14 +38,10 @@ function TemaKarta({ t }: { t: Tema }) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="muted">Studie u tohoto tématu žádné náklady neuvádí.</p>
-          )}
         </div>
         <div className={styles.blok}>
           <h4>Co to přinese</h4>
-          {t.prinese.length ? (
-            <ul>
+          <ul>
               {t.prinese.map((p, i) => (
                 <li key={i}>
                   {p.co}
@@ -73,12 +49,7 @@ function TemaKarta({ t }: { t: Tema }) {
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="muted">Přínos studie nevyčísluje.</p>
-          )}
         </div>
-        <Blok nadpis="Neutrální nebo bez uvedeného nákladu" items={t.neutralni} prazdne="Nic z toho studie neoznačuje za neutrální." />
-        <Blok nadpis="Studie nevyčísluje" items={t.nevycisleno} prazdne="Vše podstatné má číslo." />
       </div>
       <p className={styles.odkaz}>
         <Link href={`/${t.slug}`}>{topic.kratkyNazev}: celé téma</Link> · <Link href={`/${t.slug}#stoji`}>A co to stojí</Link> ·{" "}
@@ -117,10 +88,6 @@ export function ZaplaceniSekce() {
 
       <section className={`wrap ${styles.section} ${styles.last}`} aria-labelledby="zaplaceni-temata">
         <h2 id="zaplaceni-temata">Kdo zaplatí, po tématech</h2>
-        <p className="prose muted">
-          Čísla jsou tak, jak je uvádí studie, nic jsme nedopočítávali. Kde plátce ze studie jen logicky plyne, je to
-          řečeno podmíněně.
-        </p>
         <ol className={styles.temata}>
           {z.temata.map((t) => (
             <TemaKarta key={t.slug} t={t} />

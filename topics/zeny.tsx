@@ -123,8 +123,7 @@ export const zeny: TopicConfig = {
   cile: data.cile,
   stoji: {
     odstavce: [
-      "Strop ceny dětských skupin znamená vyšší příspěvek státu na každé místo. Nižší zdanění malých úvazků znamená menší příjmy z daní. A snížit mzdový rozdíl ve veřejném sektoru na polovinu do roku 2035 vyžaduje peníze v rozpočtech, protože platy žen tam porostou.",
-      "Studie počítá s tím, že se část nákladů vrátí. Jedno místo ve školce stojí asi 95 000 Kč ročně a rozpočtům přinese více než 100 000 Kč na daních a odvodech. Po odečtení nákladů je čistý přínos podle tabulky IDEA CERGE-EI asi 46 600 až 64 300 Kč ročně.",
+      "Jedno místo ve školce stojí asi 95 000 Kč ročně a rozpočtům přinese více než 100 000 Kč na daních a odvodech.",
     ],
   },
   kalkulacky: [KalkulackaSkolka],

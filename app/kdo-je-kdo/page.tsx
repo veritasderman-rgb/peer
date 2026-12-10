@@ -104,7 +104,7 @@ export default function KdoJeKdoPage() {
             Díky tomu je vidět, kdo za čísly a návrhy ručí.
           </p>
           <p>
-            {tym.podpisyPoznamka} Víc je na stránce{" "}
+            Víc je na stránce{" "}
             <Link href="/o-webu">O webu</Link>.
           </p>
         </div>

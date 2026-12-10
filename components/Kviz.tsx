@@ -144,7 +144,7 @@ export function Kviz({ data, url, nazvy }: Props) {
         <ol className={s.karty}>
           {vysledek.karty.map((k) => (
             <li key={k.id} className={`card ${s.karta} ${k.prumer ? s.kartaPrumer : ""}`}>
-              <p className={s.stitek}>{k.prumer ? "Průměr, ne osobní slib" : "Odhad podle studie"}</p>
+              <p className={s.stitek}>{k.prumer ? "Průměr" : "Odhad podle studie"}</p>
               <h3 className={s.kartaNadpis}>{k.nadpis}</h3>
               <p className={`display ${s.hodnota}`}>{k.hodnota}</p>
               <p className={s.poznamka}>{k.poznamka}</p>

@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -13,6 +13,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zeny-1.jpg",
+    svg: "/strategie/grafy/zeny-1.svg",
+    titulek: "Vliv mzdové mezery",
+    data: "Vliv mzdové mezery · Stát · Průměrná mzda · 2025 · Rozdíl v platech · žen a mužů (2024) · Průměrná mzda · ženy* · Litva · 55 677,- Kč · 10% · 52 893 Kč · Česko · 49 215,- Kč · 18,50% · 44 663 Kč · Polsko · 51 815,- Kč · 4% · 50 779 Kč · Rumunsko · 45 171,- Kč · 3,70% · 44 335 Kč · *Přepočet podle průměrné mzdy a rozdílu platů žen a mužů podle Eurostatu",
     sirka: 1136,
     vyska: 406,
     alt: "Tabulka: Vliv mzdové mezery. Průměrná mzda 2025, rozdíl v platech žen a mužů (2024) a průměrná mzda ženy. Litva 55 677 Kč, 10 %, 52 893 Kč. Česko 49 215 Kč, 18,5 %, 44 663 Kč. Polsko 51 815 Kč, 4 %, 50 779 Kč. Rumunsko 45 171 Kč, 3,7 %, 44 335 Kč.",
@@ -24,6 +27,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zeny-2.jpg",
+    svg: "/strategie/grafy/zeny-2.svg",
+    titulek: "Rozdíl mezi mzdami žen a mužů v zemích EU. Estonsko 18,8 %, Česko 18,5 %, průměr EU 11,1 %",
+    data: "Rozdíl mezi mzdami žen a mužů v zemích EU – srovnání · -2 · 0 · 2 · 4 · 6 · 8 · 10 · 12 · 14 · 16 · 18 · 20 · 22 · Estonsko · 18.8 · 18.5 · Rakousko · 17.6 · 16.9 · Finsko · 16.3 · Slovensko · 15.7 · 15.6 · Dánsko · 14.0 · 13.9 · 13.4 · Bulharsko · 12.0 · Kypr · 11.8 · Francie · 11.8 · 11.2 · Nizozemsko · 11.2 · EU · 11.1 · Litva · 10.0 · Irsko · 8.3 · Slovinsko · 8.0 · 7.3 · Portugalsko · 7.0 · Chorvatsko · 6.6 · Itálie · 5.3 · Malta · 4.9 · Polsko · 4.0 · Rumunsko · 3.7 · Belgie · 0.7 · Luxembursko -0.8",
     sirka: 1136,
     vyska: 909,
     alt: "Graf: Rozdíl mezi mzdami žen a mužů v zemích EU. Estonsko 18,8 %, Česko 18,5 %, průměr EU 11,1 %.",
@@ -35,6 +41,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zeny-3.jpg",
+    svg: "/strategie/grafy/zeny-3.svg",
+    titulek: "Rozdíl mezi výdělky žen a mužů ve veřejném a soukromém sektoru v %",
+    data: "Rozdíl mezi výdělky/mzdami žen a mužů v soukromém a veřejném sektoru v % · Zdroj: Evropská komise 2026 · VEŘEJNÝ · SOUKROMÝ · Belgie · -0.5 · 6.1 · Bulharsko · 6.7 · 14.1 · Česko[1] · 17.4 · 19.6 · Dánsko · 10.8 · 13.5 · Německo · 10.5 · 17.9 · Španělsko · 7.1 · 12.2 · Chorvatsko · 3.7 · 12.2 · Itálie · 2.6 · 17.4 · Estonsko · 16.7 · 20.5 · Kypr · -3.5 · 20.8 · Lotyšsko · 10.6 · 16.1 · Litva · 7.0 · 12.9 · Maďarsko · 17.3 · 17.9 · Nizozemsko · 8.8 · 16.5 · Polsko · -1.2 · 11.9 · Portugalsko · 7.4 · 21.8 · Rumunsko · 3.8 · 9.5 · Slovinsko · 13.2 · 9.2 · Slovensko · 14.8 · 17.2 · Finsko · 15.8 · 16.9 · Švédsko · 7.5 · 9.4 · Island · 7.3 · 15.2 · Norsko[1] · 6.7 · 16.0 · Švýcarsko · 13.0 · 16.9",
     sirka: 1136,
     vyska: 1072,
     alt: "Tabulka: Rozdíl mezi výdělky žen a mužů ve veřejném a soukromém sektoru v %. Česko 17,4 % ve veřejném a 19,6 % v soukromém sektoru.",
@@ -58,6 +67,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zeny-4.jpg",
+    svg: "/strategie/grafy/zeny-4.svg",
+    titulek: "Shrnutí výnosů a nákladů veřejných rozpočtů z dodatečného dítěte ve školce",
+    data: "– Výdaje na jedno místo ve školce za rok · 95 032 Kč · + Příjmy z daní a odvodů za rok · na základě modelové situace · na základě reprezentativního vzorku a simulace modelem TaxBen · 137 106 Kč · 121 243 Kč · + Příjmy ve formě uspořených sociálních výdajů za rok · na základě modelové situace · na základě reprezentativního vzorku a simulace modelem TaxBen · 22 230 Kč · 20 390 Kč · = Čisté dopady dodatečně umístěného dítěte ve školce za rok · na základě modelové situace · na základě reprezentativního vzorku a simulace modelem TaxBen · 64 304 Kč · 46 604 Kč · Shrnutí výnosů a nákladů veřejných rozpočtů z dodatečného dítěte ve školce · Zdroj: IDEA CERGE-EI (2024)",
     sirka: 1136,
     vyska: 601,
     alt: "Tabulka: Shrnutí výnosů a nákladů veřejných rozpočtů z dodatečného dítěte ve školce. Výdaje na jedno místo 95 032 Kč za rok, čistý dopad 46 604 až 64 304 Kč ročně.",
@@ -69,6 +81,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zeny-5.jpg",
+    svg: "/strategie/grafy/zeny-5.svg",
+    titulek: "Roční přínos státu na jedno místo v dětské skupině podle zdroje příjmu, celkem více než 100 000 Kč",
+    data: "Zdroj příjmu státu · Roční přínos na 1 místo · Daň z příjmu FO + odvody (matka) · ~58 000 -81000 Kč · Daň z příjmu PO (zisk zaměstnavatele)* · ~54 000 Kč · DPH a spotřební daně · ~12000 -15 000 Kč · Celkem do veřejných rozpočtů · více než 100 000 Kč · 100 000 míst v dětských skupinách · ~10 000 000 000 Kč · Shrnutí výnosů a nákladů veřejných rozpočtů z dodatečného dítěte ve školce · *Stát ročně vybere na dani z příjmů právnických osob 300 miliard korun. To je 100 000 korun na jednoho zaměstnance na plný · úvazek. V rámci výpočtu jsme použili 54 % této hodnoty, tak aby byl odhad přijmů konzistentní s předpoklady výzkumníků · Akademie věd.",
     sirka: 1136,
     vyska: 500,
     alt: "Tabulka: Roční přínos státu na jedno místo v dětské skupině podle zdroje příjmu, celkem více než 100 000 Kč.",

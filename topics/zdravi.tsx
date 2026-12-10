@@ -142,7 +142,7 @@ export const zdravi: TopicConfig = {
         source: "McKinsey Global Institute; Lancet (podle podkladu strategie)",
       },
     ],
-    poznamka: "Většina ztráty není ve stáří, ale v produktivním věku. Na pobytové služby jde ze státního rozpočtu 67 % a z krajských 77 %, obce dávají na terénní a ambulantní služby 49 %. Údaj o poměru 10 : 1 uvádí podklad s odkazem na Lancet, který není mezi číslovanými zdroji kapitoly.",
+    poznamka: "Většina ztráty není ve stáří, ale v produktivním věku. Na pobytové služby jde ze státního rozpočtu 67 % a z krajských 77 %, obce dávají na terénní a ambulantní služby 49 %.",
   },
   opatreniUvod: "Jedenáct provázaných opatření ve čtyřech liniích: prevence, správná péče na správném místě, soběstačnost a podpora pečujících, zdroje a odpovědnost.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
@@ -156,10 +156,9 @@ export const zdravi: TopicConfig = {
   ],
   stoji: {
     odstavce: [
-      "Spotřební daň ze slazených nápojů a vyšší daň z alkoholu zaplatí spotřebitelé. Zdraží se slazené nápoje a část alkoholu, třeba tiché víno. Očekávaný výnos je 10–15 mld. Kč ročně a nejméně 40 % z něj jde do Fondu prevence.",
+      "Spotřební daň ze slazených nápojů a vyšší daň z alkoholu mají vynést 10–15 mld. Kč ročně. Nejméně 40 % výnosu jde do Fondu prevence.",
       "Terénní a odlehčovací služby budou podle odborných odhadů stát v příštích deseti letech 40–50 mld. Kč navíc.",
-      "Přesun péče z lůžek znamená měnit regionální sítě nemocnic. To bude citlivé tam, kde nemocnice patří k místnímu životu. Proto strategie chce, aby domácí a terénní kapacity vznikaly ve stejné době, ne až po zavírání lůžek.",
-      "Pojistné navázané na životní styl je kontroverzní. Strategie ho navrhuje jen pilotně a povinně jen pro ročníky do 40 let, odměňuje chování, ne zdravotní stav, a doprovází ho reforma DPFO.",
+      "Pojistné navázané na životní styl strategie navrhuje pilotně a povinně jen pro ročníky do 40 let, spolu s reformou DPFO.",
     ],
   },
   garant: {

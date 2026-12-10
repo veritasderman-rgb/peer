@@ -4,17 +4,12 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Podklady pro členy a novináře",
-  description: "Argumentář pro kandidáty a mluvčí, podklady pro média a hotové texty a obrázky pro sociální sítě.",
+  description: "Podklady pro média a hotové texty a obrázky pro sociální sítě.",
   alternates: { canonical: "/podklady" },
   robots: { index: false, follow: true },
 };
 
 const PODKLADY = [
-  {
-    href: "/argumentar",
-    nazev: "Argumentář pro kandidáty a mluvčí",
-    popis: "Delší odpovědi na otázky a námitky, s čísly a zdroji. Ke stažení i jako PDF.",
-  },
   {
     href: "/pro-media",
     nazev: "Pro média",

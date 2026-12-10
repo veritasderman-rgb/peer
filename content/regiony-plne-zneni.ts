@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -25,6 +25,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/regiony-1.jpg",
+    svg: "/strategie/grafy/regiony-1.svg",
+    titulek: "Podíl příjmů obcí z místní ekonomické aktivity",
+    data: "Podíl příjmů obcí z místní ekonomické aktivity – srovnání ČR se sousedními · a referenčními zeměmi EU · (2) Druhá ekonomická transformace (2024), (3) Hrot24 (červen 2024) · Země · Podíl příjmů obcí z místní ekonomiky · Dánsko, Švédsko, Finsko, Pobaltí · 45–60 % · Německo, Polsko · přes 30 % · Průměr EU · ~20–25 % · Česko · ~2 %",
     sirka: 1136,
     vyska: 456,
     alt: "Tabulka: Podíl příjmů obcí z místní ekonomické aktivity. Dánsko, Švédsko, Finsko a Pobaltí 45–60 %, Německo a Polsko přes 30 %, průměr EU 20–25 %, Česko asi 2 %.",
@@ -36,6 +39,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/regiony-2.jpg",
+    svg: "/strategie/grafy/regiony-2.svg",
+    titulek: "HDP na obyvatele v krajích ČR v poměru k průměru EU27, v paritě kupní síly, 2002–2022",
+    data: "HDP na obyvatele v poměru k EU27 v krajích ČR · (v paritě kupní síly, v %) · Zdroj: EUROSTAT4 (2026) Gross domestic product (GDP) at current market prices by NUTS 3 regions [datový soubor]. Kód datasetu: nama_10r_3gdp, · jednotka: PPS_HAB_EU27_2020. Dostupné z: https://doi.org/10.2908/NAMA_10R_3GDP · 50 · 55 · 60 · 65 · 70 · 75 · 80 · 85 · 90 · 95 · HDP NA OBYVATELE / EU27 (%) · 2002 · 2004 · 2006 · 2008 · 2010 · 2012 · 2014 · 2016 · 2018 · 2020 · 2022",
     sirka: 1136,
     vyska: 740,
     alt: "Graf: HDP na obyvatele v krajích ČR v poměru k průměru EU27, v paritě kupní síly, 2002–2022.",

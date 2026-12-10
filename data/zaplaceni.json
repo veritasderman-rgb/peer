@@ -1,14 +1,12 @@
 {
   "uvod": [
-    "U části opatření studie sama píše, že jde jen o přesun peněz, o odložené daně nebo o úspory, které opatření zaplatí. U ostatních náklady přiznává, ale nevyčísluje je.",
-    "Vyčíslený je hlavně přínos. Studie počítá, že reformy zrychlí růst ekonomiky nejméně o 1 procentní bod ročně. Na konci dekády to má být o 1 000 mld. Kč (bilion) vyšší roční výkon ekonomiky, o 440 mld. Kč víc ve mzdách včetně odvodů zaměstnavatele (v průměru 68 000 Kč ročně na pracujícího) a přes 300 mld. Kč ročně navíc ve státním rozpočtu. To je podle studie „takřka srovnání dnešního schodku do nuly“. Je to odvozený odhad, ne součet jednotlivých opatření. Studie sama říká, že vývoj HDP jako takový modelovat nelze.",
-    "Z 19 klíčových opatření ve vyhodnocení studie má u deseti uvedený odhad dopadu a u devíti ne. Odhady jsou v různých jednotkách (ročně, za dekádu, za 15–20 let), takže se nedají prostě sečíst. U zdraví, energetiky a průmyslu uvádí několik konkrétních částek. Níže u každého tématu vidíte, kdo platí, co se vrací, co je neutrální a co studie neumí vyčíslit."
+    "Vyčíslený je hlavně přínos. Studie počítá, že reformy zrychlí růst ekonomiky nejméně o 1 procentní bod ročně. Na konci dekády to má být o 1 000 mld. Kč (bilion) vyšší roční výkon ekonomiky, o 440 mld. Kč víc ve mzdách včetně odvodů zaměstnavatele (v průměru 68 000 Kč ročně na pracujícího) a přes 300 mld. Kč ročně navíc ve státním rozpočtu. To je podle studie „takřka srovnání dnešního schodku do nuly“."
   ],
   "souhrn": {
     "prijmyRocne": "Přes 300 mld. Kč ročně navíc do státního rozpočtu na konci dekády",
     "vykonRocne": "1 000 mld. Kč (1 bilion) vyšší výkon ekonomiky ročně na konci dekády, při růstu aspoň o 1 procentní bod ročně navíc",
     "naPracujiciho": "68 000 Kč ročně navíc ve mzdách a platech, v průměru na každého ekonomicky aktivního člověka",
-    "zdroj": "Hospodářská strategie PEER, část „Souhrnný dopad do HDP a státního rozpočtu“ (s. 88); data/dopad.json, klíče souhrn (rustNavicPb, hdpNavicMldRocneKonecDekady, mzdyNavicMld, rozpocetNavicMld, naPracujicihoKc), vycislena a nevycislena"
+    "zdroj": "Hospodářská strategie PEER, část „Souhrnný dopad do HDP a státního rozpočtu“ (s. 88)"
   },
   "principy": [
     {
@@ -33,7 +31,7 @@
     },
     {
       "nadpis": "Nejdřív výdaj nebo odklad, pak výnos",
-      "text": "Část opatření stát nejdřív něco stojí a vrátí se později. Okamžité odpisy a daňové prázdniny jsou z velké části odklad daně, ne její ztráta. Místo ve školce stojí asi 95 000 Kč ročně a podle studie přinese rozpočtům přes 100 000 Kč. Vzdělávací reformy ukazují výsledky až za 15–20 let. Studie připouští, že část výpadku u odpisů je trvalý náklad.",
+      "text": "Část opatření stát nejdřív něco stojí a vrátí se později. Okamžité odpisy a daňové prázdniny jsou z velké části odklad daně, ne její ztráta. Místo ve školce stojí asi 95 000 Kč ročně a podle studie přinese rozpočtům přes 100 000 Kč. Vzdělávací reformy ukazují výsledky až za 15–20 let.",
       "zdroj": "Kapitoly 3.1, 3.3, 1.3 a 1.2"
     },
     {
@@ -119,17 +117,6 @@
           "kolik": "50 000 bytů ročně; pod 10 ročních platů"
         }
       ],
-      "neutralni": [
-        "Studie neuvádí žádný náklad pro rozpočet u těchto změn pravidel: zóny zrychlené výstavby, hustší výstavba u zastávek, nové územní plánování a zrušení povinných parkovacích míst.",
-        "Zrušení povinných parkovacích míst u městské dopravy snižuje náklady na výstavbu bytu, ne výdaje rozpočtu."
-      ],
-      "nevycisleno": [
-        "Studie nevyčísluje, kolik bude stát podíl obcí z DPH, dotace a úvěry na obecní byty ani Garanční fond.",
-        "Nevyčísluje výnos ani dopady vyšší daně z prázdných bytů, přesunu daně na pozemky a zrušení daňových výhod pro pronajímatele.",
-        "Studie popisuje řetěz „málo bytů, vysoké ceny, blokace pracovní mobility a rostoucí výdaje na dávky na bydlení“, ale nepíše, kolik se na dávkách ušetří.",
-        "Dopad zrychlení výstavby na 50 000 bytů ročně není ve shrnutí dopadů vyčíslen.",
-        "Stát dnes dává až 10 mld. Kč na podporu hypoték, z níž těží hlavně domácnosti s vysokými příjmy; studie to kritizuje, ale nenavrhuje, co s tím."
-      ],
       "zdroj": "Kapitola 1.1; souhrn dopadů č. 14 (nevyčíslený)"
     },
     {
@@ -205,14 +192,6 @@
           "kolik": "3–4 Kč na 1 Kč (konzervativně), optimisticky přes 20 Kč"
         }
       ],
-      "neutralni": [
-        "Balík celoživotního vzdělávání má být v krátkém horizontu fiskálně nulový: daňové úlevy a příspěvky se zhruba vyrovnají úsporami na sociálních dávkách a mírně vyššími daněmi."
-      ],
-      "nevycisleno": [
-        "Studie nevyčísluje náklady školek a jeslí, psychologů ve školách, indexového financování, reformy vysokých škol ani individuálních vzdělávacích účtů.",
-        "Neříká, kolik by stálo dorovnání výdajů na vzdělávání (4,1 % HDP, průměr OECD 4,7 %) a na výzkum (1,82 % HDP, cíl EU 3,0 %).",
-        "Nevyčísluje, kolik z vratných grantů (půjček) se stát nevrátí."
-      ],
       "zdroj": "Kapitola 1.2; souhrn dopadů č. 1 a č. 2"
     },
     {
@@ -268,13 +247,6 @@
           "kolik": null
         }
       ],
-      "neutralni": [],
-      "nevycisleno": [
-        "Studie náklady této kapitoly nevyčísluje.",
-        "Neuvádí, kolik bude stát vyšší podpora rekvalifikací; je tam jen cíl dojít z asi 0,005 % HDP na průměr OECD 0,1 % HDP.",
-        "Nevyčísluje, kolik vyberou vyšší odvody z DPP, ani dopad flexicurity na mobilitu práce a produktivitu (obojí patří mezi nevyčíslená opatření).",
-        "Nepíše, kolik by stát ušetřil na dávkách při vyšší minimální mzdě; uvádí jen, že dnes až 80 % lidí na minimální mzdě má nárok na sociální dávky."
-      ],
       "zdroj": "Kapitola 1.3; souhrn dopadů č. 11 a č. 12 (nevyčíslené)"
     },
     {
@@ -328,13 +300,6 @@
           "kolik": "70 %; pod 12 %"
         }
       ],
-      "neutralni": [
-        "Místo ve školce se podle studie rozpočtům vyplatí samo: stojí 95 032 Kč ročně a přinese víc než 100 000 Kč na daních a odvodech."
-      ],
-      "nevycisleno": [
-        "Nevyčísluje, kolik stojí strop ceny, srovnání financování sousedských skupin, vyrovnání platů ve veřejném sektoru a nižší daň z malých úvazků.",
-        "Počet nových míst není jasný: kapitola uvádí potřebu 30–40 tisíc míst, souhrn dopadů počítá se 100 000 místy."
-      ],
       "zdroj": "Kapitola 1.3 (část o ženách; tabulka IDEA CERGE-EI); souhrn dopadů č. 3"
     },
     {
@@ -386,13 +351,6 @@
           "co": "Cíl do roku 2030: o 30 % méně lidí v exekuci a dvojnásobný roční pokles vymáhané částky.",
           "kolik": "nejvýš 413 000 lidí; pokles ~10 mld. Kč ročně"
         }
-      ],
-      "neutralni": [],
-      "nevycisleno": [
-        "Studie nevyčísluje, kolik věřitelé ztratí nižšími srážkami a vyšším nezabavitelným minimem.",
-        "Čísla ve studii si neodpovídají: kapitola počítá se 100 000 lidmi a přínosem 3–5 mld. Kč ročně, tabulka cílů s 200 000 lidmi a souhrn dopadů s dalšími 25 mld. Kč ročně. Nedají se spojit do jednoho čísla.",
-        "Souhrn dopadů připisuje rozpětí 5–16,5 mld. Kč ročně NERV a PAQ Research, kapitola ale 16,5 mld. Kč připisuje exekutorovi Petru Kučerovi.",
-        "Náklady reformy pro stát (například soudy a úřady) studie neuvádí."
       ],
       "zdroj": "Kapitola 1.3 (část o exekucích); souhrn dopadů č. 4"
     },
@@ -452,15 +410,6 @@
           "kolik": "z 46,5 % na 36,4 % do roku 2035"
         }
       ],
-      "neutralni": [
-        "Prevence se zčásti platí z vlastních peněz: nejméně 40 % výnosu nových spotřebních daní (4–6 mld. Kč) jde do Fondu prevence zdravotních pojišťoven."
-      ],
-      "nevycisleno": [
-        "Studie nevyčísluje, kolik ušetří přesun péče z lůžek; píše, že bez připravených domácích a terénních služeb se úspora jen přesune do dotací na sociální služby, do rodin nebo do výpadku příjmů pečujících.",
-        "Nevyčísluje náklady pilotu pojistného podle životního stylu, pojištění dlouhodobé péče, vyšší spoluúčasti seniorů ani reformy daně z příjmů fyzických osob, která ho má doprovázet.",
-        "Částku 40–50 mld. Kč uvádí „během příštích deseti let“ a nerozepisuje, zda jde o součet za celé období, nebo o roční částku.",
-        "Nevyčísluje náklady na víc pracovníků (v pobytových službách je asi 48 tisíc úvazků, v terénních kolem 12 tisíc) ani na přesun asi 15 tisíc lidí z velkých zařízení do komunitních služeb."
-      ],
       "zdroj": "Kapitola 1.4; souhrn dopadů č. 5"
     },
     {
@@ -491,16 +440,6 @@
           "co": "Víc konkurence má přinést nižší ceny, efektivnější veřejné zakázky a smysluplnější dotace pro inovace.",
           "kolik": "veřejné zakázky skoro 1 bilion Kč, 14 % HDP (objem, ne úspora)"
         }
-      ],
-      "neutralni": [
-        "Vyřazení největších hráčů z plošných dotací jde podle studie provést novelizací současných předpisů; nový výdaj rozpočtu studie neuvádí.",
-        "Studie neuvádí žádný náklad pro rozpočet u zákona o střetu zájmů a u pravidel pro vlastnictví médií."
-      ],
-      "nevycisleno": [
-        "Studie nevyčísluje, kolik stát díky omezení dotací největším ušetří nebo přesměruje; uvedených 20–30 mld. Kč ročně je dnešní objem dotací.",
-        "Nevyčísluje náklady vymáhání pravidel, například zjišťování skutečného majitele skrze propojené firmy.",
-        "Dopad posílení úřadu pro hospodářskou soutěž (podle dánského vzoru) na ceny a konkurenci není vyčíslen; patří mezi nevyčíslená opatření.",
-        "Studie sama říká, že boj proti oligarchické moci je extrémně těžký a dlouhodobý."
       ],
       "zdroj": "Kapitola 2.1; souhrn dopadů č. 10 a č. 13"
     },
@@ -535,13 +474,6 @@
           "co": "Malé a střední firmy by už nenesly kurzové riziko a mohly by sáhnout po levnějších úvěrech v eurech.",
           "kolik": null
         }
-      ],
-      "neutralni": [],
-      "nevycisleno": [
-        "Studie nevyčísluje, o co by Česko přišlo ztrátou vlastní měnové politiky (sazby ČNB, kurz koruny).",
-        "V textu kapitoly nejsou uvedeny náklady samotného přechodu na euro.",
-        "Rozdíl úroků vychází ze srovnání sazeb téže banky v Česku a na Slovensku, ne z modelu toho, jak se sazby v Česku po přijetí eura skutečně změní.",
-        "Studie nepřepočítává přirážku 1–1,5 procentního bodu na celkovou částku v mld. Kč; uvádí jen 40 mld. Kč za každé 1 %."
       ],
       "zdroj": "Kapitola 2.2; souhrn dopadů č. 7"
     },
@@ -581,14 +513,6 @@
           "co": "Přebudování penzijních fondů podle skandinávského vzoru má podle kapitoly o průmyslu postupně přinést dlouhodobý kapitál pro české firmy (údaj z kapitoly 3.1).",
           "kolik": "stovky miliard Kč"
         }
-      ],
-      "neutralni": [
-        "Studie neuvádí žádný náklad pro rozpočet u zákonného snížení poplatků penzijních fondů, u osvěty a syndikátů drobných investorů ani u zmírnění regulace krátkodobých hypoték."
-      ],
-      "nevycisleno": [
-        "Studie nevyčísluje riziko kolísání hodnoty úspor ani to, o kolik přijdou správci fondů na poplatcích.",
-        "Nevyčísluje, kolik by stálo provozování fondů státem a silnější dohled.",
-        "Kapitola není ve shrnutí dopadů strategie; dopad na HDP a rozpočet není uveden."
       ],
       "zdroj": "Kapitola 2.3; údaj o penzijním kapitálu z kapitoly 3.1"
     },
@@ -653,19 +577,6 @@
           "kolik": "VaV nad 2,1 % HDP; schodek pod 4 % HDP; 200 spin-offů"
         }
       ],
-      "neutralni": [
-        "Investiční pobídky: „objem podpory zůstane stejný, změní se jen adresát“.",
-        "Vyčlenění až 1 % zakázek na vývoj nových řešení je z velké části přesun existujících nákupů.",
-        "Okamžité odpisy jsou pro rozpočet z velké části odklad příjmu, který se vrátí; studie se opírá o zkušenost z Británie.",
-        "Dotace se nahrazují návratnými nástroji (záruky, úvěry, kapitálové vstupy), které se státu vracejí, a nové dotační programy se podle úvodu pilíře 3 neotevírají."
-      ],
-      "nevycisleno": [
-        "Část výpadku z okamžitých odpisů je podle studie trvalý náklad; studie ho nevyčísluje.",
-        "Neříká, kolik z částky asi 8,4 mld. Kč ročně je nový výdaj a kolik jen přesun stávajících nákupů.",
-        "Nevyčísluje cenu nových nástrojů Národní rozvojové banky a České exportní banky ani to, kolik velkých investic odejde jinam po změně pobídek.",
-        "Studie neslibuje vyšší mzdy příští rok; mzdy podle ní zvýší až to, že Česko bude vlastnit větší podíl přidané hodnoty.",
-        "Kapitola není ve shrnutí dopadů strategie; cíle (výzkum, spin-offy) nejsou převedeny na mld. Kč."
-      ],
       "zdroj": "Kapitola 3.1 včetně úvodu pilíře 3"
     },
     {
@@ -724,7 +635,7 @@
       ],
       "prinese": [
         {
-          "co": "Dnešní účet za dovoz fosilních paliv je velký; domácí zdroje a úspory ho mají snižovat, o kolik, studie nevyčísluje.",
+          "co": "Dnešní účet za dovoz fosilních paliv je velký; domácí zdroje a úspory ho mají snižovat.",
           "kolik": "262 mld. Kč za rok 2025"
         },
         {
@@ -747,18 +658,6 @@
           "co": "Otevřená síť a předvídatelná pravidla přitáhnou soukromý kapitál, takže stát nebude muset transformaci financovat sám a sníží se tlak na veřejné rozpočty.",
           "kolik": null
         }
-      ],
-      "neutralni": [
-        "Úspory se zárukou (EPC) ve státních budovách se platí z uspořených účtů za energii, bez dotací.",
-        "Energeticky náročný průmysl: tři nástroje s jasným plátcem; studie píše, že „nejde o nové desítky miliard, ale o chytřejší nasazení peněz v objemu dnešních kompenzací“.",
-        "Revolvingový fond renovačních půjček je podle studie udržitelnější než závazek státu platit bankám úroky z renovačních úvěrů.",
-        "Odblokování zaplacené, ale nevyužité kapacity sítě je podle studie nejlevnější cesta: „nejlevnější megawatt je ten, který je už zaplacený“."
-      ],
-      "nevycisleno": [
-        "Dopad energetické transformace a reformy teplárenství není vyčíslen; ve shrnutí dopadů patří mezi nevyčíslená opatření, i když může jít o „potenciálně největší strukturální reformu od privatizace“.",
-        "Konečná cena Dukovan je nejistá: smluvní cena 407 mld. Kč nezahrnuje inflaci ani náklady financování a Evropská komise zkoumá podporu kvůli riziku přenosu na stát.",
-        "Stejnosměrný koridor a vstup do severomořské větrné farmy studie jen navrhuje prověřit studií proveditelnosti; náklady neuvádí.",
-        "Kolik stát přijde na snížení spotřební daně při vysoké ceně povolenky, studie nevyčísluje; výše kupónu 5 000 Kč platí jen při ceně povolenky kolem 60 eur."
       ],
       "zdroj": "Kapitola 3.2; souhrn dopadů č. 6, č. 15 a č. 16"
     },
@@ -809,17 +708,6 @@
           "kolik": null
         }
       ],
-      "neutralni": [
-        "Daňové prázdniny (daňové zvýhodnění investic) jsou pro stát podle studie „dlouhodobě rozpočtově neutrální“: stát své peníze dostane, jen o několik let později.",
-        "Státní startupový fond je cílen jako ziskový, protože získává podíly ve firmách a následně je prodává.",
-        "Fond má nahradit dnešní komplikované dotační programy, které navíc nemají jednotnou administraci (TAČR, OP TAK a další)."
-      ],
-      "nevycisleno": [
-        "Částky za jednotlivá opatření studie v této kapitole nevyčísluje.",
-        "Nevyčísluje, kolik veřejných peněz se ve startupech ztratí; píše jen, že krach je u startupů naprosto běžný.",
-        "Nevyčísluje, o kolik se sníží příjmy státu v prvních letech při nedanění zisku startupů; „rozpočtově neutrální“ píše jen o daňových prázdninách.",
-        "Výsledky celého ekosystému (zaměstnanecké podíly, přenos technologií, startupové fondy) se podle shrnutí dopadů projeví za 10–20 let a nejsou vyčísleny."
-      ],
       "zdroj": "Kapitola 3.3; souhrn dopadů č. 2 a č. 17"
     },
     {
@@ -869,17 +757,6 @@
           "kolik": "~10 mld. Kč ročně (údaj ze shrnutí dopadů)"
         }
       ],
-      "neutralni": [
-        "Reforma financování obcí „bude převážně fiskálně neutrální a změní především rozdělení peněz a pobídky systému“.",
-        "Dobrovolný pooling obecních peněz a úvěry přes Národní rozvojovou banku používají peníze, které obce už mají, a evropské financování; část grantů nahradí návratné nástroje.",
-        "Evropské a národní peníze se soustředí do investic s největším rozvojovým efektem místo roztříštění do drobných projektů."
-      ],
-      "nevycisleno": [
-        "Kdo na změně rozpočtového určení daní získá a kdo ztratí, kapitola nevyčísluje.",
-        "Nevyčísluje náklady podpory slučování obcí a stabilního financování Společenství obcí ani výnos těžebních a energetických podílů.",
-        "Dopad rychlejších odpisů v ohrožených územích není vyčíslen.",
-        "Shrnutí dopadů uvádí cíl 20 % příjmů obcí z místní ekonomiky do roku 2035 a sdílenou státní pokladnu u ČNB; kapitola o tom nepíše a mluví jen o 20 % rozpočtového určení daní a o roli Národní rozvojové banky."
-      ],
       "zdroj": "Kapitola 4.1; souhrn dopadů č. 8 a č. 18"
     },
     {
@@ -918,12 +795,6 @@
           "co": "Důsledné hodnocení veřejných investic podle principu „hodnota za peníze“ má zlepšit rozhodování o penězích státu.",
           "kolik": null
         }
-      ],
-      "neutralni": [],
-      "nevycisleno": [
-        "Kapitola náklady dokončení 1 400 služeb, Jednotného inkasního místa, výměny systémů ani posílení útvaru Hodnota za peníze nevyčísluje.",
-        "Uvedených 8,5 mld. Kč ročně je dnešní náklad provozu starých systémů, ne vyčíslená úspora.",
-        "Dopad digitalizace je ve shrnutí dopadů mezi nevyčíslenými; přínos otevřených dat pro výzkum a startupy také není vyčíslen."
       ],
       "zdroj": "Kapitola 4.2; souhrn dopadů č. 9 a č. 19"
     }

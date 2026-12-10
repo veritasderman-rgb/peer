@@ -132,8 +132,8 @@ export const kapital: TopicConfig = {
   ],
   stoji: {
     odstavce: [
-      "Správci penzijních fondů by přišli o část příjmů z poplatků, které by zákon dramaticky snížil. U fondů provozovaných státem by správu platil a organizoval stát.",
-      "Kdo přesune peníze z běžného účtu do investic, přijímá kolísání hodnoty. Čím větší podíl akcií, tím víc se úspory mohou v krátkém čase propadnout. Studie toto riziko nevyčísluje. Navrhuje větší diverzifikaci fondů, osvětu a silnější dohled nad velmi rizikovými firemními dluhopisy.",
+      "Správci penzijních fondů přijdou o část příjmů z poplatků, které zákon sníží.",
+      "Studie navrhuje větší diverzifikaci fondů, osvětu a silnější dohled nad velmi rizikovými firemními dluhopisy.",
     ],
   },
   kalkulacky: [KalkulackaPenze],

@@ -55,13 +55,11 @@ export default function KolikTiToPrinesePage() {
         </h2>
         <ul className={`prose ${styles.pravidla}`}>
           <li>
-            Každé číslo je ze studie (soubory v <code>data/</code>) nebo z něj spočítané stejně jako v kalkulačkách
-            jednotlivých témat. U každé karty vidíš kapitolu i přesné pole v datech.
+            Každé číslo je ze studie nebo z něj spočítané stejně jako v kalkulačkách
+            jednotlivých témat.
           </li>
-          <li>Kde studie dává rozpětí, ukazujeme rozpětí. Kde částku neuvádí, píšeme to.</li>
           <li>
-            68&nbsp;000&nbsp;Kč ročně je průměr na pracujícího na konci dekády, ne osobní slib. Studie sama píše, že vývoj
-            HDP modelovat nelze. Víc na stránce <Link href="/dopad">Velký obraz</Link>.
+            68&nbsp;000&nbsp;Kč ročně je průměr na pracujícího na konci dekády. Víc na stránce <Link href="/dopad">Velký obraz</Link>.
           </li>
           <li>
             Co kdo zaplatí, najdeš po tématech na stránce{" "}

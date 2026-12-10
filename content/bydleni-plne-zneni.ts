@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -17,6 +17,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/bydleni-1.jpg",
+    svg: "/strategie/grafy/bydleni-1.svg",
+    titulek: "Vývoj kupních cen, nabídkových nájmů a průměrných čistých příjmů domácností (index, 2014 = 100)",
+    data: "310 · 290 · 270 · 250 · 230 · 210 · 190 · 170 · 150 · 130 · 110. · 90 · 2015–Q1 · Q3 · 2016–Q1 · Q3 · 2017–Q1 · Q3 · 2018–Q1 · Q3 · 2019–Q1 · Q3 · 2020–Q1 · Q3 · 2021–Q1 · Q3 · 2022–Q1 · Q3 · 2023–Q1 · Q3 · 2024–Q1 · Q3 · 288 · 208 · 182 · Index vývoje realizovaných kupních cen (2014=100) · Index vývoje nabídkových nájmů (2014=100) · Index vývoje průměrného čistého příjmu domácnosti (2014=100) · Vývoj kupních cen, nabídkových nájmů a průměrných čistých příjmů · domácností · Zdroj: ČSÚ",
     sirka: 1136,
     vyska: 858,
     alt: "Graf: Vývoj kupních cen, nabídkových nájmů a průměrných čistých příjmů domácností (index, 2014 = 100). Kupní ceny vyrostly na 288, nabídkové nájmy na 208 a čisté příjmy domácností na 182. Zdroj: ČSÚ.",
@@ -36,6 +39,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/bydleni-2.jpg",
+    svg: "/strategie/grafy/bydleni-2.svg",
+    titulek: "Intenzita bytové výstavby v evropských metropolích, počet dokončených nebo stavěných bytů na 1 000 obyvatel ročně",
+    data: "10 · 8 · 6 · 4 · 2 · 0 · Intenzita bytové výstavby v evropských metropolích · Počet dokončených/stavěných bytů na 1 000 obyvatel (roční průměr) · Cílový stav po stabilizaci trhu (6,5) · 9,2 · 7,3 · 6,2 · 4,8 · 3,4 · Varšava · Kodaň · Vídeň · Bratislava · Praha · V Praze chybí dostatečné tempo výstavby, staví se 2,7× méně než ve Varšavě a téměř 2× méně než ve Vídni. Pro stabilizaci · trhu by Praha potřebovala stavět aspoň 6,5 bytů na 1 000 obyvatel. · Zdroj: Deloitte Property Index, ČSÚ, IPR Praha, Statistika Austria, GUS Polska",
     sirka: 1136,
     vyska: 918,
     alt: "Graf: Intenzita bytové výstavby v evropských metropolích, počet dokončených nebo stavěných bytů na 1 000 obyvatel ročně. Varšava 9,2, Kodaň 7,3, Vídeň 6,2, Bratislava 4,8, Praha 3,4.",
@@ -51,6 +57,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/bydleni-3.jpg",
+    svg: "/strategie/grafy/bydleni-3.svg",
+    titulek: "Potenciál neobydlených bytů",
+    data: "Potenciál neobydlených bytů · 660 000 · ostatní neobydlené byty · rodinné domy, chalupy · 200 000 · v bytových domech · 860 000 · neobydlených bytů v ČR · 77 % · 23 % · Zdroj: Analýza MM4 (2024); Sčítání lidu ČSÚ",
     sirka: 1136,
     vyska: 605,
     alt: "Graf: Potenciál neobydlených bytů. Z 860 000 neobydlených bytů v ČR je 200 000 (23 %) v bytových domech a 660 000 (77 %) jsou ostatní neobydlené byty, rodinné domy a chalupy.",
@@ -62,6 +71,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/bydleni-4.jpg",
+    svg: "/strategie/grafy/bydleni-4.svg",
+    titulek: "Podíl obecních bytů v metropolích",
+    data: "Podíl obecních bytů v metropolích · 50 % · 40 % · 30 % · 20 % · 10 % · 0 % · Vídeň · 25 % · Vídeň + 20 % nezisková družstva · Praha · 5 % · Zatímco ve Vídni město určuje férovou cenu nájmu díky silnému fondu, u nás diktuje ceny pouze trh. · Výsledek? Vídeňský průměrný nájem je v poměru k platům nižší než v Praze. · Zdroj: Deloitte Property Index, ČSÚ, IPR Praha, Statistika Austria, GUS Polska",
     sirka: 1136,
     vyska: 583,
     alt: "Graf: Podíl obecních bytů v metropolích. Vídeň 25 % a dalších 20 % nezisková družstva, Praha 5 %.",

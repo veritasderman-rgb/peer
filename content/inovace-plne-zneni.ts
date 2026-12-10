@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -40,6 +40,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/inovace-1.jpg",
+    svg: "/strategie/grafy/inovace-1.svg",
+    titulek: "Startup and Scaleup Index 2025 podle zemí EU (EU v roce 2020 = 100)",
+    data: "Startup and Scaleup Index 2025 (EU v roce 2020 = 100) · Front-runner · High-performing · Catching-up · Rising · 0 · 50 · 100 · 150 · 200 · Estonsko · Finsko · Nizozemsko · Dánsko · Lucembursko · Irsko · Francie · Belgie · Rakousko · Kypr · Malta · Litva · EU · Portugalsko · Slovinsko · Chorvatsko · Itálie · Polsko · Bulharsko · Slovensko · Rumunsko",
     sirka: 1136,
     vyska: 868,
     alt: "Graf: Startup and Scaleup Index 2025 podle zemí EU (EU v roce 2020 = 100).",

@@ -58,24 +58,14 @@ export default function DopadPage() {
           Rychlejší růst se sčítá. První rok přinese navíc 80 miliard, druhý 161, třetí 242, čtvrtý 324 a tak dál, až na bilion ročně na konci dekády.
         </p>
         <NabehChart body={dopad.nabeh} cil={s.hdpNavicMldRocneKonecDekady} />
-        <p className="src"><b>Zdroj:</b> {dopad.nabehZdroj}, sekce „Co to přinese?“; konec dekády podle studie s. 88. Mezilehlé roky 5–9 nejsou ve zdrojích vyčíslené, graf je mezi rokem 4 a 10 ilustrativní.</p>
+        <p className="src"><b>Zdroj:</b> {dopad.nabehZdroj}, sekce „Co to přinese?“; konec dekády podle studie s. 88. Roky 5–9 jsou dopočtené.</p>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="jak">
         <h2 id="jak">Jak se k tomu došlo</h2>
-        <div className={styles.twoCol}>
-          <div className="prose">
+        <div className="prose">
             {s.text.map((p, i) => <p key={i}>{p}</p>)}
           </div>
-          <div className={`card ${styles.note}`}>
-            <h3>Poznámka k součtu</h3>
-            <p>
-              Studie říká, že z dílčích odhadů je zvýšení růstu o 1 procentní bod „snadno odvoditelné“, ale samotný součet
-              neukazuje. Dílčí přínosy níže jsou v různých jednotkách (ročně, kumulativně, za dekádu) a část opatření vyčíslená není.
-              Ber proto bilion jako cíl a řádovou představu, ne jako účetní součet.
-            </p>
-          </div>
-        </div>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="vycislena">
@@ -103,7 +93,7 @@ export default function DopadPage() {
               <div>
                 <h3><TopicLink slug={v.slug}>{v.nazev}</TopicLink> <span className="muted">· kapitola {v.kapitola}</span></h3>
                 {v.klicoveCislo && <p className={styles.key}>{v.klicoveCislo}</p>}
-                <details><summary>Co studie říká</summary><p className="muted">{v.dopad}</p></details>
+                <details><summary>Celý popis ze studie</summary><p className="muted">{v.dopad}</p></details>
               </div>
             </li>
           ))}

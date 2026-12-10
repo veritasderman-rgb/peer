@@ -81,7 +81,7 @@ Po zpětné vazbě na první verzi:
   a ve 2. osobě, čísla a zdroje zůstaly. Ve scénářích videí postavy nebyly.
 - **Skutečná fotka rady** z peer.pirati.cz na úvodní stránce a na /kdo-je-kdo.
 - **Užší web:** Cesta do 2035 a Jak se to zaplatí jsou sekce stránky Velký obraz (`/dopad#osa`,
-  `/dopad#zaplaceni`), staré adresy přesměrovávají. Argumentář, Pro média a Pro sdílení jsou pod stránkou
+  `/dopad#zaplaceni`), staré adresy přesměrovávají. Pro média a Pro sdílení jsou pod stránkou
   /podklady (odkaz jen v patičce), mimo sitemapu, hledání i vyhledávače (`noindex`).
 
 ## Návrh dalších kroků (potřebuje rozhodnutí lidí)

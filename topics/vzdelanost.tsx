@@ -31,7 +31,7 @@ const proTebe: Record<number, string> = {
   18: "Jako zaměstnanec se budeš moci snáz učit dál i po škole. Dnes vede k certifikátu jen 51,8 % neformálního vzdělávání, v Německu 77,1 %.",
   19: "Dílčí kvalifikaci doložíš mikrocertifikátem. Uznají ho zaměstnavatelé i vysoké školy, takže se kurz nebude ztrácet.",
   20: "Dostaneš vlastní vzdělávací účet. Přispívá na něj stát, zaměstnavatel i ty.",
-  21: "Firma, která platí vzdělávání svých lidí, dostane daňovou úlevu. Zaměstnavatel tak má důvod do tebe investovat. Konkrétní podobu úlevy studie neuvádí.",
+  21: "Firma, která platí vzdělávání svých lidí, dostane daňovou úlevu. Zaměstnavatel tak má důvod do tebe investovat.",
 };
 
 const steps: StoryStep[] = [
@@ -155,10 +155,8 @@ export const vzdelanost: TopicConfig = {
   cile: data.cile.map((c) => ({ cil: c.cil, hodnota: c.hodnota ?? "neuvedeno", jednotka: c.jednotka })),
   stoji: {
     odstavce: [
-      "Školky a vyšší platy učitelů stojí peníze hned. Kapacity pro nejmenší děti, psychologové ve školách, indexové financování i konkurenceschopné platy učitelů a vysokoškolských pedagogů se platí z rozpočtu už v prvních letech.",
-      "Výnosy přijdou za dlouho. Studie čeká vyšší roční HDP o 50 až 100 mld. Kč (řádově 1 %) až po 15 až 20 letech. Krátkodobě počítá s tím, že se úlevy a příspěvky zhruba vyrovnají úsporami na dávkách a vyššími daněmi.",
-      "Vratné granty znamenají dluh pro studenty. Splácet se začne až po dosažení určité úrovně příjmů a vzorem je Švédsko, ale pořád je to půjčka.",
-      "Plošné testování žáků a přijímačky pro všechny vyvolají odpor. Studie je navrhuje, protože bez měření nevíme, kde jsou slabá místa systému.",
+      "Studie čeká vyšší roční HDP o 50 až 100 mld. Kč (řádově 1 %) po 15 až 20 letech. Krátkodobě počítá s tím, že se úlevy a příspěvky zhruba vyrovnají úsporami na dávkách a vyššími daněmi.",
+      "Vratné granty (půjčky) pro studenty VŠ se začnou splácet až po dosažení určité úrovně příjmů. Vzorem je Švédsko.",
     ],
   },
   kalkulacky: [KalkulackaSkolka],
