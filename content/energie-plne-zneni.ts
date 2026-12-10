@@ -13,7 +13,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/energie-1.jpg",
-    svg: "/strategie/grafy/energie-1.svg",
     titulek: "Celková spotřeba energie klesá, spotřeba elektřiny roste",
     data: "Celková spotřeba energie klesá, spotřeba elektřiny roste · Šedé sloupce: spotřeba primární energie ČR (levá osa; ilustrativní trajektorie dle NKEP/SEK). Žluté pásmo: čistá spotřeba elektřiny dle scénářů ČEPS · (pravá osa). · 0 · 250 · 500 · 750 · 1000 · 1250 · 1500 · 1750 · 2000 · 0 · 25 · 50 · 75 · 100 · 125 · 150 · 175 · 200 · 2025 · 2030 · 2035 · 2040 · BEZEMISNÍ · ZDROJE · FOSILNÍ · PALIVA",
     sirka: 1136,
@@ -47,7 +46,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/energie-2.jpg",
-    svg: "/strategie/grafy/energie-2.svg",
     titulek: "Solární tempo",
     data: "Solární tempo: loni jsme zpomalili na 60 % spotřeby · Zdroje: Solární asociace / pv – magazine (přírůstky ČR), Ember a MAVIR (Maďarsko), NKEP (cíl 10,1 GW do 2030). · 0,00 · 0,25 · 0,50 · 0,75 · 1,00 · 1,25 · 1,50 · 1,75 · ø 2023–25 · 0,97 · 1,04 · 0,70 · 1,60",
     sirka: 1136,

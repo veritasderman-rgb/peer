@@ -3,10 +3,16 @@
 .img { display: block; width: 100%; height: auto; }
 .svg { position: absolute; inset: 0; display: none; }
 .svg :global(svg) { display: block; width: 100%; height: 100%; }
-.box[data-vektor] .img { visibility: hidden; }
+/* po výměně za vektor určuje výšku poměr stran SVG; obrázek jde mimo tok, aby rámeček neroztahoval */
+.box[data-vektor] .img { visibility: hidden; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .box[data-vektor] .svg { display: block; }
 .popisek { font-family: var(--f-data); font-size: var(--s-1); font-weight: 700; }
 .data { font-size: var(--s-1); color: var(--muted); }
 .data summary { cursor: pointer; font-family: var(--f-data); width: fit-content; }
 .data p { margin: 0.5rem 0 0; overflow-wrap: anywhere; }
-@media print { .data { display: none; } }
+/* při tisku vždy celý obrázek, i když se vektor ještě nedokreslil */
+@media print {
+  .data { display: none; }
+  .box[data-vektor] .img { visibility: visible; }
+  .box[data-vektor] .svg { display: none; }
+}

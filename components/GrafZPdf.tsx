@@ -6,7 +6,7 @@ import styles from "./GrafZPdf.module.css";
 
 type Props = { src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string };
 
-/* Graf nebo tabulka ze strategie. V HTML je obrázek s popisem (alt), nadpis a rozbalovací textový popis s daty,
+/* Mapa ze strategie (grafy a tabulky kreslí komponenta Graf z dat). V HTML je obrázek s popisem (alt), nadpis a rozbalovací textový popis s daty,
    takže obsah najdou vyhledávače i čtečky. V prohlížeči se obrázek vymění za vektorové SVG vyříznuté z PDF a jeho
    prvky se vykreslují postupně podle toho, jak graf při rolování vjíždí do okna. Bez JS a při omezeném pohybu
    zůstává statický obrázek. */
@@ -55,6 +55,8 @@ export function GrafZPdf({ src, svg, titulek, data, sirka, vyska, alt }: Props) 
             if (!koren) return;
             koren.setAttribute("aria-hidden", "true");
             koren.setAttribute("focusable", "false");
+            const vb = koren.viewBox.baseVal;
+            if (vb && vb.width && vb.height) el.style.aspectRatio = `${vb.width} / ${vb.height}`;
             if (!klid) {
               prvky = Array.from(koren.querySelectorAll<SVGElement>("path, use, rect, image")).filter(
                 (n) => !n.closest("defs, clipPath, mask, symbol"),

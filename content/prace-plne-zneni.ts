@@ -17,7 +17,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/prace-1.jpg",
-    svg: "/strategie/grafy/prace-1.svg",
     titulek: "Srovnání minimálních mezd v zemích střední a východní Evropy, 2026",
     data: "Srovnání minimálních mezd v zemích střední a východní Evropy, 2026 · Německo · 56 800 Kč · Slovinsko · 31 000 Kč · Litva · 28 000 Kč · Polsko · 27 600 Kč · Chorvatsko · 25 500 Kč · Česko · 22 400 Kč · Slovensko · 21 200 Kč · Maďarsko · 20 300 Kč · Zdroj: Eurostat, směnný kurz 24,24 CZK/EUR",
     sirka: 1136,
