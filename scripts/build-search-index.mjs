@@ -191,7 +191,7 @@ for (const t of serazena) {
     } else if (b.typ === "p") akt.casti.push(b.text);
     else if (b.typ === "ul") akt.casti.push(...b.polozky);
     else if (b.typ === "ol") akt.casti.push(...b.polozky.map((p) => `${p.nazev} ${p.text}`));
-    else if (b.typ === "obr") akt.casti.push(b.alt);
+    else if (b.typ === "obr") akt.casti.push(b.titulek, b.alt);
   }
   if (akt.casti.length) useky.push(akt);
   for (const u of useky) {

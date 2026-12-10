@@ -71,7 +71,7 @@ export const oligarchie: TopicConfig = {
         value: g.verejneZakazky.hodnota,
         unit: "% HDP",
         label: "tvoří veřejné zakázky, skoro 1 bilion Kč",
-        source: "Hospodářská strategie PEER, kap. 2.1 (zdroj čísla studie neuvádí).",
+        source: "Hospodářská strategie PEER, kap. 2.1.",
       },
     ],
     poznamka: "Strop se váže na skutečného majitele, který se zjišťuje sledováním propojenosti firem (studie, kap. 2.1).",
@@ -111,7 +111,7 @@ export const oligarchie: TopicConfig = {
         source: "Danish Competition and Consumer Authority (KFST), 2024.",
       },
     ],
-    poznamka: "Dánská reforma soutěžního práva z roku 2024 je pro studii inspirací, ne hotovým návrhem pro Česko.",
+    poznamka: "Dánská reforma soutěžního práva z roku 2024 je pro studii inspirací.",
   },
   opatreniUvod: "Pět opatření: střet zájmů, mediální moc, propojení byznysu a médií, antimonopolní zákony a plošné dotace.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
@@ -121,8 +121,8 @@ export const oligarchie: TopicConfig = {
   ],
   stoji: {
     odstavce: [
-      "Víc zaplatí největší hráči. Přijdou o plošné dotace nebo o jejich velkou část a mohou čelit vyšším pokutám, odprodeji části podniku nebo přísnějšímu posuzování fúzí. Počítejme s tím, že budou klást silný odpor.",
-      "Stát musí tato pravidla umět vymáhat. Strop dotací vyžaduje zjistit skutečného majitele skrze propojenost firem a ÚOHS potřebuje víc pravomocí i kapacit. Studie sama říká, že boj proti oligarchické moci je extrémně těžký a dlouhodobý. Náklady a výši úspor v kapitole nevyčísluje.",
+      "Víc zaplatí největší hráči. Přijdou o plošné dotace nebo o jejich velkou část a mohou čelit vyšším pokutám, odprodeji části podniku nebo přísnějšímu posuzování fúzí.",
+      "Strop dotací vyžaduje zjistit skutečného majitele skrze propojenost firem a ÚOHS potřebuje víc pravomocí i kapacit. Boj proti oligarchické moci je podle studie extrémně těžký a dlouhodobý.",
     ],
   },
   garant: {

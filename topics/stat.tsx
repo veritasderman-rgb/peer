@@ -141,8 +141,7 @@ export const stat: TopicConfig = {
   cile: data.cile.map((c, i) => ({ hodnota: cileStitky[i].hodnota, jednotka: cileStitky[i].jednotka, cil: c.cil })),
   stoji: {
     odstavce: [
-      "Digitalizace stojí peníze a čas. Dokončit cca 1 400 služeb nejde přes noc a kapitola náklady nevyčísluje. Staré systémy, některé z 90. let, a závislost na dodavateli se také nevymění ze dne na den. Posílení analytického útvaru Hodnota za peníze navíc vyžaduje víc pravomocí a lidí.",
-      "Otevřená data vyžadují anonymizaci. Uvolňují se jen data pro statistické a analytické účely, ne data identifikovatelných osob, a jejich příprava je práce. Dnes například zdravotnická data drží Ústav zdravotnických informací a statistiky pod zámkem.",
+      "Otevírají se jen anonymizovaná data pro statistické a analytické účely, ne data identifikovatelných osob.",
     ],
   },
   garant: {

@@ -8,7 +8,7 @@ export type Blok =
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
   /* graf nebo tabulka vyříznutá z PDF strategie */
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export type Mood = "neutral" | "surprised" | "thinking" | "happy" | "sleepy";

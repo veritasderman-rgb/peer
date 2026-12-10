@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -66,6 +66,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/oligarchie-1.jpg",
+    svg: "/strategie/grafy/oligarchie-1.svg",
+    titulek: "Pluralita mediálního trhu v evropských zemích",
+    data: "Pluralita mediálního trhu",
     sirka: 1136,
     vyska: 852,
     alt: "Mapa: Pluralita mediálního trhu v evropských zemích.",

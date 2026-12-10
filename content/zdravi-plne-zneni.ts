@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -45,6 +45,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-1.jpg",
+    svg: "/strategie/grafy/zdravi-1.svg",
+    titulek: "Mezinárodní srovnání zdraví",
+    data: "Mezinárodní srovnání: zdraví · Zdroj: Eurostat, OECD/State of Health in the EU (2023–2025), ÚZIS. · Ukazatel (roky) · Česko · Průměr EU · Nejlepší v EU (Švédsko) · Naděje dožití — muži · 76,9 · 78,7 · — · Naděje dožití — ženy · 82,8 · 84,0 · — · Délka života ve zdraví (HLY) — muži · 61,2 · 63,5 · ~71,0 · Délka života ve zdraví (HLY) — ženy · 62,4 · 64,2 · ~72,7",
     sirka: 1136,
     vyska: 379,
     alt: "Tabulka: Mezinárodní srovnání zdraví. Naděje dožití a délka života ve zdraví v Česku, v průměru EU a ve Švédsku.",
@@ -52,6 +55,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-2.jpg",
+    svg: "/strategie/grafy/zdravi-2.svg",
+    titulek: "Délka života ve zdraví u mužů a žen v Česku (61,2 a 62,4 roku), v průměru EU (63,5 a 64,2) a ve Švédsku (71,0 a 72,7)",
+    data: "Délka života ve zdraví: Česko dlouhodobě stagnuje a zaostává · Zdroj: Eurostat (HLY), roky 2020–2022; hodnoty jsou orientační, srovnání je metodicky citlivé (subjektivní šetření EU – SILC). · 0 · 10 · 20 · 30 · 40 · 50 · 60 · 70 · 80 · 61.2 · 62.4 · 64.2 · 71.0 · 72.7 · 63.5",
     sirka: 1136,
     vyska: 528,
     alt: "Graf: Délka života ve zdraví u mužů a žen v Česku (61,2 a 62,4 roku), v průměru EU (63,5 a 64,2) a ve Švédsku (71,0 a 72,7).",
@@ -59,6 +65,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-3.jpg",
+    svg: "/strategie/grafy/zdravi-3.svg",
+    titulek: "Mezinárodní srovnání struktury financování zdravotnictví, Česko a průměr EU",
+    data: "Mezinárodní srovnání: struktura financování · Zdroj: NERV 2024 (dle Eurostatu). · Ukazatel · Česko · Průměr EU · Podíl veřejných zdrojů na financování · ~85 % · ~81 % · Podíl soukromých zdrojů · 15 % · 18,7 % · Dobrovolné komerční připojištění · 0,7 % · 4,4 % · Podíl nemocniční péče na rozpočtu · 46,5 % · 36,4 %",
     sirka: 1136,
     vyska: 368,
     alt: "Tabulka: Mezinárodní srovnání struktury financování zdravotnictví, Česko a průměr EU.",
@@ -82,6 +91,8 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-4.jpg",
+    titulek: "Základní demografické a socio-ekonomické ukazatele Česka 2012–2025",
+    data: "Základní demografické a socio-ekonomické ukazatele · Pramen: ČSÚ, MPSV; * data ČSÚ (k .. 2026) · UKAZATEL · MĚRNÁ · JEDNOTKA · 2012 · 2013 · 2014 · 2015 · 2016 · 2017 · 2018 · 2019 · 2020 · 2021 · 2022 · 2023 · 2024 · 2025 · Počet obyvatel k 31. 12. · tis. osob · 10 516 · 10 512 10 538 10 554 10 579 · 10 610 10 650 10 694 10 702 · 10 517 10 828 · 10 901 · 10 910 · 10 916 · v tom ve věku 0–14 · tis. osob · 1 560 · 1 577 · 1 601 · 1 624 · 1 647 · 1 671 · 1 693 · 1 710 · 1 720 · 1 694 · 1 751 · 1 728 · 1 691 · 1 647 · v tom ve věku 15–64 · tis. osob · 7 188 · 7 109 · 7 057 · 6 998 · 6 943 · 6 899 · 6 870 · 6 852 · 6 824 · 6 654 · 6 869 · 6 936 · 6 963 · 6 996 · v tom ve věku 65+ · tis. osob · 1 768 · 1 826 · 1 880 · 1 932 · 1 989 · 2 040 · 2 087 · 2 132 · 2 158 · 2 169 · 2 208 · 2 237 · 2 256 · 2 273 · Živě narození · osoby · 108 576 106 751 109 860 110 764 112 663 114 405 114 036 112 231 110 200 111 793 99 834 · 91 149 · 84 311 77 636 · Zemřelí · osoby · 108 189 109 160 105 665 111 173 107 750 111 443 112 920 112 362 129 289 139 891 120 207 112 795 112 211 113 337 · Naděje dožití při narození — muži · roky · 75,0 · 75,2 · 75,8 · 75,8 · 76,2 · 76,0 · 76,1 · 76,3 · 75,3 · 74,1 · 76,2 · 76,9 · 77,2 · 77,5 · Naděje dožití při narození — ženy · roky · 80,9 · 81,1 · 81,7 · 81,5 · 82,1 · 81,9 · 81,9 · 82,1 · 81,4 · 80,5 · 82,0 · 82,8 · 83,1 · 83,2 · Přirozený přírůstek obyvatelstva · osoby · 387 −2 409 · 4 195 · −409 · 4 913 · 2 962 · 1 116 · −131 −19 089 −28 098 −20 373 −21 646 −27 900 −35 701 · Migrační saldo · osoby · 10 293 −1 297 · 21 661 15 977 20 064 28 273 38 629 44 270 26 927 49 969 37 065 94 672 36 845 42 040 · Celkový přírůstek obyvatelstva · osoby · 10 680 −3 706 25 856 15 568 24 997 31 235 39 745 44 139 · 7 838 · 21 871 16 692 73 026 · 8 945 · 6 339 · HDP v běžných cenách* · mil. Kč · 4 118 386 4 169 011 4 377 991 4 651 813 4 843 030 5 179 334 5 475 773 5 888 869 5 828 318 6 307 755 7 049 872 7 659 655 8 058 158 8 556 452 · Růst HDP (běžné ceny) · % · 0,6 · 1,2 · 5,0 · 6,3 · 4,1 · 7,0 · 5,7 · 7,5 · 1,0 · 8,2 · 11,8 · 8,6 · 5,2 · 6,2 · Průměrná míra inflace · % · 3,3 · 1,4 · 0,4 · 0,3 · 0,7 · 2,5 · 2,1 · 2,8 · 3,2 · 3,8 · 15,1 · 10,7 · 2,4 · 2,5 · Průměrný podíl nezaměstnaných osob · % · 6,8 · 7,7 · 7,7 · 6,6 · 5,6 · 4,3 · 3,2 · 2,8 · 3,5 · 3,8 · 3,4 · 3,6 · 3,8 · 4,4 · Osoby ekonomicky aktivní · tis. osob · 5 257 · 5 306 · 5 298 · 5 310 · 5 350 · 5 377 · 5 415 · 5 412 · 5 372 · 5 364 · 5 095 · 5 195 · 5 331 · 5 404",
     sirka: 1136,
     vyska: 726,
     alt: "Tabulka: Základní demografické a socio-ekonomické ukazatele Česka 2012–2025.",
@@ -89,6 +100,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-5.jpg",
+    svg: "/strategie/grafy/zdravi-5.svg",
+    titulek: "Demografický vývoj, počty klientů sociálních služeb dlouhodobé péče (65+ let) a nárůst do roku 2050",
+    data: "Existující 2024 · Celkem · Dodatečné 2040 · Dodatečné 2035 · Dodatečné 2050 · 350 000 · 300 000 · 250 000 · 200 000 · 150 000 · 100 000 · 50 000. · Demografický vývoj – výzva pro budoucnost · Počty klientů sociálních služeb dlouhodobé péče (65+ let) · Nárůst počtu klientů v populaci 65+ let · Zdroj: Výkazy 2024, predikce ČSÚ, vlastní zpracování",
     sirka: 1136,
     vyska: 551,
     alt: "Graf: Demografický vývoj, počty klientů sociálních služeb dlouhodobé péče (65+ let) a nárůst do roku 2050.",
@@ -120,6 +134,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-6.jpg",
+    svg: "/strategie/grafy/zdravi-6.svg",
+    titulek: "Rozdělení financí z rozpočtového určení daní do pobytových a terénních služeb",
+    data: "Rozdělení financí z rozpočtového určení daní do pobytových a terénních služeb: · Státní rozpočet kraji přerozdělovaný · 67 % · 33 % · Krajské rozpočty · 77 % · 23 % · Obecní rozpočty · 51 % · 49 % · Pobytové · Terénní a ambulantní · Zdroj: Zdroj: Klusáček, Jan: Král je nahý. Sociální služby v Česku. Prezentace z diskusního setkání, Praha, 24.6.2026",
     sirka: 1136,
     vyska: 440,
     alt: "Graf: Rozdělení financí z rozpočtového určení daní do pobytových a terénních služeb. Státní rozpočet 67 % a 33 %, krajské rozpočty 77 % a 23 %, obecní rozpočty 51 % a 49 %.",
@@ -155,6 +172,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-7.jpg",
+    svg: "/strategie/grafy/zdravi-7.svg",
+    titulek: "Co je v sázce",
+    data: "Rozdělení financí z rozpočtového určení daní do pobytových a terénních služeb: · Zdroj: McKinsey Global Institute — „Zdraví a ekonomický růst“; Lancet. · Co je v sázce · Česko · Roční ztráta ekonomiky kvůli špatnému zdraví a předčasným úmrtím · ~14 % HDP / ~700 mld Kč · Podíl ztracených zdravých let, který dopadá na produktivní věk · 62 % · Podíl potenciálu zlepšení řešitelný prevencí a životosprávou · 72 % · Potenciál dodatečného HDP do roku 2040 · ~840 mld Kč / +0,7 % · Návratnost investice do zdraví · 1,7 Kč na 1 Kč (MGI); · až 10 : 1 (Lancet)",
     sirka: 1136,
     vyska: 469,
     alt: "Tabulka: Co je v sázce. Roční ztráta ekonomiky kvůli špatnému zdraví asi 14 % HDP (700 mld. Kč), 62 % ztracených zdravých let dopadá na produktivní věk, 72 % potenciálu zlepšení je řešitelných prevencí, potenciál dodatečného HDP do roku 2040 asi 840 mld. Kč.",
@@ -162,6 +182,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-8.jpg",
+    svg: "/strategie/grafy/zdravi-8.svg",
+    titulek: "Kde se v Česku ztrácejí zdravé roky života",
+    data: "Kde se v Česku ztrácejí zdravé roky života · 9 · 20 · 40 · 60 · 80 · 100 · 62 % · 38 % · Většina ztráty není ve stáří: 62 % ztracených let dopadá na lidi v produktivním věku. · Zdroj: McKinsey Global Institute (data – 2017).",
     sirka: 1136,
     vyska: 379,
     alt: "Graf: Kde se v Česku ztrácejí zdravé roky života. 62 % ztracených let dopadá na lidi v produktivním věku.",
@@ -252,6 +275,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-9.jpg",
+    svg: "/strategie/grafy/zdravi-9.svg",
+    titulek: "Finanční podpora sociálních služeb pro lidi se zdravotním znevýhodněním",
+    data: "Finanční podpora sociálních služeb, které využívají lidé se zdravotním · znevýhodněním v Česku · Ambulantní služby · 2,54 mld. · 19 % · Pobytové služby · 8,45 mld. · 62 % · Terénní služby · 2,61 mld. · 19 %",
     sirka: 1136,
     vyska: 605,
     alt: "Graf: Finanční podpora sociálních služeb pro lidi se zdravotním znevýhodněním. Pobytové služby 8,45 mld. Kč (62 %), terénní 2,61 mld. Kč (19 %), ambulantní 2,54 mld. Kč (19 %).",
@@ -284,6 +310,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/zdravi-10.jpg",
+    svg: "/strategie/grafy/zdravi-10.svg",
+    titulek: "Náklady dlouhodobé péče v komunitě",
+    data: "Porovnání nákladů dlouhodobé péče v komunitě v Česku = 0,5% HDP · vs. 1,5 – 2,5% HDP jinde v Evropě: · 0 · 25 · 50 · 75 · 100 · 125 · 150 · !",
     sirka: 1136,
     vyska: 682,
     alt: "Graf: Náklady dlouhodobé péče v komunitě. Česko asi 50 mld. Kč ročně (0,5 % HDP), jinde v Evropě 1,5–2,5 % HDP, což by odpovídalo 150 mld. Kč. Na podporu v komunitě chybí 100 mld. Kč ročně.",

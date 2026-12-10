@@ -35,7 +35,7 @@ function souhrnVety(): string[] {
     `Za deset let to podle strategie znamená na konci dekády o ${nf.format(d.hdpNavicMldRocneKonecDekady)} mld. Kč (bilion) vyšší roční HDP, o ${nf.format(d.mzdyNavicMld)} mld. Kč více na mzdách a odměnách (v superhrubé hodnotě), přes ${nf.format(d.rozpocetNavicMld)} mld. Kč ročně navíc do státního rozpočtu a v průměru ${nf.format(d.naPracujicihoKc)} Kč ročně navíc na ekonomicky aktivního člověka.`,
     `Strategie má ${topics.length} témat ve čtyřech pilířích: lidský potenciál, férový trh a dostupný kapitál, moderní energetika a průmysl, stát jako motor, ne brzda.`,
     `Rada má osm členů (${jmena}); každé téma má svého garanta.`,
-    `Jde o odhad autorů vůči situaci, kdy stát nedělá nic nebo jen velmi málo: studie sama píše, že vývoj HDP nelze přesně modelovat, a druhotné dopady (například vyšší investice firem) nevyčísluje.`,
+    `Jde o odhad autorů vůči situaci, kdy stát nedělá nic nebo jen velmi málo.`,
     `Plné znění je v PDF (${PDF}) a na ${STUDIE_WEB}.`,
   ];
 }
@@ -287,18 +287,8 @@ export default function ProMediaPage() {
           ))}
         </ul>
         <p className="src">
-          <b>Ověřeno:</b> <a href="https://www.pirati.cz/kontakt/" target="_blank" rel="noreferrer">pirati.cz/kontakt</a>;{" "}
-          {media.poznamka}
+          <b>Ověřeno:</b> <a href="https://www.pirati.cz/kontakt/" target="_blank" rel="noreferrer">pirati.cz/kontakt</a>
         </p>
-
-        <div className={`card ${styles.nenalezeno}`}>
-          <h3>Co není zveřejněno</h3>
-          <ul>
-            {media.nenalezeno.map((n, i) => (
-              <li key={i}><Zdroj text={n} /></li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <section className={`wrap ${styles.section} ${styles.last}`} aria-labelledby="citovat-h" id="citovat">

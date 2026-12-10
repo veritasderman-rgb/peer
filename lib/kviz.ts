@@ -295,7 +295,7 @@ export function vyhodnot(odpovedi: Odpovedi, mzda: number, d: KvizData): Vyslede
       hodnota: `${C.podpora.v} % podpory první 2 měsíce`,
       poznamka:
         `Když přijdeš o práci, podpora v nezaměstnanosti zůstane ${C.podpora.v} % v prvních 2 měsících; od pátého měsíce ji dostane jen ten, kdo se rekvalifikuje. ` +
-        "Každý dospělý dostane individuální vzdělávací účet, na který přispívá stát, zaměstnavatel i ty. Kolik peněz na účet přijde, studie neuvádí.",
+        "Každý dospělý dostane individuální vzdělávací účet, na který přispívá stát, zaměstnavatel i ty.",
       zdroj: kap(d, "prace") + " (flexicurity, opatření 1 a 4)",
       pole: [C.podpora.pole, "prace.json › opatreni[1], opatreni[4]"],
       vaha: 3,
@@ -313,7 +313,7 @@ export function vyhodnot(odpovedi: Odpovedi, mzda: number, d: KvizData): Vyslede
       poznamka:
         "Stát zřídí Jednotné inkasní místo pro finanční úřady, sociální zabezpečení a zdravotní pojišťovny" +
         (inkaso?.kolik ? ` a dokončí digitální služby (${inkaso.kolik})` : "") +
-        ". Investici do výzkumu, automatizace a softwaru si odepíšeš celou hned v prvním roce. Kolik to ušetří tobě, studie nevyčísluje.",
+        ". Investici do výzkumu, automatizace a softwaru si odepíšeš celou hned v prvním roce.",
       zdroj: "Studie, kap. 4.2 (stát) a 3.1 (průmysl)",
       pole: [inkaso?.pole, odpisy?.pole].filter((x): x is string => !!x),
       vaha: 3,
@@ -496,7 +496,7 @@ export function vyhodnot(odpovedi: Odpovedi, mzda: number, d: KvizData): Vyslede
       nadpis: "Obec dostane podíl z rozvoje",
       hodnota: "podíl z větru, těžby a nových bytů",
       poznamka:
-        "Obce a dotčené komunity mají dostat přímý výnos z větrných projektů a podíl z těžby a velkých energetických projektů; kolik, studie neuvádí. " +
+        "Obce a dotčené komunity mají dostat přímý výnos z větrných projektů a podíl z těžby a velkých energetických projektů. " +
         `Za každý nový byt dostane obec ${d.t.obecZaByt.v} Kč (u bytu 70 m²) na školy, dopravu a sítě. Jsou to peníze pro obec, ne přímo tobě.`,
       zdroj: `${kap(d, "regiony")}, ${d.kapitoly.energie} (energie) a ${d.kapitoly.bydleni} (bydlení)`,
       pole: [tezba?.pole, vitr?.pole, d.t.obecZaByt.pole].filter((x): x is string => !!x),
@@ -558,7 +558,7 @@ export function vyhodnot(odpovedi: Odpovedi, mzda: number, d: KvizData): Vyslede
     hodnota: `${kc(D.naPracujiciho.v)} ročně`,
     poznamka:
       (duchod ? "Týká se pracujících, ne přímo důchodců. " : "") +
-      `Průměr na každého ekonomicky aktivního člověka na konci dekády, ne osobní slib. Studie počítá s růstem aspoň o ${D.rustNavic.v} procentní bod ročně navíc a z něj odvozuje ${nf.format(D.mzdyNavic.v)} mld. Kč víc ve mzdách ` +
+      `Průměr na každého ekonomicky aktivního člověka na konci dekády. Studie počítá s růstem aspoň o ${D.rustNavic.v} procentní bod ročně navíc a z něj odvozuje ${nf.format(D.mzdyNavic.v)} mld. Kč víc ve mzdách ` +
       `včetně odvodů zaměstnavatele (podíl mezd ${D.podilMezd.v} % HDP), tedy ne čistého na výplatě. Sama píše, že vývoj HDP modelovat nelze.`,
     zdroj: "Studie, Souhrnný dopad do HDP a státního rozpočtu (s. 88)",
     pole: [D.naPracujiciho.pole, D.mzdyNavic.pole, D.podilMezd.pole, D.rustNavic.pole],

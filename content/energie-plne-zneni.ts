@@ -2,7 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
-  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
+  | { typ: "obr"; src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -13,6 +13,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/energie-1.jpg",
+    svg: "/strategie/grafy/energie-1.svg",
+    titulek: "Celková spotřeba energie klesá, spotřeba elektřiny roste",
+    data: "Celková spotřeba energie klesá, spotřeba elektřiny roste · Šedé sloupce: spotřeba primární energie ČR (levá osa; ilustrativní trajektorie dle NKEP/SEK). Žluté pásmo: čistá spotřeba elektřiny dle scénářů ČEPS · (pravá osa). · 0 · 250 · 500 · 750 · 1000 · 1250 · 1500 · 1750 · 2000 · 0 · 25 · 50 · 75 · 100 · 125 · 150 · 175 · 200 · 2025 · 2030 · 2035 · 2040 · BEZEMISNÍ · ZDROJE · FOSILNÍ · PALIVA",
     sirka: 1136,
     vyska: 566,
     alt: "Graf: Celková spotřeba energie klesá, spotřeba elektřiny roste. Výhled 2025–2040: energie celkem −31 %, elektřina +40 až +55 %.",
@@ -44,6 +47,9 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/energie-2.jpg",
+    svg: "/strategie/grafy/energie-2.svg",
+    titulek: "Solární tempo",
+    data: "Solární tempo: loni jsme zpomalili na 60 % spotřeby · Zdroje: Solární asociace / pv – magazine (přírůstky ČR), Ember a MAVIR (Maďarsko), NKEP (cíl 10,1 GW do 2030). · 0,00 · 0,25 · 0,50 · 0,75 · 1,00 · 1,25 · 1,50 · 1,75 · ø 2023–25 · 0,97 · 1,04 · 0,70 · 1,60",
     sirka: 1136,
     vyska: 500,
     alt: "Graf: Solární tempo. Nový solární výkon v ČR: 0,97 GW v roce 2023, 1,04 GW v roce 2024 a 0,70 GW v roce 2025; Maďarsko průměrně 1,60 GW ročně. Potřebné tempo pro cíl 2030 je asi 1,2 GW ročně.",

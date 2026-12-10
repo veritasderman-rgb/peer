@@ -123,7 +123,7 @@ export const bydleni: TopicConfig = {
   stoji: {
     odstavce: [
       "Víc zaplatí ti, kdo byty drží prázdné nebo je mají jako investici: vyšší daň z prázdných bytů a pozemků, konec daňového osvobození při prodeji investičního bytu a omezení uznatelných nákladů pronajímatelů.",
-      "Stát zaplatí podíl obcím z DPH ze stavebních prací, dotace a úvěry na obecní byty a Garanční fond. Studie tyto náklady v kapitole o bydlení nevyčísluje, počítá s tím, že se vrátí ve vyšší mobilitě práce a nižších výdajích na dávky na bydlení.",
+      "Stát zaplatí podíl obcím z DPH ze stavebních prací, dotace a úvěry na obecní byty a Garanční fond.",
     ],
   },
   kalkulacky: [KalkulackaByt, KalkulackaObec],

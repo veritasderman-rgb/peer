@@ -14,7 +14,6 @@
     "check:links": "node scripts/check-links.mjs --allow-list scripts/link-allow.txt",
     "media:upload": "node scripts/upload-media.mjs",
     "garanti:export": "node scripts/export-garanti.mjs",
-    "argumentar:pdf": "node scripts/export-argumentar.mjs",
     "search:index": "node scripts/build-search-index.mjs"
   },
   "dependencies": {

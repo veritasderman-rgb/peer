@@ -42,14 +42,7 @@ export default function MojeObecPage() {
         <div className={styles.twoCol}>
           <div className="prose">
             <p>
-              Studie má po krajích jen málo: u exekucí ukazuje mapu bez čísel (jen průměr ČR 6,4 %, s. 31) a u HDP graf bez
-              hodnot (s. 77). Textem jmenuje jen Karlovarský, Ústecký a Liberecký kraj jako kraje s nejvíc lidmi v exekuci a Ústecký a Karlovarský kraj jako ty, které ekonomicky zaostávají. Praha a Jihomoravský kraj podle ní patří
-              k hlavním motorům růstu.
-            </p>
-            <p>
-              Proto jsou všechna čísla na této stránce <b>aktuální data zdroje, ne ze studie</b>. Vzali jsme je z veřejných zdrojů
-              (u exekucí a HDP stejných, jaké cituje studie) a u každé metriky je uvedené, odkud a k jakému datu. Jsou to
-              data za všech čtrnáct krajů, nic není dopočítané ani odhadnuté.
+              Čísla na této stránce jsou z veřejných zdrojů. U každé metriky je uvedené, odkud a k jakému datu.
             </p>
           </div>
           <ul className={`card ${styles.zdroje}`}>

@@ -10,7 +10,7 @@ const STATIC = [
   "/co-si-o-tom-myslime", "/co-si-o-tom-myslime/dan-ktera-minula-cil",
 ];
 /* podklady pro členy a novináře: fungují, ale nejsou v sitemapě ani ve vyhledávačích (noindex) */
-const INTERNI = ["/podklady", "/argumentar", "/pro-media", "/pro-sdileni"];
+const INTERNI = ["/podklady", "/pro-media", "/pro-sdileni"];
 const SLUGS = [
   "bydleni", "vzdelanost", "prace", "zeny", "exekuce", "zdravi", "oligarchie",
   "euro", "kapital", "prumysl", "energie", "inovace", "regiony", "stat",

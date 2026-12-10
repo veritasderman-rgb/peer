@@ -133,8 +133,8 @@ export const regiony: TopicConfig = {
   cile: data.cile.map((c, i) => ({ hodnota: cileStitky[i].hodnota, jednotka: cileStitky[i].jednotka, cil: c.cil })),
   stoji: {
     odstavce: [
-      "Slučování obcí naráží na místní identitu. Studie ji sama označuje za hodnotu a slučování má být dobrovolné, s finanční podporou. Jednotlivá sídla si mají zachovat místní zastoupení i garantovanou část rozpočtu. Lidé se přesto mohou bát, že jejich obec ztratí vlastní hlas.",
-      "Přesun části rozpočtového určení daní znamená, že se peníze rozdělí jinak. Reforma má být převážně fiskálně neutrální. Když někdo dostane víc, jiný dostane méně, proto zůstává solidární složka pro sociálně znevýhodněné obce. Kdo na změně získá a kdo ztratí, kapitola nevyčísluje.",
+      "Slučování obcí má být dobrovolné a s finanční podporou. Nesmí znamenat zánik místní identity: jednotlivá sídla si mohou zachovat místní zastoupení i garantovanou část rozpočtu.",
+      "Reforma rozpočtového určení daní bude převážně fiskálně neutrální. Zůstává solidární složka pro sociálně znevýhodněné obce.",
     ],
   },
   kalkulacky: [KalkulackaObec],

@@ -9,7 +9,7 @@ import { expect, test } from "@playwright/test";
 const PAGES = [
   "/", "/bydleni", "/zdravi", "/dopad",
   "/kolik-ti-to-prinese", "/moje-obec", "/kdo-je-kdo", "/videa",
-  "/pribeh", "/hledat?q=hypoteka", "/argumentar",
+  "/pribeh", "/hledat?q=hypoteka",
 ];
 const SCHEMES = ["light", "dark"] as const;
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];

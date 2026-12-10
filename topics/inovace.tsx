@@ -69,7 +69,7 @@ export const inovace: TopicConfig = {
     unit: data.hook.jednotka,
     label: "Česko",
     lede: "Izrael jich má 410, Rakousko dvakrát tolik než my a předběhlo nás i Maďarsko.",
-    source: "Text kapitoly 3.3, studie s. 73. Původní zdroj údajů studie neuvádí.",
+    source: "Text kapitoly 3.3, studie s. 73.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom ve světě",
@@ -83,7 +83,7 @@ export const inovace: TopicConfig = {
           { label: "Rakousko", value: 262, note: "dopočet: dvojnásobek české hodnoty" },
           { label: "Česko", value: 131, highlight: true },
         ],
-        source: "Studie s. 73 uvádí jen „Rakousko má dvojnásobek“. Hodnota 262 je dopočet (2 × 131), ne údaj ze studie. Zdroj čísel studie neuvádí.",
+        source: "Studie, s. 73. Rakousko: dvojnásobek české hodnoty (2 × 131).",
       },
       {
         typ: "bar",
@@ -123,7 +123,7 @@ export const inovace: TopicConfig = {
         left: { label: "Zahraniční firmy v Česku posílají do svých zemí", value: "několik set mld. Kč" },
         right: { label: "České firmy v zahraničí posílají sem", value: "jednotky mld. Kč" },
         diff: "Odtok je mnohonásobně větší než přítok",
-        source: "Text kapitoly 3.3 uvádí řádové odhady, přesná čísla ne. Zdroj studie neuvádí.",
+        source: "Text kapitoly 3.3, řádové odhady.",
       },
     ],
   },
@@ -148,9 +148,7 @@ export const inovace: TopicConfig = {
   ],
   stoji: {
     odstavce: [
-      "Státní startupový fond znamená riziko ztrát z veřejných peněz. Studie počítá s tím, že fondy budou ziskové, protože podíly ve firmách prodají. Zároveň ale píše, že je u startupů naprosto běžné, že záměr nevyjde a firma zkrachuje.",
-      "Daňové prázdniny a nedanění zisku v prvních letech startupu odkládají příjmy státu. Studie je označuje za dlouhodobě rozpočtově neutrální, protože stát své peníze dostane o několik let později. Do té doby ale chybí v rozpočtu.",
-      "Lákání zahraničních talentů je citlivé téma. Studie navrhuje trvalé nebo dlouhodobé právo pobytu a jednodušší integraci pro poměrně malé počty lidí. Někdo to uvítá, jiný se bude ptát, proč zrovna jim. Částky za jednotlivá opatření studie v této kapitole nevyčísluje.",
+      "Daňové prázdniny a nedanění zisku v prvních letech startupu jsou podle studie dlouhodobě rozpočtově neutrální: stát své peníze dostane, jen o několik let později.",
     ],
   },
   garant: {
