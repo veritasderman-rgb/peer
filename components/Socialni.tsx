@@ -1,7 +1,8 @@
 import { najdiClena, odkazyClena } from "@/lib/tym";
 import styles from "./Socialni.module.css";
 
-/* Ikony sítí u člena PEER. Když člověk žádný ověřený profil nemá, nevykreslí se nic. */
+/* Odkazy člena PEER: každý má viditelný textový popisek (Web, LinkedIn, …), známé sítě navíc ikonu.
+   Když člověk žádný ověřený profil nemá, nevykreslí se nic. */
 const IKONY: Record<string, React.ReactNode> = {
   web: (
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
@@ -33,8 +34,8 @@ export function Socialni({ jmeno, compact = false }: { jmeno: string; compact?: 
       {odkazy.map((o) => (
         <li key={o.klic}>
           <a className={styles.link} href={o.url} target="_blank" rel="noreferrer me" title={`${jmeno}: ${o.label}`}>
-            <span className={styles.ikona}>{IKONY[o.klic]}</span>
-            <span className={compact ? "sr-only" : undefined}>{o.label}</span>
+            {IKONY[o.klic] && <span className={styles.ikona}>{IKONY[o.klic]}</span>}
+            <span>{o.label}</span>
           </a>
         </li>
       ))}

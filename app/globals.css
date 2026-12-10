@@ -1,8 +1,7 @@
-/* Design tokens podle webu PEER (peer.pirati.cz), který stojí na styleguide.pirati.cz:
-   bílý papír, černé pásy přes celou šířku, bílé karty s tenkým obrysem místo stínu, ostré rohy u karet,
-   tlačítka jako černé „pilulky“ v Roboto Condensed verzálkami, nadpisy Bebas Neue.
-   Akcent je fialová z loga PEER (#cf7bcc); jako barva textu na bílé její tmavší odstín #783777 (8:1, 4,5:1 i na ztlumených kartách).
-   Velké nadpisy v černých pásech mají přechod fialová → žlutá jako na peer.pirati.cz (.gradient).
+/* Design tokens podle pirati.cz (styleguide.pirati.cz): bílý papír, černé pásy přes celou šířku
+   s velkými bílými nadpisy v Bebas Neue, bílé karty s tenkým obrysem, tlačítka jako černé nebo bílé
+   „pilulky“ v Roboto Condensed verzálkami. Barvy: černá, bílá, šedé a pirátská žlutá #fec934 jako jediný akcent.
+   Token --river (historický název) je barva odkazů, velkých čísel a výplní grafů: černá na bílé, žlutá v černém pásu.
    Fonty dodává next/font v layout.tsx jako --font-bebas, --font-roboto, --font-roboto-condensed. */
 :root {
   --paper: #ffffff;
@@ -11,10 +10,8 @@
   --muted: #4c4c4c;
   --line: #dcdcdc;
   --line-strong: #adadad;
-  --river: #783777;
-  --river-soft: #f6e9f5;
-  --peer-violet: #cf7bcc;
-  --peer-yellow: #fdc801;
+  --river: #000000;
+  --river-soft: #f3f3f3;
   --sun: #fec934;
   --sun-ink: #000000;
   --alert: #cc0b4d; /* tmavší odstín brand růžové: text min. 4,5:1 i na --alert-soft a --river-soft */
@@ -78,28 +75,14 @@ p { margin: 0; }
 
 .wrap { max-width: var(--maxw); margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .prose { max-width: var(--prose); }
-.eyebrow { font-family: var(--f-data); font-size: var(--s-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--river); font-weight: 700; }
+.eyebrow { font-family: var(--f-data); font-size: var(--s-1); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .muted { color: var(--muted); }
 .num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
 .display { font-family: var(--f-display); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; }
 .sun { background: var(--sun); color: var(--sun-ink); }
 mark { background: var(--sun); color: var(--sun-ink); padding: 0 0.2em; }
 
-/* nadpis s přechodem fialová → žlutá (hlavní titulek na peer.pirati.cz); jen na černém pásu,
-   na bílé by žlutý konec neměl kontrast */
-.gradient {
-  background: linear-gradient(to right, var(--peer-violet), var(--peer-yellow));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--peer-yellow); /* záloha bez background-clip */
-  /* přechod se kreslí jen do rámečku písma; Bebas má háčky a čárky nad ním, tak rámeček nahoru zvětšíme */
-  padding-top: 0.14em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
-/* černý pás přes celou šířku stránky (PEER). Uvnitř se tokeny přepnou na tmavou sadu,
+/* černý pás přes celou šířku stránky (pirati.cz). Uvnitř se tokeny přepnou na tmavou sadu,
    takže tlačítka, karty i odkazy v něm vypadají správně bez vlastních pravidel. */
 .band-dark {
   --ink: #ffffff;
@@ -108,8 +91,8 @@ mark { background: var(--sun); color: var(--sun-ink); padding: 0 0.2em; }
   --muted: #c4c4c4;
   --line: #333333;
   --line-strong: #666666;
-  --river: var(--peer-violet);
-  --river-soft: #3a2438;
+  --river: var(--sun);
+  --river-soft: #262626;
   --alert: #f1ae7b;
   --alert-soft: #3a2418;
   --focus: var(--sun);
@@ -118,7 +101,7 @@ mark { background: var(--sun); color: var(--sun-ink); padding: 0 0.2em; }
   color: var(--ink);
 }
 
-/* tlačítko jako na peer.pirati.cz: pilulka, Roboto Condensed, verzálky */
+/* tlačítko jako na pirati.cz: pilulka, Roboto Condensed, verzálky */
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;
   font-family: var(--f-data); font-weight: 700; font-size: 1rem; line-height: 1.25;

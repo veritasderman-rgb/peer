@@ -395,7 +395,7 @@
           "otazka": "Digitalizace se slibuje dvacet let. Proč by to teď šlo?",
           "odpoved": [
             "Studie sama uznává, že to jde pomalu. Podle auditu NKÚ z roku 2026 je z téměř 9 000 státních služeb plně zdigitalizováno jen 18 %, asi 30 % je hybridních a více než polovina zůstává jen papírová. Česko je v digitalizaci zhruba uprostřed EU (13.–14. místo z 27) a zákon o právu na digitální službu platí, ale jeho naplňování zaostává.",
-            "Co se má dělat jinak: nedigitalizovat vše, ale včas dokončit asi 1 400 plánovaných služeb, kde to dává smysl; zřídit Jednotné inkasní místo pro finanční úřady, sociální zabezpečení a zdravotní pojišťovny; omezit závislost na dodavatelích starých systémů (53 % z nich vzniklo bez veřejné soutěže, provoz stojí 8,5 mld. Kč ročně, softwarové nástroje SZIF stály 2,1 mld. Kč za 4 roky proti 100–120 mil. Kč v komerční sféře); ukotvit v zákoně analytický útvar Hodnota za peníze, který revidují větší veřejné investice (na Slovensku od 40 mil. EUR); otevřít anonymizovaná data výzkumu a startupům.",
+            "Co se má dělat jinak: nedigitalizovat vše, ale včas dokončit asi 1 400 plánovaných služeb, kde to má smysl; zřídit Jednotné inkasní místo pro finanční úřady, sociální zabezpečení a zdravotní pojišťovny; omezit závislost na dodavatelích starých systémů (53 % z nich vzniklo bez veřejné soutěže, provoz stojí 8,5 mld. Kč ročně, softwarové nástroje SZIF stály 2,1 mld. Kč za 4 roky proti 100–120 mil. Kč v komerční sféře); ukotvit v zákoně analytický útvar Hodnota za peníze, který revidují větší veřejné investice (na Slovensku od 40 mil. EUR); otevřít anonymizovaná data výzkumu a startupům.",
             "Čeho se studie nedotýká: neuvádí termín ani cenu digitalizace a náklady nevyčísluje; 8,5 mld. Kč je dnešní náklad provozu starých systémů, ne úspora. Proč se dřívější sliby nenaplnily, rozebírá jen částečně (závislost na dodavatelích, uzavřená data). Redakce má číslo 8,5 mld. Kč k ověření u garanta kapitoly."
           ],
           "temata": [
@@ -404,7 +404,7 @@
           "zdroj": "Kapitola 4.2 Stát jako lídr, Co navrhujeme (Digitalizace státu, Digitalizovat již digitalizované, Otevřená data, Hodnota za peníze); souhrn dopadů č. 9 a 19",
           "kratce": "Studie uznává, že digitalizace jde pomalu (digitálně jen 18 % služeb); chce dokončit 1 400 plánovaných služeb a omezit závislost na dodavatelích.",
           "argument": [
-            "Odpověď: Studie sama uznává, že to jde pomalu. Nechce digitalizovat vše, ale včas dokončit zhruba 1 400 plánovaných služeb, kde to dává smysl, zřídit Jednotné inkasní místo a omezit závislost na dodavatelích starých systémů.",
+            "Odpověď: Studie sama uznává, že to jde pomalu. Nechce digitalizovat vše, ale včas dokončit zhruba 1 400 plánovaných služeb, kde to má smysl, zřídit Jednotné inkasní místo a omezit závislost na dodavatelích starých systémů.",
             "Čísla: Z téměř 9 000 služeb státu je digitálních 18 %, hybridních 30 %, papírových více než polovina; Česko je zhruba uprostřed EU, na 13.–14. místě z 27 (stat: sluzby_digitalni, sluzby_hybridni, sluzby_papirove, digitalizace_pozice_eu). 53 % informačních systémů vzniklo bez veřejné soutěže a provoz stojí 8,5 mld. Kč ročně (stat: is_bez_souteze, is_rocni_naklady). Nástroje na SZIF stály 2,1 mld. Kč za 4 roky, v komerční sféře by vyšly na 100–120 mil. Kč (stat: szif_nastroje, szif_komercni).",
             "Námitka: „To slibují dvacet let.“ Odpověď: konkrétní je zákonné ukotvení útvaru Hodnota za peníze (vzor Slovensko, revize od 40 mil. EUR) a omezení závislosti na dodavatelích. Slabá místa: studie neuvádí termín ani cenu, 8,5 mld. Kč je dnešní náklad provozu, ne úspora (garant to má ověřit), a proč dřívější sliby selhaly, rozebírá jen částečně. Odkaz na zprávu NKÚ je zatím nefunkční, cituj studii (kap. 4.2).",
             "Kam odkázat: /stat."
@@ -526,22 +526,25 @@
           "otazka": "Kdo za studií a webem stojí?",
           "odpoved": [
             "Hospodářskou strategii 2026–2035 zpracovala Pirátská expertní ekonomická rada (PEER) ve spolupráci s Institutem π a dalšími odborníky. Za jednotlivá témata ručí osm garantů: Libor Dušek (bydlení), Jan Kříž (vzdělanost, regiony), Zuzana Freitas Lopesová (práce, ženy, exekuce), Josef Pavlovic (zdraví), Milan Damborský (oligarchie, kapitál), Tereza Nislerová (euro), Václav Vislous (průmysl, energie) a Jiří Hlavenka (inovace, stát).",
-            "Web převypráví studii pro laiky. Napsala ho, nakreslila a naprogramovala umělá inteligence (Claude), jeden člověk ji zadal, řídil a kontroloval. AI ale neumí ručit za čísla, proto má každé číslo pod sebou zdroj ze studie a plné znění kapitoly je o jedno kliknutí dál. Za správnost strategie ručí její autoři, ne web."
+            "Web strategii převypráví. Každé číslo má pod sebou zdroj ze studie a plné znění je na stránce /strategie. Za správnost strategie ručí její autoři."
           ],
           "temata": [],
-          "zdroj": "Stránka Jak vznikl tento web; data webu data/tym.json",
+          "zdroj": "Stránka O webu; data webu data/tym.json",
           "odkazy": [
             {
-              "href": "/jak-vznikl",
-              "text": "Jak vznikl tento web"
+              "href": "/o-webu",
+              "text": "O webu"
+            },
+            {
+              "href": "/strategie",
+              "text": "Plné znění strategie"
             }
           ],
-          "kratce": "Za strategií stojí PEER s osmi garanty témat; web převyprávěla AI a za čísla ručí autoři studie, ne web.",
+          "kratce": "Za strategií stojí PEER s osmi garanty témat; web ji převypráví a za čísla ručí autoři studie.",
           "argument": [
-            "Odpověď: Hospodářskou strategii 2026–2035 zpracovala Pirátská expertní ekonomická rada (PEER) ve spolupráci s Institutem π a dalšími odborníky. Web ji převypráví pro laiky.",
+            "Odpověď: Hospodářskou strategii 2026–2035 zpracovala Pirátská expertní ekonomická rada (PEER) ve spolupráci s Institutem π a dalšími odborníky. Web ji převypráví, každé číslo má pod sebou zdroj ze studie a za správnost strategie ručí její autoři. Netvrď, že čísla potvrdil každý garant, to zatím neplatí.",
             "Garanti: Libor Dušek (bydlení), Jan Kříž (vzdělanost, regiony), Zuzana Freitas Lopesová (práce, ženy, exekuce), Josef Pavlovic (zdraví), Milan Damborský (oligarchie, kapitál), Tereza Nislerová (euro), Václav Vislous (průmysl, energie) a Jiří Hlavenka (inovace, stát).",
-            "Námitka: „Web psala umělá inteligence, kdo ručí za čísla?“ Odpověď: AI studii převyprávěla a za čísla neručí; proto má každé číslo pod sebou zdroj ze studie a plné znění kapitoly je o kliknutí dál. Za správnost strategie ručí její autoři. Netvrď, že čísla potvrdil každý garant, to zatím neplatí.",
-            "Kam odkázat: /jak-vznikl a /kdo-je-kdo."
+            "Kam odkázat: /o-webu, /strategie a /kdo-je-kdo."
           ]
         },
         {
@@ -564,7 +567,7 @@
             "Odpověď: Každou kapitolu uvádí její garant, člen PEER, podepsaný jménem, rolí a monogramem, aby bylo vidět, kdo za čísly ručí. Témata označují jednotné piktogramy, bez maskotů a kreslených postav.",
             "Čísla: osm garantů, čtrnáct kapitol; souhlas všech osmi s uvedením jména u kapitol byl udělen v říjnu 2026 (stránka Kdo je kdo).",
             "Námitka: „Je to jen marketing.“ Odpověď: podpis garanta je naopak závazek. Příběhy v tématech nemají vymyšlené postavy; čísla v nich jsou ze studie.",
-            "Kam odkázat: /kdo-je-kdo a /jak-vznikl."
+            "Kam odkázat: /kdo-je-kdo a /o-webu."
           ]
         },
         {
@@ -575,11 +578,11 @@
             "Tam, kde se studie liší od dřívějších plánů Pirátů, web to ukazuje. Příkladem je energetický kupón: dřívější plán z roku 2025 počítal s 2 250 Kč na osobu, strategie uvádí zhruba 5 000 Kč na průměrnou domácnost a web uvádí obě čísla."
           ],
           "temata": [],
-          "zdroj": "Stránka Jak vznikl tento web; stránka Kdo je kdo; kapitola 2.2 Euro, Co nám to přinese; kapitola 3.2 Energie, Energetický kupón",
+          "zdroj": "Stránka O webu; stránka Kdo je kdo; kapitola 2.2 Euro, Co nám to přinese; kapitola 3.2 Energie, Energetický kupón",
           "odkazy": [
             {
-              "href": "/jak-vznikl",
-              "text": "Jak vznikl tento web"
+              "href": "/o-webu",
+              "text": "O webu"
             },
             {
               "href": "/kdo-je-kdo",
@@ -591,7 +594,7 @@
             "Odpověď: Ne. Je to studie Pirátské expertní ekonomické rady, kterou Piráti zadali a stojí za ní, ale web nepřidává vlastní sliby a drží se jejího textu a čísel. Říkej „strategie PEER“, ne „program Pirátů“.",
             "Příklady: U eura studie píše, že Piráti euro obhajují především proto, že se běžným lidem finančně vyplatí. U energetického kupónu se strategie liší od dřívějšího plánu Pirátů z roku 2025 (2 250 Kč na osobu, 9 000 Kč na čtyřčlennou rodinu proti zhruba 5 000 Kč na domácnost; energie: kupon_castka_rocne) a web uvádí obě čísla.",
             "Námitka: „Je to pirátská propaganda.“ Odpověď: kde se studie liší od dřívějších plánů nebo si odporuje, web to přiznává. Na otázku, co Piráti slíbí do voleb, ale tento web neodpovídá, tam odkaž na volební program.",
-            "Kam odkázat: /jak-vznikl a /kdo-je-kdo."
+            "Kam odkázat: /o-webu a /kdo-je-kdo."
           ]
         },
         {
@@ -599,15 +602,15 @@
           "otazka": "Jsou čísla na webu ověřená?",
           "odpoved": [
             "Každé číslo na webu má pod sebou zdroj ze studie (kapitolu nebo sekci) a plné znění kapitoly s rejstříkem zdrojů je o jedno kliknutí dál. Celé PDF o 99 stranách je ke stažení. Čísla nejsou vlastní odhady webu; kde web něco dopočítal, je to označeno, například roky náběhu přínosu růstu po prvních čtyřech letech.",
-            "Ověření ve smyslu, že každé číslo potvrdil autor kapitoly, ale web zatím tvrdit nemůže. AI studii převyprávěla a neručí za čísla; za správnost strategie ručí její autoři. Redakce proto vede seznam míst, která mají garanti kapitol potvrdit nebo opravit: kde si studie odporuje (například čísla u exekucí, mzdová mezera 18 % proti 18,5 %, energetický kupón), kde chybí zdroj nebo kde musela redakce něco zjednodušit. Tato stránka takové případy u jednotlivých otázek přiznává.",
+            "Ověření ve smyslu, že každé číslo potvrdil autor kapitoly, ale web zatím tvrdit nemůže. Za správnost strategie ručí její autoři. Redakce proto vede seznam míst, která mají garanti kapitol potvrdit nebo opravit: kde si studie odporuje (například čísla u exekucí, mzdová mezera 18 % proti 18,5 %, energetický kupón), kde chybí zdroj nebo kde musela redakce něco zjednodušit. Tato stránka takové případy u jednotlivých otázek přiznává.",
             "Jak je to s financováním a odhadem dopadu, vysvětlují stránky Jak se to zaplatí a Velký obraz."
           ],
           "temata": [],
-          "zdroj": "Stránka Jak vznikl tento web; seznam míst k ověření garanty (docs/k-overeni.md); data/dopad.json a data/zaplaceni.json",
+          "zdroj": "Stránka O webu; seznam míst k ověření garanty (docs/k-overeni.md); data/dopad.json a data/zaplaceni.json",
           "odkazy": [
             {
-              "href": "/jak-vznikl",
-              "text": "Jak vznikl tento web"
+              "href": "/o-webu",
+              "text": "O webu"
             },
             {
               "href": "/dopad",
@@ -623,7 +626,7 @@
             "Odpověď: Každé číslo má pod sebou zdroj ze studie (kapitolu nebo sekci) a plné znění kapitoly je o kliknutí dál; celé PDF o 99 stranách je ke stažení. Tvrdit, že každé číslo potvrdil autor kapitoly, ale web zatím nemůže. Říkej „převzato ze studie, se zdrojem“, ne „ověřeno“.",
             "Čísla, u kterých si dej pozor: mzdová mezera 18 % (text) proti 18,5 % (graf, tabulka; web používá 18,5 %) (zeny: mzdova_mezera_cr); minimální mzda 43 % průměru, přepočet 45,5 % (prace: minimalni_mzda_podil); exekuce 3–5 mld. Kč proti 25 mld. Kč ročně a 100 000 proti 200 000 lidí (exekuce: prinos_navratu_100k, cil_navrat_na_trh_2030); kupón 5 000 Kč na domácnost proti 2 250 Kč na osobu (energie: kupon_castka_rocne); úspora z eura přes 40 000 Kč proti přepočtu asi 31 500 Kč ročně (euro: uspora_domacnost).",
             "Námitka: „Takže nevíte, jestli to platí.“ Odpověď: redakce vede seznam míst, která mají garanti potvrdit nebo opravit, a tato místa přiznává u jednotlivých otázek. V několika kapitolách jsou navíc čísla poznámek pod čarou posunutá a kapitola 3.3 nemá rejstřík zdrojů; web je přebírá tak, jak jsou.",
-            "Kam odkázat: /otazky, /jak-vznikl, /dopad a /zaplaceni."
+            "Kam odkázat: /otazky, /o-webu, /dopad a /zaplaceni."
           ]
         }
       ]

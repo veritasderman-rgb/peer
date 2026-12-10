@@ -12,7 +12,7 @@ const proTebe: Record<number, string> = {
   // Nerovnosti
   3: "Stát si řekne, co chce od škol dosáhnout, a bude to měřit. Ty i škola uvidíte, jestli se věci zlepšují, nebo ne.",
   4: "Psycholog, speciální a sociální pedagog bude ve škole k dispozici každému dítěti, které ho potřebuje. Zavede se to postupně.",
-  5: "Škola, kam chodí víc znevýhodněných dětí, dostane víc peněz. Na to, co tyhle děti opravdu potřebují.",
+  5: "Škola, kam chodí víc znevýhodněných dětí, dostane víc peněz na to, co tyhle děti potřebují.",
   6: "Co dítě umí, má záviset míň na tom, jací jsou jeho rodiče. Cíl: vliv zázemí pod 15 % (dnes 22 %) a předčasné odchody ze školy v zatížených regionech pod 5 %.",
   7: "Ve 3., 5., 7. a 9. třídě se otestuje každý žák. Přijímačky na střední školu se budou psát před podáním přihlášek a zúčastní se jich všichni. Žák pozná včas, kde stojí.",
   // Oborová soustava
@@ -36,39 +36,28 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Rodiče bez maturity",
     text: <>Rodinné zázemí rozhoduje o výsledcích žáků u nás víc než jinde: tvoří <b>22 %</b> rozdílů mezi nimi. Průměr OECD je <b>15 %</b>. Dítě rodičů bez maturity tak začíná se ztrátou.</>,
-    bobr: "Kde se narodíš, nemá rozhodovat o tom, co umíš.",
     scena: { typ: "srovnani", jednotka: "%", popis: "Podíl zázemí na rozdílech ve výsledcích žáků", polozky: [{ nazev: "Česko", hodnota: 22, zvyrazni: true }, { nazev: "Průměr OECD", hodnota: 15 }] }, // fakta: socioekonomicky_status_cr, socioekonomicky_status_oecd
   },
   {
-    mood: "thinking",
     title: "Jak to obvykle dopadá",
     text: <>Z dětí ze znevýhodněného prostředí nedosáhne základní úrovně v matematice <b>48,5 %</b>. Výborných výsledků navzdory zázemí dosáhne jen <b>7 %</b> žáků. To je druhý nejnižší podíl v OECD.</>,
-    bobr: "Když musí být úspěšné dítě výjimkou, je chyba v systému.",
     scena: { typ: "cislo", hodnota: 48.5, desetinna: 1, jednotka: "%", popis: "znevýhodněných dětí neumí v matematice základy" }, // fakta: matematika_znevyhodneni
   },
   {
-    mood: "surprised",
     title: "Moře oborů",
     text: <>Po deváté třídě se vybírá z až <b>281</b> oborů středních škol. Ve Švédsku jich mají <b>18</b>. Kdo vybere úzký obor špatně, mění studium a nastupuje do práce později.</>,
-    bobr: "Dvě stě osmdesát jedna oborů a nikdo ti k nim nedá mapu.",
     scena: { typ: "srovnani", jednotka: "oborů", popis: "Počet oborů středních škol", polozky: [{ nazev: "Česko", hodnota: 281, zvyrazni: true }, { nazev: "Švédsko", hodnota: 18 }] }, // fakta: obory_cr, obory_svedsko
   },
   {
-    mood: "neutral",
     title: "Kolik stojí maturita",
     text: <>Maturita zvedne celoživotní příjem o <b>17 mil. Kč</b> oproti základní škole. Dokončená střední škola přinese veřejným rozpočtům za život o <b>2,3–2,8 mil. Kč</b> víc. A vysokoškoláci mají až <b>10×</b> nižší nezaměstnanost než lidé jen se základním vzděláním.</>,
-    bobr: "Vyplatí se to člověku i státu.",
     scena: { typ: "cislo", predpona: "+", hodnota: 17, jednotka: "mil. Kč", popis: "celoživotní příjem s maturitou oproti základní škole" }, // fakta: prijem_s_maturitou_castka
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Péče o děti už od 1 roku, aby děti nezačínaly s handicapem. Škola s víc znevýhodněnými dětmi dostane víc peněz a psychologa. Žáci se v 3., 5., 7. a 9. třídě změří. Oborů bude méně než <b>100</b>. Cíl: vliv zázemí pod <b>15 %</b>.</>,
-    bobr: "Jedenadvacet opatření v pěti oblastech. Projdu je s tebou.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "22 %", popis: "vliv zázemí na výsledky žáků dnes" }, potom: { hodnota: "pod 15 %", popis: "cíl strategie, průměr OECD" } }, // fakta: socioekonomicky_status_cr, cil_vliv_zazemi_pisa
   },
 ];
@@ -82,7 +71,7 @@ export const vzdelanost: TopicConfig = {
   kratkyNazev: "Vzdělanost",
   kapitola: "1.2",
   pilir: "Lidský potenciál",
-  popisMeta: "Do jeslí a školek chodí jen 4 % dětí do 3 let, průměr OECD je 24 %. Co s tím navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou školky.",
+  popisMeta: "Do jeslí a školek chodí jen 4 % dětí do 3 let, průměr OECD je 24 %. Co s tím navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč se nám nevyplácí šetřit na školkách?",
     value: data.hook.hodnota,
@@ -90,7 +79,6 @@ export const vzdelanost: TopicConfig = {
     label: "chodí do jeslí, školky nebo dětské skupiny",
     lede: "Průměr OECD je 24 %. Cíl EU je 45 % do roku 2030. Každá koruna investovaná do včasné péče se státu vrátí 3–4×.",
     source: "OECD Education at a Glance 2024, studie s. 15–16.",
-    bobr: "Čtyři ze sta. Ostatní rodiny to řeší samy. Pojď, ukážu ti, proč to tolik stojí všechny.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom v péči o nejmenší",
@@ -120,12 +108,12 @@ export const vzdelanost: TopicConfig = {
   pribehNadpis: "Start, který si dítě nevybere",
   steps,
   proc: {
-    uvod: "Studie popisuje čtyři kroky, ve kterých se nerovnosti a slabá místa systému navzájem posilují. Pod nimi jsou další příčiny.",
+    uvod: "Studie popisuje čtyři kroky, ve kterých se nerovnosti a slabá místa systému navzájem posilují, a k nim další příčiny.",
     retezec: [1, 3, 4, 5].map((n) => data.priciny.find((p) => p.poradi === n)!).map((p) => ({ nazev: p.pricina, popis: p.popis })),
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla o penězích do vzdělání",
+    nadpis: "Výdaje na vzdělávání, vědu a platy učitelů",
     grafy: [
       {
         typ: "bar",
@@ -156,7 +144,7 @@ export const vzdelanost: TopicConfig = {
     ],
     poznamka: "Koruna do výzkumu a vývoje se podle konzervativních odhadů vrací 3–4×, podle optimističtějších více než 20×.",
   },
-  opatreniUvod: "Jedenadvacet opatření v pěti oblastech: brzká péče, nerovnosti, oborová soustava, vysoké školy a celoživotní učení. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Jedenadvacet opatření v pěti oblastech: brzká péče, nerovnosti, oborová soustava, vysoké školy a celoživotní učení.",
   opatreni: data.opatreni.map((o) => ({
     cislo: o.cislo,
     nazev: o.nazev,
@@ -172,7 +160,6 @@ export const vzdelanost: TopicConfig = {
       "Vratné granty znamenají dluh pro studenty. Splácet se začne až po dosažení určité úrovně příjmů a vzorem je Švédsko, ale pořád je to půjčka.",
       "Plošné testování žáků a přijímačky pro všechny vyvolají odpor. Studie je navrhuje, protože bez měření nevíme, kde jsou slabá místa systému.",
     ],
-    bobr: "Vzdělání se vyplácí, ale pomalu. První roky uvidíš jen výdaje.",
   },
   kalkulacky: [KalkulackaSkolka],
   garant: {

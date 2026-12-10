@@ -86,7 +86,7 @@ export function KalkulackaExekuce() {
             <div className={s.track} role="img" aria-label={`Podle návrhu zůstane ${KEEP_PLAN} z ${EXTRA} Kč`}>
               <div className={s.fill} style={{ width: `${(KEEP_PLAN / EXTRA) * 100}%` }} />
             </div>
-            <p className={s.note}>Strop srážky 50 %, vždy.</p>
+            <p className={s.note}>Strop srážky je vždy 50 %.</p>
           </div>
         </div>
       </div>

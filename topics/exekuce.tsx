@@ -12,38 +12,27 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Čtyři exekuce na Ústecku",
-    text: <>Vezmi si člověka z Ústecka, který pracuje a má <b>4 exekuce</b>. Ústecký kraj má spolu s Karlovarským a Libereckým nejvíc lidí v exekuci a patří k nejchudším.</>,
-    bobr: "V exekuci je dnes skoro šest set tisíc lidí.",
+    text: <>Člověk z Ústecka pracuje a má <b>4 exekuce</b>. Ústecký kraj má spolu s Karlovarským a Libereckým nejvíc lidí v exekuci a patří k nejchudším.</>,
   },
   {
-    mood: "thinking",
     title: "Srážka 66 %",
     text: <>Většina dlužníků čelí <b>66% srážce</b> z příjmu. Nad cca <b>31 500 Kč</b> hrubého je srážka 100 %. Kdo má 4 exekuce, tomu 100 % nastupuje už od <b>24 609 Kč</b>.</>,
-    bobr: "Sto procent z každé další koruny. To je celá.",
     scena: { typ: "podil", hodnota: 66, popis: "ze 100 Kč příjmu strhne exekutor většině dlužníků" }, // fakta: srazka_66, srazka_100_od_prijmu, srazka_100_od_4_exekuci
   },
   {
-    mood: "surprised",
     title: "Přesčas nemá smysl",
     text: <>Šéf nabízí přesčasy. Když máš 4 exekuce a přejdeš <b>24 609 Kč</b>, každá další koruna jde exekutorovi. NERV potvrzuje, že se lidem v exekuci další práce nevyplatí.</>,
-    bobr: "Práce, která se nevyplatí, je past pro člověka i pro stát.",
     scena: { typ: "cislo", hodnota: 24609, jednotka: "Kč", popis: "od této hrubé mzdy jde exekutorovi každá další koruna" }, // fakta: srazka_100_od_4_exekuci
   },
   {
-    mood: "neutral",
     title: "Účet platí i ostatní",
     text: <>Zaměstnavatel platí za správu exekucí <b>500 až 3 000 Kč</b> měsíčně na zaměstnance. Exekuce rodiče patří k nejsilnějším předpovědím, že dítě nedokončí střední školu. Každý člověk bez dokončeného vzdělání stojí rozpočty <b>2–3 mil. Kč</b>.</>,
-    bobr: "Dluh rodičů dopadá i na děti.",
     scena: { typ: "cislo", predpona: "až", hodnota: 3000, jednotka: "Kč měsíčně", popis: "platí zaměstnavatel za správu exekucí na zaměstnance" }, // fakta: admin_zatez_mesicne
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Maximální srážka klesne na <b>50 %</b>. Z 1 000 Kč navíc ti zůstane <b>500 Kč</b>, ne nula. Jeden dlužník bude mít jednoho exekutora.</>,
-    bobr: "Tři opatření. Ukážu ti je jedno po druhém.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "100 %", popis: "srážka z každé další koruny nad hranici" }, potom: { hodnota: "50 %", popis: "nejvyšší srážka podle návrhu" } }, // fakta: srazka_100_od_prijmu, navrh_max_srazka
   },
 ];
@@ -59,7 +48,7 @@ export const exekuce: TopicConfig = {
   kratkyNazev: "Exekuce",
   kapitola: "1.3",
   pilir: "Lidský potenciál",
-  popisMeta: "V exekuci je 590 000 lidí a kdo vydělá nad cca 31 500 Kč hrubého, přijde o každou další korunu. Proč se práce nevyplatí a co navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "V exekuci je 590 000 lidí a kdo vydělá nad cca 31 500 Kč hrubého, přijde o každou další korunu. Proč se práce nevyplatí a co navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč se půl milionu lidí nevyplatí pracovat?",
     value: 590000,
@@ -67,14 +56,13 @@ export const exekuce: TopicConfig = {
     label: "k 30. 6. 2026; 3 miliony řízení, 542 mld. Kč",
     lede: "Kdo vydělá nad cca 31 500 Kč hrubého, přijde o každou další korunu. Dluhy klesají jen o 1 % ročně a jen odpisem nevymahatelných pohledávek.",
     source: "Exekutorská komora ČR, Institut předlužení, studie s. 30–32.",
-    bobr: "Pět set devadesát tisíc lidí. Za každým je člověk a často celá rodina. Pojď se podívat, proč se jim práce nevyplatí.",
   },
   srovnani: {
     nadpis: "Kolik ti zůstane a kdo je v exekuci",
     grafy: [
       {
         typ: "compare",
-        title: "Vyděláš o 1 000 Kč víc. Kolik ti zůstane?",
+        title: "Kolik ti zůstane z 1 000 Kč vydělaných navíc",
         left: { label: "Dnes", value: "0 Kč", sub: "nad hranicí cca 31 500 Kč hrubého" },
         right: { label: "Podle návrhu", value: "500 Kč", sub: "maximální srážka 50 %" },
         diff: "Z navíc vydělané koruny zůstane aspoň polovina.",
@@ -103,7 +91,7 @@ export const exekuce: TopicConfig = {
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Lidé v exekuci, přínos reformy a cíl 2030",
     grafy: [
       {
         typ: "compare",
@@ -133,16 +121,15 @@ export const exekuce: TopicConfig = {
     ],
     poznamka: "Odhady dopadu na veřejné rozpočty se liší: NERV uvádí 5–12 mld. Kč ročně, PAQ Research 9–15 mld. Kč a Kučera aspoň 16,5 mld. Kč. Jsou to odhady různých autorů, ne jeden výpočet. Podíly osob v exekuci podle krajů studie jen zmiňuje bez čísel, proto tu graf krajů chybí. Tabulka cílů označuje výchozí stav 590 000 jako rok 2025, ale číslo odpovídá datu 30. 6. 2026.",
   },
-  opatreniUvod: "Tři opatření, která se navzájem doplňují. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Tři opatření, která se navzájem doplňují.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile,
   stoji: {
     odstavce: [
       "Věřitelé dostanou peníze pomaleji, protože srážka bude nejvýš 50 % místo dnešních 66 až 100 %. Teritorialita omezí, jakého exekutora si věřitel může vybrat. Vyšší nezabavitelné minimum bude něco stát: věřitelé dostanou z nízkých příjmů méně.",
-      "Čísla ve studii si neodpovídají a říkáme to otevřeně. Kapitola počítá s návratem 100 000 lidí na legální trh práce a s přínosem 3–5 mld. Kč ročně. Tabulka cílů ale mluví o 200 000 lidech a souhrn dopadů strategie uvádí u návratu na trh práce dalších 25 mld. Kč ročně. Tyto údaje se nedají spojit do jednoho čísla.",
+      "Čísla ve studii si neodpovídají. Kapitola počítá s návratem 100 000 lidí na legální trh práce a s přínosem 3–5 mld. Kč ročně. Tabulka cílů ale mluví o 200 000 lidech a souhrn dopadů strategie uvádí u návratu na trh práce dalších 25 mld. Kč ročně. Tyto údaje se nedají spojit do jednoho čísla.",
       "Reforma dluhy neruší. Dluh zůstává a dál se splácí, jen při nižší srážce. Dnes přitom celková dlužná částka klesá jen o 1 % ročně a jen odpisem.",
     ],
-    bobr: "Dlužník, věřitel i stát. Každý nese kus účtu.",
   },
   kalkulacky: [KalkulackaExekuce],
   garant: {

@@ -19,38 +19,27 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Smlouva na rok",
     text: <>Kdo v Česku bydlí v nájmu, má většinou smlouvu na jeden rok. Platí to pro <b>70 % nájemníků</b>. Každý podzim tak nevědí, co bude v létě.</>,
-    bobr: "Rok je krátká doba, když máš dítě ve školce.",
     scena: { typ: "podil", hodnota: 70, popis: "nájemních smluv se uzavírá jen na 1 rok" }, // fakta: najemni_smlouvy_1_rok
   },
   {
-    mood: "thinking",
     title: "45 let spoření",
     text: <>Na vlastní byt potřebuješ <b>15 ročních platů</b>. Když budeš odkládat třetinu každé výplaty, budeš šetřit <b>45 let</b>. Průměr v EU je 8 až 10 platů.</>,
-    bobr: "S tím šetrnost nic nenadělá, je to nejhorší poměr v celé EU.",
     scena: { typ: "srovnani", jednotka: "ročních platů", popis: "Kolik ročních platů stojí nový byt", polozky: [{ nazev: "Česko", hodnota: 15.1, zvyrazni: true }, { nazev: "Polsko", hodnota: 11.8 }, { nazev: "Německo", hodnota: 10.2 }, { nazev: "Belgie", hodnota: 4.8 }] }, // fakta: rocni_platy_cr, graf_rocni_platy_cesko, graf_rocni_platy_polsko, graf_rocni_platy_nemecko, graf_rocni_platy_belgie
   },
   {
-    mood: "surprised",
     title: "Prázdné byty, pomalé stavby",
     text: <>Přitom v Česku stojí <b>200 000 prázdných bytů</b> v bytových domech. A Praha staví <b>2,7× méně</b> bytů na obyvatele než Varšava.</>,
-    bobr: "Byty jsou. Jen se nestaví a nepouštějí na trh.",
     scena: { typ: "srovnani", jednotka: "bytů", popis: "Dokončené byty ročně na 1 000 obyvatel", polozky: [{ nazev: "Varšava", hodnota: 9.2 }, { nazev: "Praha", hodnota: 3.4, zvyrazni: true }] }, // fakta: praha_vs_varsava_vystavba, graf_intenzita_varsava, graf_intenzita_praha
   },
   {
-    mood: "neutral",
     title: "Proč obec řekne ne",
     text: <>Když obec povolí nové byty, dostane jen nové náklady: školu, silnici, kanalizaci. Z daní nových obyvatel jí skoro nic nepřiteče. Tak raději <b>nepovolí</b>.</>,
-    bobr: "Dnes se obci vyplatí stavbu brzdit. To chce otočit.",
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Obec dostane za každý byt peníze na infrastrukturu, povolení přijde do <b>6 měsíců</b> a byty porostou u zastávek. Cíl: byt pod <b>10 ročních platů</b> a nájem do <b>30 % mzdy</b>. Stát zaručí majiteli nájem a nájemník dostane smlouvu <b>na dobu neurčitou</b>.</>,
-    bobr: "Devět opatření. Ukážu ti je jedno po druhém.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "15 platů", popis: "cena nového bytu dnes" }, potom: { hodnota: "pod 10 platů", popis: "cíl strategie" } }, // fakta: rocni_platy_cr, cil_pomer_cena_mzda
   },
 ];
@@ -64,7 +53,7 @@ export const bydleni: TopicConfig = {
   kratkyNazev: "Bydlení",
   kapitola: "1.1",
   pilir: "Lidský potenciál",
-  popisMeta: "Na byt potřebuješ 15 ročních platů, nejvíc v EU. Proč to tak je a co s tím navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "Na byt potřebuješ 15 ročních platů, nejvíc v EU. Proč to tak je a co s tím navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Kolik ročních platů stojí byt?",
     value: 15.1,
@@ -73,7 +62,6 @@ export const bydleni: TopicConfig = {
     label: "Česko, nový průměrný byt, 2025",
     lede: "Nejvíc v celé Evropské unii. Průměr je 8 až 10. V Belgii necelých 5.",
     source: "Deloitte Property Index 2025, studie s. 8.",
-    bobr: "Patnáct. Tolik let bys musel dát celou výplatu jen na byt. Pojď, ukážu ti, proč to tak je.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom proti sousedům",
@@ -86,19 +74,19 @@ export const bydleni: TopicConfig = {
         goal: { value: g.rocniPlatyNaByt.cil, label: "Cíl strategie: pod 10" },
         source: "Deloitte Property Index 2025",
       },
-      { typ: "index" },
+      { typ: "index", title: "Ceny bytů, nájmy a příjmy domácností 2014–2025" },
     ],
   },
   pribehNadpis: "Byt, na který se nedá našetřit",
   steps,
   proc: {
-    uvod: "Studie popisuje řetězec, který se sám roztáčí. Čtyři kroky, a pak znovu od začátku.",
+    uvod: "Studie popisuje řetězec čtyř kroků, který se sám roztáčí.",
     retezec: data.priciny.filter((p) => p.typ === "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
     loop: { nazev: "a znovu od začátku", popis: "Dražší bydlení posiluje odpor sousedů i obcí proti stavbě. Nabídka klesá dál." },
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Výstavba, prázdné byty a obecní fond v číslech",
     grafy: [
       {
         typ: "bar",
@@ -110,6 +98,7 @@ export const bydleni: TopicConfig = {
       },
       {
         typ: "donut",
+        title: "Neobydlené byty v Česku podle typu domu",
         parts: [
           { label: "V bytových domech, většinou ve městech", value: g.neobydleneByty.vBytovychDomech, color: "sun" },
           { label: "Rodinné domy, chalupy a ostatní", value: g.neobydleneByty.ostatni, color: "muted" },
@@ -128,7 +117,7 @@ export const bydleni: TopicConfig = {
     ],
     poznamka: "Vídeň díky silnému městskému fondu tlumí nájmy. Vídeňský průměrný nájem je v poměru k platům nižší než v Praze (studie s. 10).",
   },
-  opatreniUvod: "Devět provázaných opatření. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Devět provázaných opatření.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile,
   stoji: {
@@ -136,18 +125,12 @@ export const bydleni: TopicConfig = {
       "Víc zaplatí ti, kdo byty drží prázdné nebo je mají jako investici: vyšší daň z prázdných bytů a pozemků, konec daňového osvobození při prodeji investičního bytu a omezení uznatelných nákladů pronajímatelů.",
       "Stát zaplatí podíl obcím z DPH ze stavebních prací, dotace a úvěry na obecní byty a Garanční fond. Studie tyto náklady v kapitole o bydlení nevyčísluje, počítá s tím, že se vrátí ve vyšší mobilitě práce a nižších výdajích na dávky na bydlení.",
     ],
-    bobr: "Každý návrh má dvě strany účtu. Tuhle druhou ti nezatajím.",
   },
   kalkulacky: [KalkulackaByt, KalkulackaObec],
   garant: {
     jmeno: data.garant.jmeno,
     role: data.garant.role,
     initials: "LD",
-    citace: "Zhoršující se dostupnost bydlení není jen sociální problém, ale má široké dopady na celou ekonomiku. Snižuje pracovní mobilitu a udržuje strukturální nezaměstnanost v chudších okresech.",
-    citaceZdroj: {
-      text: "představení PEER, pirati.cz, 2. 9. 2026",
-      url: "https://www.pirati.cz/jak-pirati-pracuji/pirati-predstavuji-novou-expertni-ekonomickou-radu-peer-prichazi-s-hospodarskou-strategii-a-s-planem-jak-z-ceska-udelat-v-ekonomice-evropskeho-tygra/",
-    },
   },
   plneZneniNadpis: "Plné znění kapitoly 1.1",
   plneZneni,

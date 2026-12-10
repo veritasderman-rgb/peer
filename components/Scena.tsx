@@ -55,6 +55,7 @@ function Cislo({ scena, active }: { scena: Extract<ScenaSpec, { typ: "cislo" }>;
   return (
     <>
       <p className={s.sr}>{`${scena.predpona ?? ""}${final}${scena.jednotka ? ` ${scena.jednotka}` : ""}. ${scena.popis}`}</p>
+      <p className={s.nadpis} aria-hidden="true">{scena.popis}</p>
       <div className={s.cislo} aria-hidden="true">
         {scena.predpona ? <span className={s.predpona}>{scena.predpona}</span> : null}
         {/* finální hodnota drží šířku, animovaná leží přes ni: číslo při počítání necuká */}
@@ -64,7 +65,6 @@ function Cislo({ scena, active }: { scena: Extract<ScenaSpec, { typ: "cislo" }>;
         </span>
         {scena.jednotka ? <span className={s.jednotka}>{scena.jednotka}</span> : null}
       </div>
-      <p className={s.popis} aria-hidden="true">{scena.popis}</p>
     </>
   );
 }
@@ -75,9 +75,11 @@ function Srovnani({ scena, active }: { scena: Extract<ScenaSpec, { typ: "srovnan
   const max = Math.max(...scena.polozky.map((x) => x.hodnota), 0) || 1;
   const d = Math.max(0, ...scena.polozky.map((x) => desetin(x.hodnota)));
   const j = scena.jednotka ? ` ${scena.jednotka}` : "";
+  /* název grafu je nahoře: nadpis, a když chybí, popisek */
+  const nazev = scena.nadpis ?? scena.popis;
   return (
     <>
-      {scena.nadpis ? <p className={s.nadpis}>{scena.nadpis}</p> : null}
+      {nazev ? <p className={s.nadpis}>{nazev}</p> : null}
       <p className={s.sr}>{scena.polozky.map((x) => `${x.nazev}: ${cz(x.hodnota, d)}${j}`).join("; ")}</p>
       <ul className={s.pruhy} aria-hidden="true">
         {scena.polozky.map((x, i) => {
@@ -93,7 +95,7 @@ function Srovnani({ scena, active }: { scena: Extract<ScenaSpec, { typ: "srovnan
           );
         })}
       </ul>
-      {scena.popis ? <p className={s.popis}>{scena.popis}</p> : null}
+      {scena.nadpis && scena.popis ? <p className={s.popis}>{scena.popis}</p> : null}
     </>
   );
 }
@@ -111,11 +113,11 @@ function Podil({ scena, active }: { scena: Extract<ScenaSpec, { typ: "podil" }>;
     <>
       <p className={s.sr}>{`${final}. ${scena.popis}`}</p>
       <div className={s.podilHlava} aria-hidden="true">
+        <p className={s.nadpis}>{scena.popis}</p>
         <span className={`num ${s.stack} ${s.podilCislo}`}>
           <span className={s.ghost}>{final}</span>
           <span className={s.live}>{shown}</span>
         </span>
-        <p className={s.popis}>{scena.popis}</p>
       </div>
       <div className={s.vafle} style={{ "--cols": cols } as CSSProperties} aria-hidden="true">
         {Array.from({ length: z }, (_, i) => (

@@ -12,22 +12,16 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Dvě místa pro peníze",
     text: <>Řekněme, že spoříš <b>2 000 Kč</b> měsíčně do penzijka. Dalších <b>300 000 Kč</b> máš na běžném účtu, kde ti peníze nepracují.</>,
-    bobr: "Spoříš poctivě. Otázka je, jestli tvoje peníze něco dělají.",
   },
   {
-    mood: "thinking",
     title: "Penzijko a poplatky",
     text: <>Výnosy penzijních fondů jsou malé, protože fondy musí být bezpečné. A větší část výnosu spolknou <b>poplatky</b>.</>,
-    bobr: "Komu z těch výnosů zůstane víc, tobě, nebo fondu?",
   },
   {
-    mood: "surprised",
     title: "Slovensko to umí levněji",
-    text: <>Český střadatel musí pro stejný výnos jako slovenský vkládat <b>10× víc</b> peněz. Tak to vyplývá ze studie IDEA při CERGE-EI z roku 2026.</>,
-    bobr: "Desetkrát víc peněz pro stejný výnos. To je velký rozdíl.",
+    text: <>Český střadatel musí pro stejný výnos jako slovenský vkládat <b>10× víc</b> peněz. Vyplývá to ze studie IDEA při CERGE-EI z roku 2026.</>,
     scena: { // fakta: penze_vklady_vs_sk
       typ: "srovnani",
       nadpis: "Kolik vložit pro stejný výnos",
@@ -40,18 +34,13 @@ const steps: StoryStep[] = [
     },
   },
   {
-    mood: "neutral",
     title: "Spících 4 000 miliard",
     text: <>U českých střadatelů dohromady spí <b>4 000 miliard</b> korun. Při pouhých <b>3 %</b> ročně se úspory zdvojnásobí za <b>25 let</b>. Z 300 000 Kč by bylo přes 600 000 Kč.</>,
-    bobr: "Peníze, které leží, nepomáhají ani tobě, ani novým firmám.",
     scena: { typ: "cislo", hodnota: 4000, jednotka: "mld. Kč", popis: "spících úspor českých střadatelů" }, // fakta: spici_uspory
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
-    text: <>Zákon sníží poplatky penzijních fondů, vzniknou syndikáty drobných investorů a bude silnější dohled nad rizikovými dluhopisy. Cíl: aby úspory zdvojnásobil už <b>3 %</b> ročně.</>,
-    bobr: "Tři opatření. Ukážu ti je jedno po druhém.",
+    text: <>Zákon sníží poplatky penzijních fondů, vzniknou syndikáty drobných investorů a bude silnější dohled nad rizikovými dluhopisy. Cílem je, aby se úspory zdvojnásobily už při <b>3 %</b> ročně.</>,
     scena: { // fakta: spici_uspory, zdvojnasobeni_25_let (cile)
       typ: "predtim-potom",
       predtim: { hodnota: "4 000 mld. Kč", popis: "spících úspor, které nepracují" },
@@ -71,7 +60,7 @@ export const kapital: TopicConfig = {
   kratkyNazev: "Kapitál",
   kapitola: data.kapitola,
   pilir: "Trh a kapitál",
-  popisMeta: "Čeští střadatelé mají spících 4 000 miliard korun a na penzijku vkládají 10× víc než Slováci pro stejný výnos. Co s tím navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "Čeští střadatelé mají spících 4 000 miliard korun a na penzijku vkládají 10× víc než Slováci pro stejný výnos. Co s tím navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Co dělají tvoje peníze, když spí?",
     value: data.hook.hodnota,
@@ -79,7 +68,6 @@ export const kapital: TopicConfig = {
     label: "spících úspor českých střadatelů",
     lede: "Tyto peníze obvykle nepracují a v nemalé části leží na neúročených běžných účtech.",
     source: "Hospodářská strategie PEER, kap. 2.3.",
-    bobr: "Čtyři tisíce miliard bez práce. Co by mohly dělat? Pojď se podívat.",
   },
   srovnani: {
     nadpis: "Kolik peněz stačí na stejný výnos",
@@ -104,7 +92,7 @@ export const kapital: TopicConfig = {
   pribehNadpis: "Úspory, které leží ladem",
   steps,
   proc: {
-    uvod: "Studie popisuje řetězec, který drží české úspory bez výnosu. Čtyři kroky.",
+    uvod: "Studie popisuje řetězec čtyř kroků, který drží české úspory bez výnosu.",
     retezec: [2, 3, 4, 1].map((n) => {
       const p = data.priciny.find((x) => x.poradi === n)!;
       return { nazev: p.pricina, popis: p.popis };
@@ -112,7 +100,7 @@ export const kapital: TopicConfig = {
     dalsi: [],
   },
   cisla: {
-    nadpis: "Dvě čísla, která to vysvětlují",
+    nadpis: "Za jak dlouho se úspory zdvojnásobí při 3 % ročně",
     grafy: [
       {
         typ: "bar",
@@ -137,7 +125,7 @@ export const kapital: TopicConfig = {
     ],
     poznamka: "Příklad: 100 % je dnešní částka. Za 25 let je to 209 %, tedy víc než dvojnásobek (vlastní výpočet 1,03 na počet let).",
   },
-  opatreniUvod: "Tři opatření. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Tři opatření: penzijní fondy, spící úspory střadatelů a krátkodobé hypotéky.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: [
     { hodnota: cil.hodnota, jednotka: "let do zdvojnásobení úspor při 3 % ročně", cil: "Aby se úspory zdvojnásobily už při pouhém tříprocentním ročním zhodnocení." },
@@ -147,7 +135,6 @@ export const kapital: TopicConfig = {
       "Správci penzijních fondů by přišli o část příjmů z poplatků, které by zákon dramaticky snížil. U fondů provozovaných státem by správu platil a organizoval stát.",
       "Kdo přesune peníze z běžného účtu do investic, přijímá kolísání hodnoty. Čím větší podíl akcií, tím víc se úspory mohou v krátkém čase propadnout. Studie toto riziko nevyčísluje. Navrhuje větší diverzifikaci fondů, osvětu a silnější dohled nad velmi rizikovými firemními dluhopisy.",
     ],
-    bobr: "Vyšší výnos bez kolísání neexistuje. Tuhle stranu účtu ti nezatajím.",
   },
   kalkulacky: [KalkulackaPenze],
   garant: {

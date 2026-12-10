@@ -118,9 +118,8 @@ export function ZaplaceniSekce() {
       <section className={`wrap ${styles.section} ${styles.last}`} aria-labelledby="zaplaceni-temata">
         <h2 id="zaplaceni-temata">Kdo zaplatí, po tématech</h2>
         <p className="prose muted">
-          U každého tématu čtyři sloupce: kdo zaplatí, co to přinese, co studie označuje za neutrální (nebo u čeho žádný
-          náklad neuvádí) a co přiznaně nespočítala. Čísla jsou tak, jak je studie uvádí; nic jsme nedopočítávali. Tam, kde
-          plátce ze studie jen logicky plyne, je to řečeno podmíněně.
+          Čísla jsou tak, jak je uvádí studie, nic jsme nedopočítávali. Kde plátce ze studie jen logicky plyne, je to
+          řečeno podmíněně.
         </p>
         <ol className={styles.temata}>
           {z.temata.map((t) => (

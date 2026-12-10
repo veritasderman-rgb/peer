@@ -6,7 +6,6 @@
 .heroBand { padding-block: 0.5rem 1rem; }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 2rem;
   align-items: center;
   padding-block: 3rem 1rem;
@@ -14,7 +13,6 @@
 .heroText { display: grid; gap: 0.9rem; min-width: 0; }
 .h1 { font-size: var(--s3); }
 .lede { font-size: var(--s1); max-width: 36ch; }
-.heroBobr { display: grid; justify-items: center; }
 .heroIkona { margin-bottom: 0.7rem; }
 .depthNav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .depthNav a {
@@ -54,17 +52,13 @@
   font-family: var(--f-display); font-size: 2rem; display: grid; place-items: center;
 }
 .garantName { font-size: var(--s2); }
-.quote { margin: 0.8rem 0; padding-left: 1rem; border-left: 2px solid var(--ink); font-style: italic; max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-.fullText { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--surface); padding: 0.9rem 1.1rem; }
-.fullText summary { cursor: pointer; font-family: var(--f-data); font-weight: 700; color: var(--river); }
-.fullText[open] summary { margin-bottom: 1.2rem; }
 
 .outro { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; align-items: center; padding-bottom: 1rem; }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
-  .heroBobr { order: -1; }
   .garant { grid-template-columns: 1fr; }
   .garantInitials { width: 64px; height: 64px; font-size: 1.5rem; }
   .outro { grid-template-columns: 1fr; justify-items: center; text-align: center; }

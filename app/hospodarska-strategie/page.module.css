@@ -1,0 +1,41 @@
+.page { display: block; }
+.head { display: grid; gap: 1rem; padding-block: 3rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+.section { padding-block: 3rem 0; display: grid; gap: 1.25rem; align-content: start; }
+.text { display: grid; gap: 1rem; max-width: var(--prose); }
+.text p { margin: 0; }
+
+.foto { margin: 0; display: grid; gap: 0.4rem; }
+.foto img { width: 100%; height: auto; display: block; }
+.foto figcaption { font-size: var(--s-1); color: var(--muted); }
+
+.pilir { display: grid; gap: 0.6rem; }
+.pilir h3 { font-family: var(--f-data); font-size: var(--s0); text-transform: uppercase; letter-spacing: 0.02em; }
+.pilirText { margin: 0; max-width: var(--prose); }
+.casti { margin: 0; padding: 0 0 0.7rem 3.7rem; font-size: var(--s-1); color: var(--muted); }
+.casti .cast { display: inline; padding: 0; font-size: inherit; font-weight: 400; color: var(--ink); text-decoration: underline; }
+.casti .cast:hover { background: none; color: var(--ink); }
+
+.temata {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+.temata li { display: flex; min-width: 0; }
+.temata a {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--f-data);
+  font-weight: 700;
+}
+.temata a:hover { box-shadow: inset 0 -5px 0 var(--sun); }
+.temaCislo { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; margin-right: 0.35rem; }
+
+.band { padding-block: 3.5rem; margin-top: 3.5rem; }
+.band > div { display: grid; gap: 1.5rem; }
+.bandTitle { max-width: 28ch; }

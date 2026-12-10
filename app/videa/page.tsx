@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { topics, uvodVideo } from "@/topics";
-import { GarantBubble } from "@/components/GarantBubble";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -26,9 +25,6 @@ export default function VideaPage() {
             pro Instagram, TikTok a Shorts. Obě si můžeš stáhnout a sdílet.
           </p>
         </div>
-        <GarantBubble kdo="rada" mood="happy" pointing side="left">
-          Každé video vzniklo ze stejných čísel jako stránka tématu. Mluví v něm garant kapitoly.
-        </GarantBubble>
       </section>
 
       <section className={`wrap ${styles.section}`}>
@@ -100,18 +96,6 @@ export default function VideaPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      <section className={`wrap ${styles.section}`}>
-        <div className={`card ${styles.note}`}>
-          <h3>Jak videa vznikají</h3>
-          <p>
-            Videa se generují z dat webu (Remotion). Scénář každého tématu je krátký textový soubor; z něj se vyrenderuje široká
-            verze i reel. Komentář je namluvený syntetickým hlasem (ElevenLabs) podle scénáře, čísla se v něm čtou slovy; hudba je
-            také vygenerovaná. Délka každé scény se řídí délkou namluvené věty, takže oprava textu znamená nové namluvení a nový
-            render, ne nový střih.
-          </p>
-        </div>
       </section>
     </article>
   );

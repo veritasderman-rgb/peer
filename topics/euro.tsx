@@ -8,24 +8,20 @@ const nf2 = new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 2, maximumFr
 
 /* „Co to znamená pro tebe“: lidský překlad každého ze tří opatření. Čísla ze studie, formulace redakční. */
 const proTebe: Record<number, string> = {
-  1: "Euro nerozhodne jedna vláda. Potřebuje veřejnou debatu a shodu napříč stranami, takže máš čas si udělat vlastní názor. Chorvatsko euro přijalo v roce 2023, Bulharsko v roce 2026.",
+  1: "Euro nerozhodne jedna vláda. Potřebuje veřejnou debatu a shodu mezi stranami, takže máš čas si udělat vlastní názor. Chorvatsko euro přijalo v roce 2023, Bulharsko v roce 2026.",
   2: "Stát musí nejdřív zdravě hospodařit: deficit pod 3 % HDP a dluh pod 60 % HDP nebo klesající. Pak čeká minimálně 2 roky v ERM 2, kde se kurz koruny drží v pásmu vůči euru.",
   3: "Studie srovnává Česko se Slovenskem, které euro má. U stejné banky a stejné hypotéky 4,7 mil. Kč na 30 let je rozdíl na úrocích 1 242 657 Kč. A při cestě do Chorvatska odpadne směna korun za eura se skrytým poplatkem 2 až 3 %.",
 };
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Hypotéka na 30 let",
-    text: <>Vezmi si rodinu s hypotékou <b>4,7 mil. Kč</b> na 30 let. Při sazbě <b>4,94 %</b> splácí <b>25 059 Kč</b> měsíčně. Má dvě děti a každé léto jezdí do Chorvatska.</>,
-    bobr: "To je velká částka každý měsíc. Za co vlastně platí?",
+    text: <>Rodina má hypotéku <b>4,7 mil. Kč</b> na 30 let. Při sazbě <b>4,94 %</b> splácí <b>25 059 Kč</b> měsíčně. Má dvě děti a každé léto jezdí do Chorvatska.</>,
     scena: { typ: "cislo", hodnota: 25059, jednotka: "Kč", popis: "měsíční splátka, hypotéka 4,7 mil. Kč na 30 let" }, // fakta: hypoteka_splatka_cr, hypoteka_sazba_cr
   },
   {
-    mood: "thinking",
     title: "Stejná banka, jiná země",
     text: <>Stejná banka nabízela na Slovensku stejný produkt za <b>3,69 %</b>. Splátka by tam byla <b>21 607 Kč</b> měsíčně.</>,
-    bobr: "Stejný produkt, stejná banka. Proč se cena liší?",
     scena: { // fakta: hypoteka_sazba_cr, hypoteka_sazba_sk
       typ: "srovnani",
       nadpis: "Sazba hypotéky, stejná banka",
@@ -38,25 +34,18 @@ const steps: StoryStep[] = [
     },
   },
   {
-    mood: "surprised",
     title: "Za 30 let",
     text: <>Česká rodina zaplatí na úrocích <b>4 321 079 Kč</b>, slovenská <b>3 078 421 Kč</b>. Rozdíl je <b>1 242 657 Kč</b> za stejný dům.</>,
-    bobr: "Víc než milion korun za totéž.",
     scena: { typ: "cislo", hodnota: 1242657, jednotka: "Kč", popis: "rozdíl na úrocích za 30 let, Česko oproti Slovensku" }, // fakta: hypoteka_rozdil_uroky
   },
   {
-    mood: "neutral",
     title: "A dovolená taky",
     text: <>Chorvatsko dnes platí eurem. Při každé směně korun za eura platíš „malou daň“ <b>2 až 3 %</b>. Na dovolené za <b>1 500 EUR</b> to dělá zhruba <b>1 100 Kč</b> skrytých nákladů.</>,
-    bobr: "Všech 5 oblíbených českých destinací je v eurozóně. Poplatek platíš pořád dokola.",
     scena: { typ: "cislo", hodnota: 1100, jednotka: "Kč", popis: "skrytých nákladů při směně na cestu za 1 500 EUR" }, // fakta: dovolena_skryte_naklady, transakcni_poplatek
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co by se změnilo",
-    text: <>Návrh má tři kroky: veřejná debata a shoda, splnění maastrichtských kritérií a pak euro, nejdříve <b>2 roky</b> po vstupu do ERM 2. Čím déle otálíme, tím víc platíme.</>,
-    bobr: "Rychle to nebude. Ukážu ti kroky jeden po druhém.",
+    text: <>Návrh má tři kroky: veřejná debata a shoda, splnění maastrichtských kritérií a pak euro, nejdříve <b>2 roky</b> po vstupu do ERM 2.</>,
     scena: { // fakta: hypoteka_sazba_cr, hypoteka_sazba_sk, hypoteka_rozdil_uroky (cile)
       typ: "predtim-potom",
       predtim: { hodnota: "4,94 %", popis: "sazba hypotéky v Česku dnes" },
@@ -79,7 +68,7 @@ export const euro: TopicConfig = {
   kratkyNazev: "Euro",
   kapitola: data.kapitola,
   pilir: "Trh a kapitál",
-  popisMeta: "Na hypotéce 4,7 mil. Kč na 30 let zaplatí Čech na úrocích o 1 242 657 Kč víc než Slovák. Proč to tak je a co s tím navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "Na hypotéce 4,7 mil. Kč na 30 let zaplatí Čech na úrocích o 1 242 657 Kč víc než Slovák. Proč to tak je a co s tím navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč Čech platí za stejnou hypotéku o 1,2 milionu víc než Slovák?",
     value: data.hook.hodnota,
@@ -87,7 +76,6 @@ export const euro: TopicConfig = {
     label: "na úrocích navíc, hypotéka 4,7 mil. Kč na 30 let, Česko oproti Slovensku",
     lede: "Stejná banka, stejný produkt, tříletá fixace. Sazba 4,94 % v Česku oproti 3,69 % na Slovensku.",
     source: "ČSOB / Este, nabídka červen až červenec 2026; studie, kap. 2.2.",
-    bobr: "Přes milion korun za totéž. Jen proto, že platíš korunou? Pojď se na to podívat.",
   },
   srovnani: {
     nadpis: "Česko a Slovensko, stejná banka",
@@ -114,13 +102,13 @@ export const euro: TopicConfig = {
   pribehNadpis: "Stejná hypotéka, v korunách dražší",
   steps,
   proc: {
-    uvod: "Studie popisuje čtyři místa, kde se platí za malou měnu: u domácností, při směně, u malých firem a u státu. Pátý bod je shrnutí.",
+    uvod: "Studie popisuje čtyři místa, kde se platí za malou měnu: u domácností, při směně, u malých firem a u státu.",
     retezec: data.priciny.filter((p) => [1, 2, 3, 4].includes(p.poradi)).map((p) => ({ nazev: p.pricina, popis: p.popis })),
     loop: { nazev: "a každý rok znovu", popis: "Čím déle otálíme, tím víc platíme: na hypotékách, na obsluze státního dluhu i na kurzových nákladech." },
     dalsi: data.priciny.filter((p) => ![1, 2, 3, 4].includes(p.poradi)).map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Sazby hypoték, státní dluh a poplatky za směnu",
     grafy: [
       {
         typ: "compare",
@@ -147,7 +135,7 @@ export const euro: TopicConfig = {
     ],
     poznamka: "Státní dluh dosáhne koncem roku 2026 téměř 4 bilionů korun. Česko si půjčuje o 1 až 1,5 procentního bodu dráže než srovnatelné země eurozóny (studie, kap. 2.2).",
   },
-  opatreniUvod: "Tři kroky za sebou. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Tři kroky za sebou: veřejná debata a politická shoda, maastrichtská kritéria se vstupem do ERM 2 a přijetí eura.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile,
   stoji: {
@@ -155,7 +143,6 @@ export const euro: TopicConfig = {
       "Po přijetí eura by Česko přišlo o vlastní měnovou politiku. O sazbách by už nerozhodovala ČNB a kurz koruny by přestal sloužit jako nárazník. Stát by musel dlouhodobě držet fiskální disciplínu: deficit pod 3 % HDP a dluh pod 60 % HDP nebo klesající.",
       "Méně vydělá finanční sektor, který dnes sčítá zisky za převody měn a zajištění kurzu. Studie ztrátu vlastní měnové politiky nevyčísluje. Tvrdí, že velké exportní firmy už v eurech obchodují a že ochranná funkce kurzu pro domácnosti a malé firmy neplatí.",
     ],
-    bobr: "Euro je dlouhá cesta a není zadarmo. Tuhle stranu účtu ti taky ukážu.",
   },
   kalkulacky: [KalkulackaEuro],
   garant: {

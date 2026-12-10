@@ -94,11 +94,8 @@ Každé video má namluvený komentář a hudební podkres, titulky zůstávají
 
 - Text komentáře je v poli `narration` scénáře (`video/scripts/<slug>.ts`): šest odstavců (hook, problem, proc, navrh,
   dopad, outro), čísla slovy, tykání. Outro je ve všech tématech stejné.
-- Namluvení: ElevenLabs, model `eleven_v3`, jedna generace na odstavec. Hlas podle garanta kapitoly (`GARANTI[id].zena`):
-  mužský „Kuba“ (`Lr0h58bpmHY6zGpS4Hef`) pro kapitoly s garantem, ženský „Aneta“ (`kIlcjzuo6CyT7P5qkQYg`) pro kapitoly
-  s garantkou (euro, práce, ženy, exekuce). Úvodní video (mluví rada) zůstává v hlasu Katty (`7JbZPqJGWUfXXBim0T8U`).
-  Narace v `video/scripts/*.ts` jsou psané s čísly slovy a bez zkratek, aby je TTS nečetl špatně.
-  Soubory `public/audio/<slug>/<scena>.mp3`. Hudba: ElevenLabs Music, `public/audio/music/bed.mp3` (80 s, instrumentální).
+- Namluvení: jeden soubor na odstavec, `public/audio/<slug>/<scena>.mp3`. Narace jsou psané s čísly slovy a bez zkratek.
+  Hudební podkres: `public/audio/music/bed.mp3` (80 s, instrumentální).
 - `node scripts/audio-manifest.mjs` změří délky (ffprobe) do `video/audio-manifest.json`; Remotion podle něj nastaví
   délku scén (řeč + dozvuk) a rozloží karty ve scéně podle vět komentáře. Téma bez zvuku v manifestu se vyrenderuje
   jako dřív (délka z délky textu).
@@ -115,15 +112,15 @@ Každé video má namluvený komentář a hudební podkres, titulky zůstávají
   ostatní stránky výchozí (`app/opengraph-image.tsx`).
 - Strukturovaná data (schema.org, `lib/seo.ts`): WebSite + Organization na všech stránkách, na tématech Article (autor = garant),
   BreadcrumbList a VideoObject s přepisem komentáře.
-- Pro AI asistenty a generativní vyhledávače (GEO) je `/llms.txt` (`app/llms.txt/route.ts`): shrnutí webu a všech témat s čísly.
+- Pro asistenty a vyhledávače s generovanými odpověďmi (GEO) je `/llms.txt` (`app/llms.txt/route.ts`): shrnutí webu a všech témat s čísly.
 - Sdílení: na stránce tématu tlačítka Sdílet (Web Share API na telefonu, jinak Facebook, X, LinkedIn, Bluesky, kopírování odkazu).
 - Sítě členů PEER: `data/tym.json` (jen ověřené odkazy z lide.pirati.cz, pirati.cz nebo osobních webů; jinak `null`),
-  zobrazuje se na `/jak-vznikl` a na kartě garanta tématu.
+  zobrazuje se na `/o-webu` a na kartě garanta tématu.
 - Pro sdílení (`/pro-sdileni`, `data/sdileni.json`): hotové příspěvky pro Facebook, X, Instagram a LinkedIn ke každému
   tématu, s odkazy na reel, široké video a náhled; strojově `/pro-sdileni/balicek.json`.
 - Pro média (`/pro-media`, `data/media.json`): shrnutí na jednu stranu, 14 čísel se zdroji, citace garantů, tým, loga
   a ověřené kontakty (tisková mluvčí z pirati.cz/kontakt); textová verze `/pro-media/souhrn.txt`.
-- English (`/en`, `data/en.json`): jednostránkové shrnutí přeložené DeepL a ručně upravené; odkazy vedou na české stránky.
+- English (`/en`, `data/en.json`): jednostránkové shrnutí v angličtině; odkazy vedou na české stránky.
 
 ## Další stránky
 
@@ -134,7 +131,7 @@ Každé video má namluvený komentář a hudební podkres, titulky zůstávají
 - `/moje-obec` (`data/kraje.json`, `components/MapaKraju.tsx`): mapa krajů; studie čísla po krajích skoro nemá, proto jsou
   to aktuální data veřejných zdrojů (exekuce, nezaměstnanost, mzdy, HDP) a stránka to říká.
 - „Našel jsi chybu?“ (`components/NahlasitChybu.tsx`): předvyplněný e-mail a nové issue na GitHubu, u garanta tématu,
-  na `/jak-vznikl` a v patičce.
+  na `/o-webu` a v patičce.
 
 ## Jak přidat další téma
 

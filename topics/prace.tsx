@@ -13,38 +13,27 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Plný úvazek na minimálce",
     text: <>Kdo pracuje na plný úvazek za minimální mzdu, bere <b>22 400 Kč</b>. To je jen <b>43 %</b> průměrné mzdy. Až <b>80 %</b> lidí na minimálce má přitom nárok na sociální dávky.</>,
-    bobr: "Plný úvazek a pořád nárok na dávky. To je divné.",
     scena: { typ: "podil", hodnota: 80, popis: "lidí na minimálce má nárok na sociální dávky" }, // fakta: narok_na_davky, minimalni_mzda_2026, minimalni_mzda_podil
   },
   {
-    mood: "thinking",
     title: "Dohoda místo smlouvy",
     text: <>Zaměstnavatel tě může vést na dohodu o provedení práce. DPP umožňuje obcházet pojistné odvody. Kdo na ni pracuje, přichází o sociální pojistné nároky.</>,
-    bobr: "DPP je pro firmu pohodlná, pro zaměstnance ne.",
   },
   {
-    mood: "surprised",
     title: "Sousedé nás předběhli",
     text: <>Minimální mzda je v Polsku <b>27 600 Kč</b>, v Litvě <b>28 000 Kč</b> a v Chorvatsku <b>25 500 Kč</b>. U nás je <b>22 400 Kč</b>. Česko dlouho lákalo investory levnou prací a okolní země nás dohnaly.</>,
-    bobr: "Levná práce byla výhoda. Dnes je to past.",
     scena: { typ: "srovnani", jednotka: "Kč", popis: "Minimální mzda v roce 2026", polozky: [{ nazev: "Litva", hodnota: 28000 }, { nazev: "Polsko", hodnota: 27600 }, { nazev: "Chorvatsko", hodnota: 25500 }, { nazev: "Česko", hodnota: 22400, zvyrazni: true }] }, // fakta: minimalni_mzda_2026, minimalni_mzda_polsko; Litva a Chorvatsko z grafy.minimalniMzdy
   },
   {
-    mood: "neutral",
     title: "Přeučit se nejde",
     text: <>Kdo se chce přeučit, moc pomoci nedostane. Na rekvalifikace šlo v roce 2023 jen <b>0,005 % HDP</b>, průměr OECD je <b>0,1 %</b>. V 1. pololetí 2026 se počet rekvalifikací propadl o <b>80 %</b>.</>,
-    bobr: "Dveře ven jsou skoro zavřené.",
     scena: { typ: "cislo", hodnota: 0.005, desetinna: 3, jednotka: "% HDP", popis: "šlo na rekvalifikace v roce 2023, průměr OECD je 0,1 %" }, // fakta: rekvalifikace_podil_hdp, oecd_prumer_hdp
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Minimální mzda vzroste na <b>50 %</b> průměrné mzdy. Kdo přijde o práci, dostane v prvních <b>2 měsících</b> 80% podporu. Na kurzy bude mít osobní vzdělávací účet.</>,
-    bobr: "Čtyři opatření. Ukážu ti je jedno po druhém.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "43 %", popis: "minimální mzda z průměrné dnes" }, potom: { hodnota: "50 %", popis: "cíl: minimální mzda z průměrné" } }, // fakta: minimalni_mzda_podil, navrh_minimalni_mzda
   },
 ];
@@ -58,7 +47,7 @@ export const prace: TopicConfig = {
   kratkyNazev: "Práce",
   kapitola: "1.3",
   pilir: "Lidský potenciál",
-  popisMeta: "Minimální mzda 22 400 Kč je jen 43 % průměrné mzdy, méně než v Polsku, Litvě i Chorvatsku. Proč je levná práce past a co navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "Minimální mzda 22 400 Kč je jen 43 % průměrné mzdy, méně než v Polsku, Litvě i Chorvatsku. Proč je levná práce past a co navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč je u nás levná práce past?",
     value: 22400,
@@ -66,7 +55,6 @@ export const prace: TopicConfig = {
     label: "43 % průměrné mzdy, nižší než v Polsku, Litvě i Chorvatsku",
     lede: "Průměrná mzda dosahuje jen 60–65 % průměru EU. Až 80 % lidí na minimální mzdě má přitom nárok na dávky, takže nízké mzdy doplácí stát. Na rekvalifikace šlo v roce 2023 jen 0,005 % HDP, průměr OECD je 0,1 %.",
     source: "Eurostat 2026, studie s. 24.",
-    bobr: "Dvaadvacet tisíc čtyři sta. Tolik je minimální mzda. Pojď, ukážu ti, proč je to past pro lidi i pro stát.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom proti sousedům",
@@ -97,7 +85,7 @@ export const prace: TopicConfig = {
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Další vzdělávání a rekvalifikace v číslech",
     grafy: [
       {
         typ: "bar",
@@ -128,7 +116,7 @@ export const prace: TopicConfig = {
     ],
     poznamka: "Index u rekvalifikací je jen přepočet meziročního poklesu o 80 %, absolutní počty studie neuvádí.",
   },
-  opatreniUvod: "Čtyři opatření, která se navzájem doplňují. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Čtyři opatření, která se navzájem doplňují.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile.map((c) => ({ ...c, hodnota: String(c.hodnota) })),
   stoji: {
@@ -137,7 +125,6 @@ export const prace: TopicConfig = {
       "Vyšší minimální mzda může některé firmy tlačit k propouštění nebo k automatizaci. Studie to bere jako záměr, chce firmy přimět ke zvyšování produktivity. Omezení DPP ztíží přivýdělky těm, kdo je dnes používají.",
       "Víc peněz na rekvalifikace bude stát státní rozpočet. Dnes jde na ně asi 0,005 % HDP, průměr OECD je 0,1 %. Studie náklady této kapitoly nevyčísluje, u omezení DPP počítá s vyššími příjmy rozpočtů.",
     ],
-    bobr: "Jistota za pružnost, to je dohoda. Neschovám ti, kdo co platí.",
   },
   kalkulacky: [KalkulackaMzda],
   garant: {

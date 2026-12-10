@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import data from "@/data/kraje.json";
-import { GarantBubble } from "@/components/GarantBubble";
 import { MapaKraju, type Kraj, type Metrika } from "@/components/MapaKraju";
 import styles from "./page.module.css";
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/moje-obec" },
 };
 
-/* Kartogram krajů z data/kraje.json. Studie má čísla po krajích jen v obrázcích, proto jsou čísla z veřejných zdrojů
+/* Mapa krajů z data/kraje.json. Studie má čísla po krajích jen v obrázcích, proto jsou čísla z veřejných zdrojů
    a u každé metriky je řečeno, odkud jsou (zeStudie, zdroj). */
 export default function MojeObecPage() {
   const kraje = data.kraje as Kraj[];
@@ -23,23 +22,17 @@ export default function MojeObecPage() {
     <article className={styles.page}>
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.heroText}>
-          <p className="eyebrow">Po krajích</p>
           <h1>Jak je na tom můj kraj</h1>
           <p className={styles.lede}>
-            Strategie mluví o celé zemi, ale bydlí se v konkrétním kraji. Tady jsou čísla pro každý ze čtrnácti krajů:
-            exekuce, nezaměstnanost, mzdy a HDP. Vyber svůj a porovnej ho s průměrem ČR.
+            Exekuce, nezaměstnanost, mzdy a HDP pro každý ze čtrnácti krajů. Vyber svůj a porovnej ho s průměrem ČR.
           </p>
         </div>
-        <GarantBubble kdo="rada" mood="thinking" side="left">
-          Kolik lidí v tvém kraji čelí exekuci a kolik si vydělají? Klepni na dlaždici, ať to vidíš.
-        </GarantBubble>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="mapa">
         <h2 id="mapa">Mapa krajů</h2>
         <p className="prose muted">
-          Každý kraj je jedna dlaždice, zhruba tam, kde na mapě leží. Není to přesná zeměpisná mapa, takže Praha je na ní stejně
-          velká jako Jihočeský kraj. Barva ukazuje hodnotu, čím tmavší, tím vyšší číslo.
+          Barva ukazuje hodnotu: čím tmavší kraj, tím vyšší číslo.
         </p>
         <MapaKraju kraje={kraje} metriky={metriky} />
       </section>
@@ -84,7 +77,7 @@ export default function MojeObecPage() {
       <section className={`wrap ${styles.section} ${styles.last}`} aria-labelledby="temata">
         <h2 id="temata">Co s tím strategie dělá</h2>
         <p className="prose">
-          Čísla nejsou verdikt, jen výchozí bod. Každé téma, ke kterému se tu čísla vážou, má vlastní stránku s opatřeními a cíli.
+          Každé téma, ke kterému se tu čísla vážou, má vlastní stránku s opatřeními a cíli.
         </p>
         <ul className={styles.links}>
           {temata.map(([slug, nazev]) => (

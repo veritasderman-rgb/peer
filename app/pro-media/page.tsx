@@ -170,7 +170,7 @@ export default function ProMediaPage() {
         </ul>
         <p className="src">
           <b>Zdroj:</b> <a href="https://peer.pirati.cz/" target="_blank" rel="noreferrer">peer.pirati.cz</a>. Odkazy na profily
-          jsou jen ověřené; kdo žádný nemá, tu žádný nemá. <Link href="/jak-vznikl">Víc o tom, kdo je kdo a kdo postavil tento web</Link>.
+          jsou jen ověřené; kdo žádný nemá, tu žádný nemá. <Link href="/kdo-je-kdo">Kdo je kdo</Link>.
         </p>
       </section>
 
@@ -306,14 +306,13 @@ export default function ProMediaPage() {
         <div className={`card ${styles.citovat}`}>
           <p className={styles.citovatText}>Hospodářská strategie 2026–2035, Pirátská expertní ekonomická rada, 2026.</p>
           <p>
-            Plné znění: <a href={PDF} target="_blank" rel="noreferrer">{PDF.replace("https://", "")}</a>
+            Plné znění: <a href={abs("/strategie")}>{abs("/strategie").replace("https://", "")}</a> (HTML), <a href={PDF} target="_blank" rel="noreferrer">PDF</a>
           </p>
           <p>
             Vysvětlení pro lidi, s čísly a zdroji: <a href={abs("/")}>{abs("/")}</a>
           </p>
           <p className="src">
-            Číslo cituj ze studie, ne z tohoto webu: u každého čísla je uvedena kapitola a strana. Tento web je převyprávění,
-            vznikl s pomocí AI a za správnost strategie ručí její autoři.
+            Číslo cituj ze studie, ne z tohoto webu: u každého čísla je uvedena kapitola a strana. Tento web je převyprávění, za správnost strategie ručí její autoři.
           </p>
         </div>
       </section>

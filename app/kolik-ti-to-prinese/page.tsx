@@ -13,7 +13,6 @@ import zaplaceni from "@/data/zaplaceni.json";
 import { getTopic } from "@/topics";
 import { abs } from "@/lib/site";
 import { sestavData } from "@/lib/kviz";
-import { GarantBubble } from "@/components/GarantBubble";
 import { Kviz } from "@/components/Kviz";
 import styles from "./page.module.css";
 
@@ -22,7 +21,7 @@ const CESTA = "/kolik-ti-to-prinese";
 export const metadata: Metadata = {
   title: "Kolik ti strategie přinese?",
   description:
-    "Pět rychlých otázek o tvé situaci a poctivý odhad podle Hospodářské strategie PEER: co by ti mohla přinést, co tě bude stát a odkud každé číslo je. Se sdílecím obrázkem.",
+    "Pět otázek o tvé situaci a odhad podle Hospodářské strategie PEER: co by ti mohla přinést, co tě bude stát a odkud každé číslo je. Se sdílecím obrázkem.",
   alternates: { canonical: CESTA },
 };
 
@@ -38,16 +37,12 @@ export default function KolikTiToPrinesePage() {
     <article className={styles.page}>
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.heroText}>
-          <p className="eyebrow">Kvíz · odhad podle studie</p>
           <h1>Kolik ti strategie přinese?</h1>
           <p className={`prose ${styles.lede}`}>
-            Pět rychlých otázek o tom, jak žiješ. Pak ti ukážeme, co by ti Hospodářská strategie PEER mohla přinést a co
-            tě bude stát. Jen z čísel, která studie uvádí, a u každého řádku je zdroj.
+            Odpověz na pět otázek o tom, jak žiješ, a uvidíš, co by ti Hospodářská strategie PEER mohla přinést a co tě
+            bude stát. Počítáme jen s čísly ze studie, u každého řádku je zdroj.
           </p>
         </div>
-        <GarantBubble kdo="rada" mood="thinking" side="left" size={150}>
-          Žádné sliby. Spočítám jen to, co studie opravdu říká, i s tím, co tě to bude stát.
-        </GarantBubble>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-label="Otázky a výsledek">

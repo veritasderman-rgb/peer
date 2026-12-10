@@ -12,11 +12,6 @@
   display: grid;
   gap: 0.9rem;
 }
-.bobrBox {
-  display: grid;
-  justify-items: start;
-  gap: 0.6rem;
-}
 /* scéna aktivního kroku pod garantem; ztlumená, když patří k dřívějšímu kroku */
 .panelScena {
   animation: story-scena-in 0.45s ease-out both;
@@ -69,18 +64,6 @@
 .rail li[data-done] .dot::before { background: var(--ink); }
 .dot[aria-current]::before { background: var(--sun); border-color: var(--ink); transform: scale(1.35); }
 .dot:hover::before { background: var(--sun); }
-/* poznámka garanta ke kroku: klidná karta se žlutou linkou vlevo */
-.bubble {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--sun);
-  border-radius: 0;
-  padding: 0.6rem 0.9rem;
-  font-size: var(--s-1);
-  line-height: 1.4;
-  max-width: 30ch;
-  text-align: left;
-}
 .steps {
   display: grid;
   gap: 1rem;
@@ -115,14 +98,12 @@
     padding-block: 0.4rem;
     border-bottom: 1px solid var(--line);
   }
-  .bobrBox { grid-template-columns: auto minmax(0, 1fr); align-items: center; text-align: left; }
   .sticky { gap: 0.25rem; }
   .panelScena { display: none; }
   .inlineScena { display: block; margin-bottom: 0.3rem; }
   .dot { width: 18px; height: 18px; }
   .dot::before { width: 8px; height: 8px; }
   .rail li + li::before { width: 10px; }
-  .bubble { max-width: none; }
   .step { min-height: 0; opacity: 1; padding: 1rem 1rem; }
   .steps { padding-bottom: 1rem; }
 }

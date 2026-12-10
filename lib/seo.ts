@@ -5,7 +5,7 @@ import { FPS, buildTimeline } from "@/video/timeline";
 
 /* Objekty JSON-LD pro web (WebSite, Organization) a pro stránku tématu (Article + VideoObject + Breadcrumb).
    Garant kapitoly je autor; vydavatel je PEER. Přepis videa se dává do VideoObject, ať ho vyhledávače
-   a AI asistenti umí citovat. */
+   a asistenti umí citovat. */
 
 export function webJsonLd() {
   return {

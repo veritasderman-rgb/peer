@@ -1,7 +1,7 @@
 .page { display: block; }
 .section { padding-block: 3.5rem 0; display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
 .last { padding-bottom: 4rem; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: 3rem 1rem; }
+.hero { display: grid; gap: 1rem; padding-block: 3rem 1rem; }
 .heroText { display: grid; gap: 0.9rem; min-width: 0; }
 .lede { font-size: var(--s1); max-width: 44ch; overflow-wrap: anywhere; }
 
