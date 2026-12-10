@@ -1,4 +1,6 @@
+import { Graf } from "./Graf";
 import { GrafZPdf } from "./GrafZPdf";
+import { grafy } from "@/content/grafy";
 import type { Blok } from "@/lib/topics";
 import styles from "./PlneZneni.module.css";
 
@@ -28,7 +30,11 @@ export function PlneZneni({ bloky, zdroje, prefix = "k11" }: { bloky: Blok[]; zd
       {bloky.map((b, i) => {
         if (b.typ === "h3") return <h2 key={i} className={styles.h3}>{b.text}</h2>;
         if (b.typ === "p") return <p key={i}>{withRefs(b.text, prefix)}</p>;
-        if (b.typ === "obr") return <GrafZPdf key={i} {...b} />;
+        if (b.typ === "obr") {
+          /* grafy a tabulky se kreslí z dat, mapy zůstávají jako vektor z PDF */
+          const spec = grafy[b.src.split("/").pop()!.replace(/\.jpg$/, "")];
+          return spec ? <Graf key={i} spec={spec} titulek={b.titulek} alt={b.alt} /> : <GrafZPdf key={i} {...b} />;
+        }
         if (b.typ === "ul")
           return (
             <ul key={i}>

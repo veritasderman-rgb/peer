@@ -13,7 +13,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/exekuce-1.jpg",
-    svg: "/strategie/grafy/exekuce-1.svg",
     titulek: "Exekuce v číslech, konec roku 2025 a polovina roku 2026",
     data: "2025 · (data k 31. 12. 2025) · 2026 · (data k 30. 6. 2026) · 566 tis. · osob v exekuci · 6,5 % · podíl osob v exekuci 15+ · 590 tis. · osob v exekuci · 6,4 % · podíl osob v exekuci 15+ · 3,1 mil. · exekučních řízení · 5,1 · ∅ počet exekucí na osobu · 3,0 mil. · exekučních řízení · 5,1 · ∅ počet exekucí na osobu · 545 mld. Kč · celkově vymáhaná částka · 914 tis. Kč · ∅ částka na osobu · 542 mld. Kč · celkově vymáhaná částka · 919 tis. Kč · ∅ částka na osobu · 375 tis. · osob se 3+ exekucemi · 88 tis. · osob s 10+ exekucemi · 368 tis. · osob se 3+ exekucemi · 86 tis. · osob s 10+ exekucemi · 60 tis. · mladých do 30 let · 66 tis. · osob nad 65 let · 59 tis. · mladých do 30 let · 66 tis. · osob nad 65 let · Aktuální data vs předchozí rok · Pozn. 1 – data neobsahují daňové a právní exekuce vedené např. ČSSZ, FÚ, Celní správou, obcemi (cca statisíce řízení) · Pozn. 2 – data obsahují i exekuce osob, které procházejí oddlužením (cca 80 tisíc), protože ty se ukončují až po úspěšném · dokončení oddlužení. V případě zrušení oddlužení takové exekuce naopak pokračují. · Zdroj dat: Exekutorská komora ČR (Centrální evidence exekucí)",
     sirka: 1136,
@@ -31,6 +30,7 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/exekuce-2.jpg",
+    svg: "/strategie/grafy/exekuce-2.svg",
     titulek: "Podíl osob v exekuci podle okresů a krajů ČR, průměr ČR 6,4 %",
     data: "Exekuce jsou v Česku silně regionální záležitost · Podíl osob v exekuci podle krajů ČR · <2,5 % · 5 % · 7,5 % · 10 % · 12,5 % · >12,5 % · Průměr ČR: 6,4 % · Zdroj dat o exekucích: Exekutorská komora ČR, data licencována pod CC BY 4.0 · Zdroj ostatních dat: ČSÚ · Mapové podklady od ČÚZK licencovány pod CC BY 4.0",
     sirka: 1136,
@@ -85,7 +85,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/exekuce-3.jpg",
-    svg: "/strategie/grafy/exekuce-3.svg",
     titulek: "Měřitelné cíle reformy exekucí do roku 2030",
     data: "Měřitelné cíle reformy exekucí do roku 2030 · Cíl · Výchozí stav (2025) Cíl (6 let) · Počet lidí v exekuci · 590 000 · ≤ 413 000 (−30 %) · Roční pokles vymáhané částky · ~5 mld. Kč · ~10 mld. Kč (×2) · Lidé vrácení na legální trh práce · — · +200 000",
     sirka: 1136,

@@ -29,7 +29,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/vzdelanost-1.jpg",
-    svg: "/strategie/grafy/vzdelanost-1.svg",
     titulek: "Míra účasti dětí ve vzdělávání a péči v raném dětství v zemích OECD podle věku, 2022",
     data: "Česko má jeden z nejnižších podílů dětí do 3 let zapojených do vzdělávání · a péče v raném dětství v OECD · Míra účasti ve vzdělávání a péči v raném dětství (ECEC) a v primárním vzdělávání podle věku, v %, 2022 · TUR · LUX · POL · CRI · JPN · MEX · FRA · CZE · SVK · HUN · ITA · COL · IRL · GBR · CHL · AUT · OECD · EST · LVA · LTU · FIN · DEU · NZL · ESP · AUS · SVN · SWE · ISL · DNK · ISR · N0R · KOR · 100 · 100 · 80 · 80 · 60 · 60 · 40 · 40 · 20 · 20 · 0 · 0 · 0–2 roky · 3–5 let · 6 let · Zdroj: OECD (2024), Education at a Glance 2024: OECD Indicators, OECD Publishing, Paris",
     sirka: 1136,
@@ -125,7 +124,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/vzdelanost-2.jpg",
-    svg: "/strategie/grafy/vzdelanost-2.svg",
     titulek: "Rozdělení mladých lidí ve věku 18–24 let podle zapojení do vzdělávání a zaměstnání v zemích OECD, v procentech",
     data: "Rozdělení mladých lidí ve věku 18–24 let podle zapojení do vzdělávání · a zaměstnání, v procentech. · Zdroj: OECD (2023) · Turecko · Česká republika · Kolumbie · Chile · Brazílie · Itálie · Argentina · Kostarika · Rumunsko · Mexiko · Izrael · Španělsko · Řecko · Bulharsko · USA · Francie · Estonsko · Průměr OECD · Nový Zéland · Litva · Průměr EU25 · Maďarsko · Slovensko · Polsko · Švýcarsko · Lotyšsko · Kanada · Velká Británie · Portugalsko · Finsko · Rakousko · Austrálie · Dánsko · Belgie · Irsko · Slovinsko · Německo · Švédsko · Norsko · Island · Nizozemsko · 100 · 80 · 60 · 40 · 0 · 20 · zaměstnaný, nevzdělávající se · vzdělávající se · NEET",
     sirka: 1136,
@@ -188,7 +186,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/vzdelanost-3.jpg",
-    svg: "/strategie/grafy/vzdelanost-3.svg",
     titulek: "Souvislost mezi terciárním vzděláním dospělých a jejich rodičů v evropských zemích",
     data: "0 · 10 · 20 · 30 · 40 · 50 · 60 · 0 · 10 · 20 · 30 · 40 · 50 · 60 · Bulgaria · Slovak Republic · Poland · Greece · Portugal · Romania · Italy · Croatia · Czechia · Hungary · Spain · Slovenia · France · Average · Latvia · Austria · Belgium · Luxembourg · Ireland · Switzerland · Lithuania · Netherlands · Finland · Denmark · Norway · Estonia · Sweden · Souvislost mezi terciárním vzděláním dospělých a jejich rodičů · Podíl osob ve věku 25–64 let s terciárním vzděláním a podíl osob, jejichž alespoň jeden rodič · dosáhl terciárního vzdělání, v % · Share of tertiary – educated adults (%) · Share of adults with at least one tertiary – educated parent (%)",
     sirka: 1136,

@@ -13,7 +13,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/euro-1.jpg",
-    svg: "/strategie/grafy/euro-1.svg",
     titulek: "Podíl exportu zboží mířícího do eurozóny",
     data: "Země · Export zboží mířícího do eurozóny (podíl na celkovém exportu v %) · Česko · 61% · Rakousko · 50% · Řecko · 44% · Slovensko · 43% · Dánsko · 39% · Zdroj: Harvard Atlas of Economic Complexity1",
     sirka: 1136,
@@ -27,7 +26,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/euro-2.jpg",
-    svg: "/strategie/grafy/euro-2.svg",
     titulek: "Hypotéka v Česku (4,94 %) a na Slovensku (3,69 %)",
     data: "Česko (4,94 %) · Slovensko (3,69 %) · Měsíční splátka · 25 059 Kč · 21 607 Kč · Celkové úroky · 4 321 079 Kč · 3 078 421 Kč · Rozdíl · — · –1 242 657 Kč",
     sirka: 1136,

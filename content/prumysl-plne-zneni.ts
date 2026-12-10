@@ -29,7 +29,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/prumysl-1.jpg",
-    svg: "/strategie/grafy/prumysl-1.svg",
     titulek: "Umíme vyrábět jako nejbohatší ekonomiky světa",
     data: "Umíme vyrábět jako nejbohatší ekonomiky světa · Zdroje: Harvard Growht Lab. Atlas od Economic Complexity (pořadí EWCI, data 2024), MMF, World Economic Outlook (duben 2026). · 0 · 25 · 50 · 75 · 100 · 125 · 150 · 175 · 57 · 102 · 90 · 65 · 164 · 74 · 60 · 56 · 1. Japonsko · 3. Tchaj-wan · 4. J. Korea5 · . Singapur · 8. Izrael",
     sirka: 1136,
@@ -67,7 +66,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/prumysl-2.jpg",
-    svg: "/strategie/grafy/prumysl-2.svg",
     titulek: "Zisky a dividendy od nás odtékají jako málokde v Evropě",
     data: "Zisky a dividendy od nás odtékají jako málokde v Evropě · Zdroje: Eurostat, Balance of Payment, ( červenec 2026), data 2025. · 0 · 2 · 4 · + 0,3 · + 1,7 · + 2,6 · + 3,6 · Bulharsko · Polsko · Slovensko · Rumunsko · Nizozemsko · Rakousko · Francie · Dánsko",
     sirka: 1136,
@@ -81,7 +79,6 @@ export const plneZneni: Blok[] = [
   {
     typ: "obr",
     src: "/strategie/grafy/prumysl-3.jpg",
-    svg: "/strategie/grafy/prumysl-3.svg",
     titulek: "Ve výzkumu za Evropou zaostáváme a rozdíl neumazáváme",
     data: "Ve výzkumu za Evropou zaostáváme a rozdíl neumazáváme · Zdroje: Eurostat, GERD by Sector of Performance, data 2010–2024, rok 2024 jako předběžný údaj. · 1,2 · 1,4 · 1,6 · 1,8 · 2,0 · 2,2 · 2,4 · 2,6 · 2,8 · 2010 · 2015 · 2020 · 2025 · 2030 · 2035 · EU-27: 2,24 % · 2030: · NAD 2,1 % · 2,5 % HDP",
     sirka: 1136,
