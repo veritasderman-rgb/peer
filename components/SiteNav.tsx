@@ -16,7 +16,6 @@ const polozky = [
 ];
 const dalsi = [
   { href: "/dopad", label: "Velký obraz" },
-  { href: "/otazky", label: "Otázky a námitky" },
   { href: "/co-si-o-tom-myslime", label: "Co si o tom myslíme" },
   { href: "/hospodarska-strategie", label: "Pilíře strategie" },
   { href: "/strategie", label: "Plné znění strategie" },

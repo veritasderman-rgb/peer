@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -10,12 +11,26 @@ export const plneZneni: Blok[] = [
     text: "Česko nedosahuje plného hospodářského výkonu mimo jiné proto, že drží 590 000 lidí v systému exekucí, ze kterého není úniku. Celková dlužná částka klesá ročně jen o 1 % (5 miliard korun), a to výhradně díky odpisu nevymahatelných pohledávek.[10] Systém dluhy nevymáhá. Likviduje je odpisem a po cestě ničí pracovní potenciál stovek tisíc lidí.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/exekuce-1.jpg",
+    sirka: 1136,
+    vyska: 786,
+    alt: "Tabulka: Exekuce v číslech, konec roku 2025 a polovina roku 2026. V polovině roku 2026 bylo v exekuci 590 tisíc osob, běželo 3,0 mil. exekučních řízení a celková vymáhaná částka činila 542 mld. Kč.",
+  },
+  {
     typ: "p",
     text: "Administrativní zátěž zaměstnavatelů dosahuje 500 až 3 000 Kč měsíčně na jednoho zaměstnance v exekuci.[11] Po započtení ztráty produktivity, fluktuace a nemocnosti jde o vyšší desítky tisíc korun ročně na pracovníka.",
   },
   {
     typ: "p",
     text: "Exekuční a dluhové pasti vytlačují část lidí z legální práce do šedé ekonomiky. Dostupné odhady dopadů na veřejné rozpočty se pohybují od jednotek po nižší desítky miliard korun ročně: Návrhy NERV mluvily o snížení dopadů předlužení na veřejné rozpočty v rozsahu 5–12 mld. Kč ročně (NERV / Úřad vlády, Redukce počtu lidí v předlužení a související šedé ekonomiky), PAQ Research vyčísluje potenciální přínos efektivnějšího nastavení oddlužení a dávek na 9–15 mld. Kč ročně (PAQ Research, Kde ušetřit 100 miliard a nezničit stát) a exekutor Petr Kučera uvádí, že zavedení teritoriality exekutorů by mohlo státu přinést minimálně 16,5 mld. Kč ročně (e15, rozhovor s Petrem Kučerou, Bilionový byznys s pohledávkami musí skončit).",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/exekuce-2.jpg",
+    sirka: 1136,
+    vyska: 1006,
+    alt: "Mapa: Podíl osob v exekuci podle okresů a krajů ČR, průměr ČR 6,4 %.",
   },
   {
     typ: "h3",
@@ -61,6 +76,13 @@ export const plneZneni: Blok[] = [
         text: "Zabezpečí, aby samoživitelé po srážkách neklesali pod hranici chudoby (dnes: cca 10 900–11 500 Kč, pod hranicí chudoby 12 818 Kč).",
       },
     ],
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/exekuce-3.jpg",
+    sirka: 1136,
+    vyska: 280,
+    alt: "Tabulka: Měřitelné cíle reformy exekucí do roku 2030. Počet lidí v exekuci z 590 000 na nejvýše 413 000, roční pokles vymáhané částky z 5 na 10 mld. Kč, 200 000 lidí vrácených na legální trh práce.",
   },
   {
     typ: "h3",

@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -10,12 +11,33 @@ export const plneZneni: Blok[] = [
     text: "Polsko, Litva a Slovinsko předběhly Česko v průměrné mzdě. Není to proto, že by čeští muži brali méně než jejich protějšky za hranicemi. Jsou to české ženy, které vydělávají výrazně méně než Polky nebo Litevky. Mzdová mezera mezi muži a ženami dosahuje v Česku 18 %, což je druhé nejvyšší číslo v EU.[9] Nevyužitý potenciál žen je přímou brzdou české ekonomiky.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zeny-1.jpg",
+    sirka: 1136,
+    vyska: 406,
+    alt: "Tabulka: Vliv mzdové mezery. Průměrná mzda 2025, rozdíl v platech žen a mužů (2024) a průměrná mzda ženy. Litva 55 677 Kč, 10 %, 52 893 Kč. Česko 49 215 Kč, 18,5 %, 44 663 Kč. Polsko 51 815 Kč, 4 %, 50 779 Kč. Rumunsko 45 171 Kč, 3,7 %, 44 335 Kč.",
+  },
+  {
     typ: "p",
     text: "Nejde primárně o přímou diskriminaci. Problém je strukturální: mateřství, rodičovství a neformální péče ženy ekonomicky trvale znevýhodňují. Žena, která si pořídí dítě, vydělává v průběhu následujících dvaceti let průměrně o 10 % méně než bezdětná kolegyně. Největší ztrátu nesou vysokoškolačky, tedy ženy s největším potenciálem. Po návratu z rodičovské dovolené, která je v ČR jedna z nejdelších v Evropě, se ženy typicky vrací na horší pozice a s nižším platem. Následně jsou to potom opět ženy, které opouštějí zaměstnání, aby mohly pečovat o zdravotně postiženého člena domácnosti nebo seniora.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zeny-2.jpg",
+    sirka: 1136,
+    vyska: 909,
+    alt: "Graf: Rozdíl mezi mzdami žen a mužů v zemích EU. Estonsko 18,8 %, Česko 18,5 %, průměr EU 11,1 %.",
+  },
+  {
     typ: "p",
     text: "Problém se prohlubuje ve veřejném sektoru: platy žen ve veřejném sektoru jsou o 17 % nižší než platy mužů. To je největší rozdíl v celé EU. Naopak v Polsku berou ženy ve veřejném sektoru o 1 % více než muži.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zeny-3.jpg",
+    sirka: 1136,
+    vyska: 1072,
+    alt: "Tabulka: Rozdíl mezi výdělky žen a mužů ve veřejném a soukromém sektoru v %. Česko 17,4 % ve veřejném a 19,6 % v soukromém sektoru.",
   },
   {
     typ: "h3",
@@ -34,8 +56,22 @@ export const plneZneni: Blok[] = [
     text: "Kolik přinese jedno dodatečné obsazené místo v mateřské škole? Studie IDEA CERGE-EI jako první v ČR vyčíslila celkový fiskální přínos: jedno dodatečně obsazené místo ve školce vytvoří v průměru 0,54 nového pracovního místa, nejčastěji návratem matky na trh práce. Investice do předškolního vzdělávání má 1,8× vyšší návratnost než investice do základního, středního nebo vysokého školství.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zeny-4.jpg",
+    sirka: 1136,
+    vyska: 601,
+    alt: "Tabulka: Shrnutí výnosů a nákladů veřejných rozpočtů z dodatečného dítěte ve školce. Výdaje na jedno místo 95 032 Kč za rok, čistý dopad 46 604 až 64 304 Kč ročně.",
+  },
+  {
     typ: "p",
     text: "Podle výzkumníků z IDEA CERGE-EI přinese jedno pracovní místo 46 000 až 64 000 korun (vypočteno podle dat z roku 2023). Když číslo přepočítáme na současnou mzdovou hladinu a připočítáme dopady na zaměstnavatele a spotřebu domácností, činí přínos jednoho nového místa ve školce pro veřejné rozpočty více než 100 tisíc korun ročně, a to i v případě, že by byla ziskovost pro zaměstnavatele z těchto úvazků hluboko pod průměrem.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zeny-5.jpg",
+    sirka: 1136,
+    vyska: 500,
+    alt: "Tabulka: Roční přínos státu na jedno místo v dětské skupině podle zdroje příjmu, celkem více než 100 000 Kč.",
   },
   {
     typ: "h3",

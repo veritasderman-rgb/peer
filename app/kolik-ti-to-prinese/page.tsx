@@ -64,7 +64,7 @@ export default function KolikTiToPrinesePage() {
             HDP modelovat nelze. Víc na stránce <Link href="/dopad">Velký obraz</Link>.
           </li>
           <li>
-            Celkový účet strategie studie nesčítá. Co kdo zaplatí, najdeš po tématech na stránce{" "}
+            Co kdo zaplatí, najdeš po tématech na stránce{" "}
             <Link href="/dopad#zaplaceni">Jak se to zaplatí</Link>.
           </li>
         </ul>

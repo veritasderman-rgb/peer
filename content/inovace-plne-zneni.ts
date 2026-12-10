@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -35,6 +36,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Stát se lepším inovátorem není jednorázový úkol, ale nutnost permanentního snažení. Každý stát totiž usiluje o to, aby se inovátorem stal, protože to s sebou nese prosperitu; jsme tedy účastníkem závodu, ve kterém se každý snaží. A je zcela podstatné uvést, že role státu, který ví, co má dělat, a dělá to, je zásadní.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/inovace-1.jpg",
+    sirka: 1136,
+    vyska: 868,
+    alt: "Graf: Startup and Scaleup Index 2025 podle zemí EU (EU v roce 2020 = 100).",
   },
   {
     typ: "p",

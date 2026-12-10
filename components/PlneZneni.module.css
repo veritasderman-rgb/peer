@@ -12,3 +12,5 @@
 .ref a { text-decoration: none; padding: 0 0.1em; }
 .sources { font-size: var(--s-1); color: var(--muted); }
 .sources li:target { background: var(--sun); color: var(--sun-ink); padding: 0.2rem 0.4rem; border-radius: 0; }
+.obr { margin: 0.5rem 0; padding: 0.75rem; background: #fff; border: 1px solid var(--line, #d9d9d9); }
+.obr img { display: block; width: 100%; height: auto; }

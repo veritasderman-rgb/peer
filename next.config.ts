@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       { source: "/jak-vznikl", destination: "/o-webu", permanent: true },
       { source: "/cesta", destination: "/dopad#osa", permanent: true },
       { source: "/zaplaceni", destination: "/dopad#zaplaceni", permanent: true },
+      { source: "/otazky", destination: "/dopad", permanent: true },
     ];
   },
 };

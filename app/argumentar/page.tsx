@@ -80,8 +80,7 @@ function dalsiOdkazy(q: Otazka) {
   return out;
 }
 
-/* /argumentar: tahák pro kandidáty a mluvčí. Obsah (kratce + argument) je u každé otázky v data/otazky.json,
-   stejná data jako na /otazky. Stránka je zároveň předlohou pro PDF (npm run argumentar:pdf). */
+/* /argumentar: tahák pro kandidáty a mluvčí. Obsah (kratce + argument) je u každé otázky v data/otazky.json. Stránka je zároveň předlohou pro PDF (npm run argumentar:pdf). */
 export default function ArgumentarPage() {
   return (
     <article className={styles.page}>
@@ -109,8 +108,7 @@ export default function ArgumentarPage() {
             </li>
           </ol>
           <p className="muted">
-            Čísla jsou převzatá ze studie, ne autory kapitol potvrzená. Veřejná verze bez tahů pro mluvčí je na{" "}
-            <Link href="/otazky">stránce Otázky a námitky</Link>.
+            Čísla jsou převzatá ze studie, ne autory kapitol potvrzená.
           </p>
         </div>
         <div className={styles.actions}>

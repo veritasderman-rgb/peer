@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -12,6 +13,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Výsledkem je paradox: průměrná mzda dosahuje jen 60–65 % průměru EU. Minimální mzda v Česku (22 400 Kč v roce 2026) je nižší než v Chorvatsku, Litvě nebo Polsku, a tvoří jenom 43 % průměrné mzdy.[1] Až 80 % lidí na minimální mzdě má zároveň nárok na sociální dávky – stát tak fakticky dotuje nízké mzdy namísto toho, aby firmy tlačil k vyšší produktivitě.[2]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/prace-1.jpg",
+    sirka: 1136,
+    vyska: 522,
+    alt: "Tabulka: Srovnání minimálních mezd v zemích střední a východní Evropy, 2026. Německo 56 800 Kč, Slovinsko 31 000 Kč, Litva 28 000 Kč, Polsko 27 600 Kč, Chorvatsko 25 500 Kč, Česko 22 400 Kč, Slovensko 21 200 Kč, Maďarsko 20 300 Kč.",
   },
   {
     typ: "h3",

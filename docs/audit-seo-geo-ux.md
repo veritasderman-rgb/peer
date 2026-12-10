@@ -40,7 +40,7 @@ v částech „Zbývá“.
 
 - Text studie je na webu doslovně, po kapitolách, s čísly zdrojů. To je hlavní předpoklad, aby se dal citovat.
 - `/llms.txt` shrnuje web, všech 14 témat s hlavním číslem a garantem a všechny kapitoly plného znění.
-- `/otazky` má `FAQPage`, témata `Article` s autorem a `VideoObject` s přepisem komentáře.
+- Témata mají `Article` s autorem a `VideoObject` s přepisem komentáře.
 - `robots.txt` nikoho neblokuje.
 
 ### Zbývá

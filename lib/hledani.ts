@@ -3,7 +3,7 @@
    sedět (na začátek slova; u delších slov stačí kmen, ať „exekuce“ najde i „exekucí“ a „hypotéka“ „hypotéky“).
    Shoda v titulku váží víc než shoda v textu. Úryvek a titulek se vrací jako segmenty, ne jako HTML. */
 
-export type TypZaznamu = "tema" | "opatreni" | "slovnik" | "otazka" | "plne-zneni" | "stranka";
+export type TypZaznamu = "tema" | "opatreni" | "slovnik" | "plne-zneni" | "stranka";
 
 export type Zaznam = { url: string; titulek: string; typ: TypZaznamu; text: string; tema?: string };
 
@@ -22,13 +22,12 @@ export type Pripraveny = { zaznam: Zaznam; titulek: string; text: string; poradi
 export const TYPY: { typ: TypZaznamu; nazev: string }[] = [
   { typ: "tema", nazev: "Téma" },
   { typ: "opatreni", nazev: "Opatření" },
-  { typ: "otazka", nazev: "Otázka" },
   { typ: "slovnik", nazev: "Slovník" },
   { typ: "plne-zneni", nazev: "Plné znění" },
   { typ: "stranka", nazev: "Stránka" },
 ];
 
-const VAHA_TYPU: Record<TypZaznamu, number> = { tema: 4, opatreni: 3, otazka: 3, stranka: 2, slovnik: 1, "plne-zneni": 0 };
+const VAHA_TYPU: Record<TypZaznamu, number> = { tema: 4, opatreni: 3, stranka: 2, slovnik: 1, "plne-zneni": 0 };
 
 const ZNAKY_SLOVA = /[\p{L}\p{N}]/u;
 const CISLO = /^\p{N}+$/u;

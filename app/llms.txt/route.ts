@@ -32,7 +32,6 @@ export function GET() {
     `- [Videa Strategie za minutu](${abs("/videa")}): minutová videa ke každému tématu, s přepisem.`,
     `- [Kolik ti to přinese](${abs("/kolik-ti-to-prinese")}): krátký kvíz, co ze strategie se týká tebe a kolik to může znamenat.`,
     `- [Můj kraj](${abs("/moje-obec")}): mapa krajů (exekuce, nezaměstnanost, mzdy, HDP); aktuální data veřejných zdrojů, ne ze studie, která čísla po krajích neuvádí.`,
-    `- [Otázky a námitky](${abs("/otazky")}): nejčastější otázky a námitky, odpovědi jen ze studie, s přiznanými mezerami.`,
     `- [English summary](${abs("/en")}): the strategy in English, 14 topics in one page.`,
     `- [Kdo je kdo](${abs("/kdo-je-kdo")}): osm garantů strategie, jejich medailonky a kapitoly, které zaštiťují.`,
     `- [O webu](${abs("/o-webu")}): kdo strategii napsal, odkud jsou čísla, kam nahlásit chybu.`,

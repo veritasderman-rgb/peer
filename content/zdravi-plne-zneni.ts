@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -42,6 +43,27 @@ export const plneZneni: Blok[] = [
     text: "Peníze utrácíme neefektivně tam, kde je to nejdražší. V nemocnicích poskytujeme více péče než zbytek Evropy: nemocniční péče tvoří 46,5 % rozpočtu oproti 36,4 % v EU27, síť není optimálně řízena a zároveň máme neúměrně vysoký počet kontaktů pacienta s lékařem.[1] Česko má také vysokou míru kouření, nadváhy a konzumace alkoholu a jednu z nejnižších měr proočkovanosti seniorů. To se promítá do klíčového ukazatele, délky života ve zdraví, kde dlouhodobě stagnujeme. Roky prožité s vážným omezením se neobjeví jen ve výdajích zdravotních pojišťoven. Přenášejí se do potřeby dlouhodobé podpory, do rodin, které ji zajišťují, a do rozpočtů krajů a obcí, jež odpovídají za dostupnost služeb.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-1.jpg",
+    sirka: 1136,
+    vyska: 379,
+    alt: "Tabulka: Mezinárodní srovnání zdraví. Naděje dožití a délka života ve zdraví v Česku, v průměru EU a ve Švédsku.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-2.jpg",
+    sirka: 1136,
+    vyska: 528,
+    alt: "Graf: Délka života ve zdraví u mužů a žen v Česku (61,2 a 62,4 roku), v průměru EU (63,5 a 64,2) a ve Švédsku (71,0 a 72,7).",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-3.jpg",
+    sirka: 1136,
+    vyska: 368,
+    alt: "Tabulka: Mezinárodní srovnání struktury financování zdravotnictví, Česko a průměr EU.",
+  },
+  {
     typ: "p",
     text: "Česko zaostává i ve zdraví samotném. Naděje dožití při narození činí 76,9 let u mužů (průměr EU 78,7) a 82,8 let u žen (průměr EU 84,0). Délka života ve zdraví (HLY) je 61,2 let u mužů (průměr EU 63,5, nejlépe Švédsko přibližně 71,0) a 62,4 let u žen (průměr EU 64,2, Švédsko přibližně 72,7). Srovnání je metodicky citlivé a hodnoty HLY jsou orientační.[6]",
   },
@@ -56,6 +78,20 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Druhou stranou téže demografie je poptávka po podpoře. Roste podíl seniorů, lidí se zdravotními obtížemi, demencí či psychickými a psychiatrickými diagnózami, zatímco počet lidí v produktivním věku relativně klesá. Přibývat tak bude lidí, kteří potřebují dlouhodobou podporu, péči a sociální služby, současně však ubývá lidí, kteří mohou tuto péči profesionálně poskytovat nebo financování systému prostřednictvím své ekonomické aktivity nést.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-4.jpg",
+    sirka: 1136,
+    vyska: 726,
+    alt: "Tabulka: Základní demografické a socio-ekonomické ukazatele Česka 2012–2025.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-5.jpg",
+    sirka: 1136,
+    vyska: 551,
+    alt: "Graf: Demografický vývoj, počty klientů sociálních služeb dlouhodobé péče (65+ let) a nárůst do roku 2050.",
   },
   {
     typ: "p",
@@ -82,6 +118,13 @@ export const plneZneni: Blok[] = [
     text: "Sociální služby jsou dnes financovány z více zdrojů: ze státního rozpočtu prostřednictvím dotací MPSV, plánovaných pro rok 2026 ve výši přibližně 57,6 mld. Kč,[16] z příspěvku na péči, který v roce 2025 činil asi 46,5 mld. Kč a náleží přímo člověku závislému na pomoci, z rozpočtů krajů, které na sociální služby vynaložily přibližně 6,1 mld. Kč, a obcí s výdaji kolem 3,85 mld. Kč. Dále se uplatňují úhrady uživatelů, zdravotní pojištění, evropské fondy a další veřejné i soukromé zdroje. Kraje přitom plánují rozvoj služeb a odpovídají za jejich dostupnost, jejich výdaje však pocházejí převážně z obecných daňových příjmů včetně RUD a nejsou účelově vyčleněny. Poskytovatelé proto skládají financování z různých zdrojů podle zařazení do krajské sítě, dostupnosti dotačních titulů a schopnosti získávat další prostředky. Systém je tak roztříštěný a nejistý, přestože jde o služby, které stát a veřejná správa potřebují a často přímo objednávají.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-6.jpg",
+    sirka: 1136,
+    vyska: 440,
+    alt: "Graf: Rozdělení financí z rozpočtového určení daní do pobytových a terénních služeb. Státní rozpočet 67 % a 33 %, krajské rozpočty 77 % a 23 %, obecní rozpočty 51 % a 49 %.",
+  },
+  {
     typ: "p",
     text: "Rozdělení financí z rozpočtového určení daní ukazuje, jak se peníze dělí mezi pobytové a terénní služby: státní rozpočet přerozdělovaný krajům jde ze 67 % do pobytových a z 33 % do terénních a ambulantních služeb, krajské rozpočty to jsou 77 % a 23 %, obecní rozpočty 51 % a 49 %. Zdrojem je prezentace Jana Klusáčka z diskusního setkání v červnu 2026.",
   },
@@ -95,7 +138,11 @@ export const plneZneni: Blok[] = [
   },
   {
     typ: "p",
-    text: "Poznámka k demografickým údajům: úplná tabulka základních demografických a socio-ekonomických ukazatelů za léta 2012–2025 je v PDF publikace (str. 36) a do textu nebyla přenesena. Pro ilustraci zde uvádíme tři klíčové řady. Počet živě narozených klesl z 108 576 osob v roce 2012 na 77 636 osob v roce 2025. Naděje dožití při narození vzrostla u mužů z 75,0 na 77,5 let a u žen z 80,9 na 83,2 let (zdroj: ČSÚ, MPSV).",
+    text: "Poznámka k demografickým údajům: úplná tabulka základních demografických a socio-ekonomických ukazatelů za léta 2012–2025 je výše jako obrázek a v PDF publikace (str. 36). Pro ilustraci zde uvádíme tři klíčové řady. Počet živě narozených klesl z 108 576 osob v roce 2012 na 77 636 osob v roce 2025. Naděje dožití při narození vzrostla u mužů z 75,0 na 77,5 let a u žen z 80,9 na 83,2 let (zdroj: ČSÚ, MPSV).",
+  },
+  {
+    typ: "p",
+    text: "Je nezbytné oba systémy lépe propojit tak, aby se vzájemně doplňovaly, efektivně využívaly kapacity a zajistily dostupnost péče v celé republice. Nejde jen o hladké předání pacienta. Jde o společné plánování kapacit, o sdílená data a o financování, které posuzuje výsledek u člověka, ne jen náklad v jednom rozpočtu.",
   },
   {
     typ: "h3",
@@ -104,6 +151,20 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Naším ústředním cílem je prodloužit dobu dožití ve zdraví o 5 let během jedné generace a tím zároveň stabilizovat veřejné finance. Ekonomický potenciál je doložen studií McKinsey Global Institute pro Česko.[7] Roční ztráta ekonomiky kvůli špatnému zdraví a předčasným úmrtím činí zhruba 14 % HDP, tedy přibližně 700 mld. Kč. Podíl ztracených zdravých let, který dopadá na produktivní věk, je 62 %, a 72 % potenciálu zlepšení je řešitelných prevencí a životosprávou. Potenciál dodatečného HDP do roku 2040 odhaduje studie na přibližně 840 mld. Kč (+0,7 %). Návratnost investice do zdraví je 1,7 Kč na 1 Kč (MGI), podle Lancetu až 10 : 1.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-7.jpg",
+    sirka: 1136,
+    vyska: 469,
+    alt: "Tabulka: Co je v sázce. Roční ztráta ekonomiky kvůli špatnému zdraví asi 14 % HDP (700 mld. Kč), 62 % ztracených zdravých let dopadá na produktivní věk, 72 % potenciálu zlepšení je řešitelných prevencí, potenciál dodatečného HDP do roku 2040 asi 840 mld. Kč.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-8.jpg",
+    sirka: 1136,
+    vyska: 379,
+    alt: "Graf: Kde se v Česku ztrácejí zdravé roky života. 62 % ztracených let dopadá na lidi v produktivním věku.",
   },
   {
     typ: "p",
@@ -134,7 +195,7 @@ export const plneZneni: Blok[] = [
       },
       {
         nazev: "Spotřební daň ze slazených nápojů a úprava daně z alkoholu s výnosem do prevence",
-        text: "Omezíme zdravotně rizikovou spotřebu potravin, nápojů apod. Zavedeme spotřební daň ze slazených nápojů, zrušíme výjimku u tichého vína a upravíme spotřební daň u alkoholu obecně. Očekávaný výnos je 10–15 mld. Kč ročně i po zohlednění poklesu spotřeby. Minimálně 40 % výnosu (4–6 mld. Kč) účelově vážeme do Fondu prevence zdravotních pojišťoven, aby se část výnosu vrátila do prevence.",
+        text: "Omezíme zdravotně rizikovou spotřebu potravin, nápojů apod. Zavedeme spotřební daň ze slazených nápojů, zrušíme výjimku u tichého vína a upravíme spotřební daň u alkoholu obecně. Očekávaný výnos je 10–15 mld. Kč ročně i po zohlednění poklesu spotřeby. Minimálně 40 % výnosu (4–6 mld. Kč) účelově vážeme do Fondu prevence zdravotních pojišťoven, aby se část výnosu vrátila do prevence. Evidence: NERV 2021/2024; mezinárodní zkušenost s cukernou daní (mapy IEZ).",
       },
     ],
   },
@@ -189,6 +250,13 @@ export const plneZneni: Blok[] = [
     ],
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-9.jpg",
+    sirka: 1136,
+    vyska: 605,
+    alt: "Graf: Finanční podpora sociálních služeb pro lidi se zdravotním znevýhodněním. Pobytové služby 8,45 mld. Kč (62 %), terénní 2,61 mld. Kč (19 %), ambulantní 2,54 mld. Kč (19 %).",
+  },
+  {
     typ: "h3",
     text: "4. Zdroje a odpovědnost za financování",
   },
@@ -212,6 +280,13 @@ export const plneZneni: Blok[] = [
         text: "Inspirujeme se nejlépe hodnocenými evropskými systémy (Nizozemsko) a umožníme, aby zdravotní pojišťovna navázala část pojistného na aktivní a doložitelnou péči pojištěnce o vlastní zdraví. Lidem, kteří o sebe pečují, bude moci nabídnout nižší platbu a naopak bude mít z čeho financovat kvalitnější služby. Klíčové je, co tím odměňujeme: ne razítko z prohlídky, ale širší koš skutečně zdraví prospěšného chování, tedy pravidelný pohyb, nekouření, střídmost v alkoholu, práci s hmotností a spánkem a účast v ověřených programech (odvykání kouření, pohybové a nutriční programy). Rozhoduje zapojení a zlepšení v čase, nikoli aktuální zdravotní stav. Zavedeme pilotně a povinně jen pro ročníky do 40 let, doprovozené reformou DPFO.",
       },
     ],
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/zdravi-10.jpg",
+    sirka: 1136,
+    vyska: 682,
+    alt: "Graf: Náklady dlouhodobé péče v komunitě. Česko asi 50 mld. Kč ročně (0,5 % HDP), jinde v Evropě 1,5–2,5 % HDP, což by odpovídalo 150 mld. Kč. Na podporu v komunitě chybí 100 mld. Kč ročně.",
   },
   {
     typ: "h3",

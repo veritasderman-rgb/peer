@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/dopad", priority: 0.8 },
     { path: "/kolik-ti-to-prinese", priority: 0.8 },
     { path: "/moje-obec", priority: 0.7 },
-    { path: "/otazky", priority: 0.7 },
     { path: "/en", priority: 0.6 },
     { path: "/kdo-je-kdo", priority: 0.7 },
     { path: "/strategie", priority: 0.9 },

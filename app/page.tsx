@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { PiktogramOdznak, jePiktogram } from "@/components/Piktogram";
 import { TopicVideo } from "@/components/TopicVideo";
 import { TymFoto } from "@/components/TymFoto";
@@ -87,6 +88,14 @@ export default function Home() {
           {komentare.map((k) => (
             <li key={k.slug} className={styles.komentarItem}>
               <Link href={cestaKomentare(k)} className={`card ${styles.komentar}`}>
+                <Image
+                  src={k.obrazek.src}
+                  alt=""
+                  width={k.obrazek.sirka}
+                  height={k.obrazek.vyska}
+                  sizes="(max-width: 700px) 100vw, 380px"
+                  className={styles.komentarFoto}
+                />
                 <time className={styles.komentarDatum} dateTime={k.datum}>{datumCesky(k.datum, false)}</time>
                 <h3>{k.titulek}</h3>
                 <p>{k.perex}</p>

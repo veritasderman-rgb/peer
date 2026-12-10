@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -10,8 +11,22 @@ export const plneZneni: Blok[] = [
     text: "Česko je exportní srdce Evropy. Exportujeme zboží a služby za 70–75 % HDP. Tři čtvrtiny našeho zboží míří do EU a více než 60 % do zemí platících eurem.[1] Do eurozóny exportujeme výrazně více zboží než Rakousko a Slovensko. V debatě o euru se často argumentuje Dánskem a Řeckem. Obě země jsou se zeměmi platícími eurem ekonomicky výrazně méně provázané než Česko. Z Dánska do eurozóny míří méně než 40 % zboží, ale dánská koruna je s eurem pevně svázaná díky mechanismu směnných kurzů ERM 2.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/euro-1.jpg",
+    sirka: 1136,
+    vyska: 396,
+    alt: "Tabulka: Podíl exportu zboží mířícího do eurozóny. Česko 61 %, Rakousko 50 %, Řecko 44 %, Slovensko 43 %, Dánsko 39 %.",
+  },
+  {
     typ: "p",
     text: "Domácnosti: dražší hypotéky a zbytečné poplatky. Hypoteční sazby jsou v Česku dlouhodobě výrazně vyšší než v eurozóně. V červnu 2026 nabízela ČSOB hypotéku s tříletou fixací v Česku za 4,94 %, na Slovensku za 3,69 %, rozdíl 1,25 procentního bodu za totožný produkt stejné banky.[2] Na průměrné hypotéce 4,7 milionu korun se splatností 30 let to znamená měsíční splátku 25 059 Kč v Česku oproti 21 607 Kč na Slovensku a celkové úroky 4 321 079 Kč oproti 3 078 421 Kč. Slováci zaplatí za stejný dům na úrocích o 1 242 657 Kč méně. Průměrná úroková sazba v eurozóně je 3,84 % oproti 4,79 % v Česku. Úspora pro průměrnou českou domácnost by tedy činila přes 40 000 Kč ročně.[3]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/euro-2.jpg",
+    sirka: 1136,
+    vyska: 221,
+    alt: "Tabulka: Hypotéka v Česku (4,94 %) a na Slovensku (3,69 %). Měsíční splátka 25 059 Kč a 21 607 Kč, celkové úroky 4 321 079 Kč a 3 078 421 Kč, rozdíl 1 242 657 Kč.",
   },
   {
     typ: "p",
