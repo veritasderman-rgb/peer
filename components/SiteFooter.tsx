@@ -31,7 +31,6 @@ export function SiteFooter() {
             <li><Link href="/videa">Videa Strategie za minutu</Link></li>
             <li><Link href="/kolik-ti-to-prinese">Kolik ti to přinese</Link></li>
             <li><Link href="/moje-obec">Můj kraj v číslech</Link></li>
-            <li><Link href="/otazky">Otázky a námitky</Link></li>
           </ul>
           <h2 className={styles.h}>O webu</h2>
           <ul className={styles.list}>

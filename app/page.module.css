@@ -104,6 +104,7 @@
   text-decoration: none;
 }
 .komentar p { margin: 0; }
+.komentarFoto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .komentar:hover { box-shadow: inset 0 -5px 0 var(--sun); }
 .komentarDatum { font-family: var(--f-data); font-size: var(--s-1); color: var(--muted); }
 .vice { margin: 1.5rem 0 0; }

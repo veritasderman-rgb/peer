@@ -163,8 +163,7 @@ export function Kviz({ data, url, nazvy }: Props) {
             A co to stojí
           </h3>
           <p className={s.stojiUvod}>
-            Co se pro tebe změní k horšímu nebo co zaplatíš, podle tvých odpovědí. Studie celkový účet nesčítá; částky
-            jsou tak, jak je uvádí (často za celou zemi, ne za domácnost).
+            Co se pro tebe změní k horšímu nebo co zaplatíš, podle tvých odpovědí. Částky jsou tak, jak je studie uvádí (často za celou zemi, ne za domácnost).
           </p>
           <ul className={s.stojiSeznam}>
             {vysledek.stoji.map((p) => (

@@ -5,7 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
    Přibyde-li téma nebo stránka, doplň je sem (a hlídá to i test sitemapy). */
 
 const STATIC = [
-  "/", "/pribeh", "/videa", "/dopad", "/kolik-ti-to-prinese", "/moje-obec", "/otazky",
+  "/", "/pribeh", "/videa", "/dopad", "/kolik-ti-to-prinese", "/moje-obec",
   "/en", "/kdo-je-kdo", "/o-webu", "/strategie", "/strategie/bydleni", "/strategie/evaluace", "/hledat",
   "/co-si-o-tom-myslime", "/co-si-o-tom-myslime/dan-ktera-minula-cil",
 ];

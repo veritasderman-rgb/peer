@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -12,6 +13,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Ceny bytů přitom rostou přibližně třikrát rychleji než mzdy. Za posledních deset let vzrostla průměrná nabídková cena za m² o 246 %, zatímco průměrná hrubá mzda vzrostla o 86 %.[4] Na začátku roku 2026 činil meziroční nárůst nabídkových cen bytů 12,9 %.[5]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/bydleni-1.jpg",
+    sirka: 1136,
+    vyska: 858,
+    alt: "Graf: Vývoj kupních cen, nabídkových nájmů a průměrných čistých příjmů domácností (index, 2014 = 100). Kupní ceny vyrostly na 288, nabídkové nájmy na 208 a čisté příjmy domácností na 182. Zdroj: ČSÚ.",
   },
   {
     typ: "p",
@@ -26,6 +34,13 @@ export const plneZneni: Blok[] = [
     text: "Český daňový systém výrazně nahrává spekulantům s nemovitostmi. Spolu s běžícím růstem cen tak dále podporuje (spekulativní) poptávku po investičních nemovitostech, což se projevuje výrazně rychlejším růstem prodejních cen bytů oproti růstu nájmů. Současná situace je výsledkem strukturálního selhání trhu i veřejné správy, které vytvořilo negativní řetězec dopadů: Spekulace s pozemky & pomalé povolování → chybějící nabídka bytů → prudký růst cen a nájmů → blokace mobility práce a růst mandatorních výdajů na dávky na bydlení. Přestože stavební sektor v roce 2025 rostl o 9,3 %, bylo dokončeno pouze přibližně 33 600 bytů, což představuje pouhých 84 % odhadované roční potřeby pro stabilizaci trhu (40 000+ bytů ročně).[9]",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/bydleni-2.jpg",
+    sirka: 1136,
+    vyska: 918,
+    alt: "Graf: Intenzita bytové výstavby v evropských metropolích, počet dokončených nebo stavěných bytů na 1 000 obyvatel ročně. Varšava 9,2, Kodaň 7,3, Vídeň 6,2, Bratislava 4,8, Praha 3,4.",
+  },
+  {
     typ: "p",
     text: "V Praze chybí dostatečné tempo výstavby, staví se 2,7× méně než ve Varšavě a téměř 2× méně než ve Vídni. Pro stabilizaci trhu by Praha potřebovala stavět aspoň 6,5 bytů na 1 000 obyvatel.",
   },
@@ -34,8 +49,22 @@ export const plneZneni: Blok[] = [
     text: "V ČR je přitom přibližně 200 000 neobydlených bytů v bytových domech (tedy ne rekreačních chalup), které leží ladem ať už z letargie vlastníků nebo ze spekulativních důvodů, nejvíc z nich je v Praze.[10] V rozvojových centrech (Praha, Brno, Plzeň, …) navíc leží tisíce hektarů zasíťovaných stavebních pozemků a brownfieldů držených výhradně na růst ceny, aniž by se na nich připravovala výstavba. Stejně tak i města nechávají ladem řadu svých pozemků vhodných k bytové výstavbě na atraktivních místech. Navíc stát nedokázal reagovat na nástup Airbnb narovnáním daňových a dalších pravidel a jejich důsledným vymáháním.[11]",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/bydleni-3.jpg",
+    sirka: 1136,
+    vyska: 605,
+    alt: "Graf: Potenciál neobydlených bytů. Z 860 000 neobydlených bytů v ČR je 200 000 (23 %) v bytových domech a 660 000 (77 %) jsou ostatní neobydlené byty, rodinné domy a chalupy.",
+  },
+  {
     typ: "p",
     text: "Česká města disponují kriticky slabým obecním bytovým fondem – například Praha vlastní pouze přibližně 5 % bytového fondu. V inspirativních metropolích, jako je Vídeň, přitom městské byty tvoří 25 % a dalších 20 % představují nezisková bytová družstva.[12] Díky tomuto silnému veřejnému a družstevnímu fondu mohou města tlumit tlaky na růst nájmů a poskytovat levnější nájemní bydlení vybraným skupinám – sociálně slabším nebo profesím potřebným pro fungování města, které si ale plné tržní nájemné dovolit nemohou.[13]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/bydleni-4.jpg",
+    sirka: 1136,
+    vyska: 583,
+    alt: "Graf: Podíl obecních bytů v metropolích. Vídeň 25 % a dalších 20 % nezisková družstva, Praha 5 %.",
   },
   {
     typ: "p",
@@ -98,7 +127,7 @@ export const plneZneni: Blok[] = [
       },
       {
         nazev: "Vyšší daň z nemovitostí z prázdných bytů, domů a pozemků",
-        text: "V dnešním systému se vyplácí nechávat byty, domy a pozemky ležet ladem, zatímco obec musí financovat okolní infrastrukturu a služby, bez kterých by tyto nemovitosti neměly hodnotu. Prázdný byt, dům nebo nevyužitý pozemek zároveň vytlačuje výstavbu dále do polí a vyvolává tak další dopravní zátěž a tlak na veřejné výdaje.",
+        text: "V dnešním systému se vyplácí nechávat byty, domy a pozemky ležet ladem, zatímco obec musí financovat okolní infrastrukturu a služby, bez kterých by tyto nemovitosti neměly hodnotu. Prázdný byt, dům nebo nevyužitý pozemek zároveň vytlačuje výstavbu dále do polí a vyvolává tak další dopravní zátěž a tlak na veřejné výdaje. Rezidenční nemovitosti by pro účely zdanění měly být rozděleny do 4 kategorií – obývané majiteli, dlouhodobě pronajímané, dlouhodobě prázdné a ruské majetky. Byty a domy, ve kterých bydlí jejich majitel nebo osoba blízká, by měly být zdaněny nejnižší daní, obdobnou aktuální výši daně z nemovitosti. Relativně nízkou daní by měly být zdaněny také domy a byty, které majitel dlouhodobě pronajímá a někdo tam skutečně bydlí. Tržní pronájem je součástí řešení bytové krize, ne jejím problémem. Vyšší sazba daně by se měla vztahovat na nemovitosti, které jsou dlouhodobě prázdné a nejsou využívány k bydlení, s výjimkami na životní situace, kdy je byt či dům dočasně prázdný kvůli rekonstrukci, dědickým řízením nebo z vážných zdravotních důvodů. Speciální sazba daně (68násobná) by měla platit pro ruské rezidenty a ruskými občany ovládané firmy. Obce si budou moci upravit, o kolik zvýší daň pro prázdné nemovitosti k bydlení. Obce též dostanou silnější pravomoc více zdanit konkrétní stavební pozemky, které dlouhodobě leží ladem. Pokud je pozemek v územním plánu určen ke stavbě a řadu let výstavba neprobíhá a ani se nepřipravuje, daň budou moci navýšit obdobně jako u prázdných bytů.",
       },
       {
         nazev: "Komplexní reforma daně z nemovitostí: přesun směrem k Land Value Tax",

@@ -77,7 +77,16 @@ export default function KomentarePage() {
                   priority={i < 2}
                   className={styles.kartaFoto}
                 />
-              ) : null}
+              ) : (
+                <Image
+                  src="/foto/peer-tym.jpg"
+                  alt=""
+                  width={1430}
+                  height={875}
+                  sizes="(max-width: 760px) 100vw, (max-width: 1140px) 50vw, 380px"
+                  className={styles.kartaFoto}
+                />
+              )}
               <div className={styles.kartaText}>
                 <time className={styles.datum} dateTime={p.datum}>{datumCesky(p.datum)}</time>
                 <h2>

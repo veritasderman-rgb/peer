@@ -8,7 +8,7 @@
           "id": "kde-na-to",
           "otazka": "Kde na to vezmete?",
           "odpoved": [
-            "Celkový účet studie nepředkládá. Nikde nesčítá, kolik všechna opatření stojí, a u většiny kapitol (bydlení, práce, ženy, oligarchie, inovace, stát) náklady nevyčísluje. Vyčíslený je hlavně přínos: reformy mají zrychlit růst nejméně o 1 procentní bod ročně, což na konci dekády znamená přes 300 mld. Kč ročně navíc ve státním rozpočtu.",
+            "Vyčíslený je hlavně přínos: reformy mají zrychlit růst nejméně o 1 procentní bod ročně, což na konci dekády znamená přes 300 mld. Kč ročně navíc ve státním rozpočtu.",
             "Studie uvádí několik zásad financování. Neotevírají se nové dotační programy, využívá se to, co leží ladem (úspory v penzijních fondech, evropské peníze, zablokovaná kapacita sítě, odpadní teplo). Dotace tam, kde nejsou nezbytné, mají nahradit záruky, úvěry a kapitálové vstupy, které se státu vracejí. A u několika reforem jde jen o přesun peněz: financování obcí má být „převážně fiskálně neutrální“, u investičních pobídek „objem podpory zůstane stejný, změní se jen adresát“.",
             "U části opatření stát nejdřív platí a vrací se mu to později. Místo ve školce stojí asi 95 000 Kč ročně a podle studie přinese rozpočtům přes 100 000 Kč. Úspory energie ve státních budovách (EPC) se platí z uspořených účtů. Část výnosů je předem určena na konkrétní účel, například nejméně 40 % nových spotřebních daní jde do prevence.",
             "Studie přiznává, že řadu nákladů nevyčísluje. Z 19 klíčových opatření má odhad dopadu deset, devět ne, a odhady jsou v různých jednotkách (ročně, za dekádu, za 15–20 let), takže se nedají prostě sečíst. Studie také nikde netvrdí, že je většina opatření rozpočtově neutrální; neutralitu uvádí jen u konkrétních opatření. Rozpis po tématech je na stránce Jak se to zaplatí."
@@ -27,9 +27,9 @@
               "text": "Jak se to zaplatí"
             }
           ],
-          "kratce": "Studie celkový účet nepředkládá: sází na návratné nástroje a na růst o 1 p. b. ročně, který má dát přes 300 mld. Kč ročně do rozpočtu.",
+          "kratce": "Studie sází na návratné nástroje a na růst o 1 p. b. ročně, který má dát přes 300 mld. Kč ročně do rozpočtu.",
           "argument": [
-            "Odpověď: Studie neukazuje jeden celkový účet. Místo nových dotací staví na návratných nástrojích (záruky, úvěry, kapitálové vstupy), na využití toho, co leží ladem, a na přínosu z vyššího růstu. Kolik všechna opatření dohromady stojí, nikde nesčítá.",
+            "Odpověď: Studie místo nových dotací staví na návratných nástrojích (záruky, úvěry, kapitálové vstupy), na využití toho, co leží ladem, a na přínosu z vyššího růstu.",
             "Čísla: Růst nejméně o 1 procentní bod ročně znamená na konci dekády HDP o 1 000 mld. Kč vyšší a přes 300 mld. Kč ročně navíc ve státním rozpočtu (dopad: souhrn). Příklady návratných věcí: jedno místo ve školce přináší veřejným rozpočtům více než 100 000 Kč ročně (zeny: prinos_mista_pro_verejne_rozpocty) a úsporné projekty EPC ve veřejných budovách už dnes šetří přes 700 mil. Kč ročně bez dotací, potenciál je až 20 mld. Kč ročně (energie: epc_uspory_rocne, uspory_verejne_budovy).",
             "Námitka: „Žádný rozpočet, jen slibovaný růst.“ Odpověď: je to pravda. Z 19 klíčových opatření má vyčíslený dopad deset, devět ne, a odhady jsou v různých jednotkách (ročně, za dekádu, za 15–20 let), takže se nedají sečíst. Netvrď proto, že je většina opatření rozpočtově neutrální: studie to nikde neříká, neutralitu uvádí jen u konkrétních opatření (například financování obcí, investiční pobídky).",
             "Kam odkázat: /zaplaceni (rozpis financování po tématech) a /dopad (Velký obraz, jak vznikl odhad růstu)."
@@ -422,7 +422,7 @@
           "odpoved": [
             "Studie navrhuje možnost, ne povinnost. Píše: „Každá rodina by měla mít možnost volby, jestli dítě umístí do mateřské školy už ve 2 letech“, a dostupnou péči o děti už od 1 roku věku. Mezi opatřeními není povinná docházka ani zkrácení rodičovské dovolené.",
             "Důvod: do předškolní péče je dnes zapojeno jen 4 % dětí do 3 let, zatímco průměr OECD je 24 %, národní cíl 12 % a cíl EU 45 % do roku 2030. Studie chce alespoň 25 %. Využít chce poklesu počtu dětí: místo zavírání tříd a školek je přeměnit pro mladší děti. Tam, kde místa jsou, bývají příliš drahá (veřejně podporovaná dětská skupina může účtovat až třetinu minimální mzdy), proto navrhuje strop asi 3 750 Kč měsíčně místo až 7 466 Kč.",
-            "Návratnost podle studie: stát dostane za každou korunu do včasné péče zpět 3–4 Kč; jedno místo stojí veřejné rozpočty asi 95 000 Kč ročně a přináší přes 100 000 Kč. Celkový účet (přestavba tříd, jesle, strop ceny) studie nevyčísluje a počet nových míst není jednotný: kapitola mluví o potřebě 30–40 tisíc míst, souhrn dopadů počítá se 100 000."
+            "Návratnost podle studie: stát dostane za každou korunu do včasné péče zpět 3–4 Kč; jedno místo stojí veřejné rozpočty asi 95 000 Kč ročně a přináší přes 100 000 Kč. Počet nových míst není jednotný: kapitola mluví o potřebě 30–40 tisíc míst, souhrn dopadů počítá se 100 000."
           ],
           "temata": [
             "vzdelanost",
@@ -433,7 +433,7 @@
           "argument": [
             "Odpověď: Studie navrhuje možnost volby, ne povinnost: „Každá rodina by měla mít možnost volby, jestli dítě umístí do mateřské školy už ve 2 letech.“ Povinná docházka ani zkrácení rodičovské mezi opatřeními není.",
             "Čísla: Do brzké předškolní péče chodí 4 % dětí do 3 let, průměr OECD je 24 %, národní cíl 12 %, cíl EU 45 % do roku 2030; studie chce alespoň 25 % (vzdelanost: ucast_do_3_let_cr, ucast_do_3_let_oecd, cil_narodni_ucast, cil_eu_ucast, navrh_pece_25_procent). Stát dostane za korunu do včasné péče zpět 3–4 Kč (vzdelanost: vynos_vcasna_pece). Strop ceny 3 750 Kč měsíčně místo až 7 466 Kč (zeny: navrh_cenovy_strop, max_platba_detska_skupina_dnes).",
-            "Námitka: „Stát chce brát děti rodinám.“ Odpověď: citovaná věta o možnosti volby. Slabá místa: celkový účet (přestavba tříd, jesle, strop ceny) studie nevyčísluje, kdo doplatí rozdíl u ceny, kapitola neříká a počet nových míst není jednotný: kapitola mluví o potřebě 30–40 tisíc míst, souhrn dopadů počítá se 100 000 (zeny: potreba_mist_predskolni_pece).",
+            "Námitka: „Stát chce brát děti rodinám.“ Odpověď: citovaná věta o možnosti volby. Slabá místa: kdo doplatí rozdíl u ceny, kapitola neříká a počet nových míst není jednotný: kapitola mluví o potřebě 30–40 tisíc míst, souhrn dopadů počítá se 100 000 (zeny: potreba_mist_predskolni_pece).",
             "Kam odkázat: /vzdelanost a /zeny."
           ]
         },
@@ -626,7 +626,7 @@
             "Odpověď: Každé číslo má pod sebou zdroj ze studie (kapitolu nebo sekci) a plné znění kapitoly je o kliknutí dál; celé PDF o 99 stranách je ke stažení. Tvrdit, že každé číslo potvrdil autor kapitoly, ale web zatím nemůže. Říkej „převzato ze studie, se zdrojem“, ne „ověřeno“.",
             "Čísla, u kterých si dej pozor: mzdová mezera 18 % (text) proti 18,5 % (graf, tabulka; web používá 18,5 %) (zeny: mzdova_mezera_cr); minimální mzda 43 % průměru, přepočet 45,5 % (prace: minimalni_mzda_podil); exekuce 3–5 mld. Kč proti 25 mld. Kč ročně a 100 000 proti 200 000 lidí (exekuce: prinos_navratu_100k, cil_navrat_na_trh_2030); kupón 5 000 Kč na domácnost proti 2 250 Kč na osobu (energie: kupon_castka_rocne); úspora z eura přes 40 000 Kč proti přepočtu asi 31 500 Kč ročně (euro: uspora_domacnost).",
             "Námitka: „Takže nevíte, jestli to platí.“ Odpověď: redakce vede seznam míst, která mají garanti potvrdit nebo opravit, a tato místa přiznává u jednotlivých otázek. V několika kapitolách jsou navíc čísla poznámek pod čarou posunutá a kapitola 3.3 nemá rejstřík zdrojů; web je přebírá tak, jak jsou.",
-            "Kam odkázat: /otazky, /o-webu, /dopad a /zaplaceni."
+            "Kam odkázat: /o-webu, /dopad a /zaplaceni."
           ]
         }
       ]

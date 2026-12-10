@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -24,6 +25,14 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Boj proti oligarchické moci, která je u nás pevně zakořeněna, je extrémně těžký a dlouhodobý; jakmile se jednou tyto struktury vytvoří, je obtížné je rozbíjet. Inspirací nám v tomto může být Dánsko, které provedlo v roce 2024 velkou reformu soutěžního práva. Nově antimonopolní úřad posuzuje i poměrně malé fúze a akvizice (od 50 mil. DKK, tj. 200 mil. Kč obratu výše), aby se zabránilo tzv. zabijáckým akvizicím ze strany gigantů, které takto likvidují malé inovativní konkurenty. Úřad má možnost fúzi zamítnout, pokud by došlo k posílení dominantního postavení kupujícího. Nově též dává úřadu pravomoci jednak zkoumat, jednak i zasáhnout v případě jednání více soutěžitelů (tj. u „tichého oligopolu“), pokud dospěje k názoru, že oslabují hospodářskou soutěž. A konečně stanovuje pokuty odvozené od obratu, nikoli fixní částkou, potenciálně mnohonásobně vyšší, tedy více odrazující.[3]",
+  },
+  {
+    typ: "h3",
+    text: "Cíle",
+  },
+  {
+    typ: "ul",
+    polozky: ["Zastavit zneužívání této neférové výhody a nedovolit další zhoršování situace."],
   },
   {
     typ: "h3",
@@ -53,6 +62,13 @@ export const plneZneni: Blok[] = [
         text: "Firmy s vysokým tržním podílem by měly mít nulovou způsobilost pro tyto dotace. Změnit strukturu podpory tak, aby zvýhodňovala malé firmy a postupně s růstem velikosti firmy klesala. Lze provést novelizací současných předpisů. Specificky v oblasti zemědělství je potřeba zavést zastropování dotací na plochu, a to na skutečného majitele (skrze sledování propojenosti), ve výši max. 100 tis. EUR ročně. Dojde k efektivní podpoře malých a středních (tj. rodinných) farem, které jsou páteří venkova. Dotační těžiště nesmí spočívat v dnešní de facto podpoře maximalizace produkce bez sledování jiných veřejných zájmů, a tedy i péče o zdroje národního kapitálu (tj. ochrana půdy před erozí, zadržování vody v krajině, kvalita vody, biologická rozmanitost). Specifickou kapitolou je udržení a rozvoj know-how náročnější produkce (ovocnářství a zelinářství), v živočišné výrobě s vazbou na půdu a ukládání uhlíku a inovativní produkci finálních výrobků šetrných k životnímu prostředí i zdraví.",
       },
     ],
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/oligarchie-1.jpg",
+    sirka: 1136,
+    vyska: 852,
+    alt: "Mapa: Pluralita mediálního trhu v evropských zemích.",
   },
   {
     typ: "h3",

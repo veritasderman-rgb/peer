@@ -7,7 +7,7 @@ import { expect, test } from "@playwright/test";
    Běží nad produkčním buildem jako ostatní testy (viz playwright.config.ts). */
 
 const PAGES = [
-  "/", "/bydleni", "/zdravi", "/otazky", "/dopad",
+  "/", "/bydleni", "/zdravi", "/dopad",
   "/kolik-ti-to-prinese", "/moje-obec", "/kdo-je-kdo", "/videa",
   "/pribeh", "/hledat?q=hypoteka", "/argumentar",
 ];

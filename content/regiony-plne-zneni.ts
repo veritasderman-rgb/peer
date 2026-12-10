@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -22,8 +23,22 @@ export const plneZneni: Blok[] = [
     text: "České obce a kraje jsou financovány způsobem, který systematicky trestá rozvoj. Téměř 97–98 % jejich příjmů pochází ze státního rozpočtu bez jakékoli vazby na to, co se v obci děje. Podíl příjmů z místní ekonomické aktivity činí pouhá ~2 %, druhý nejhorší výsledek v celé EU (hůře je na tom jen Řecko).[2][3]",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/regiony-1.jpg",
+    sirka: 1136,
+    vyska: 456,
+    alt: "Tabulka: Podíl příjmů obcí z místní ekonomické aktivity. Dánsko, Švédsko, Finsko a Pobaltí 45–60 %, Německo a Polsko přes 30 %, průměr EU 20–25 %, Česko asi 2 %.",
+  },
+  {
     typ: "p",
     text: "Regionální politika proto nemůže stát především na dalších dotacích. Potřebujeme změnit motivace obcí, zvýšit profesionalitu samosprávy, lépe využít veřejné peníze a vytvořit podmínky pro více soukromých investic mimo nejsilnější centra.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/regiony-2.jpg",
+    sirka: 1136,
+    vyska: 740,
+    alt: "Graf: HDP na obyvatele v krajích ČR v poměru k průměru EU27, v paritě kupní síly, 2002–2022.",
   },
   {
     typ: "h3",

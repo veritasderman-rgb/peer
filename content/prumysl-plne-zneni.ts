@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -24,6 +25,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Podle Indexu ekonomické komplexity, který měří, jak složité a vyspělé věci dokáže země vyrábět a vyvážet, je Česko sedmou nejkomplexnější ekonomikou světa.[1] V životní úrovni měřené HDP na obyvatele v paritě kupní síly jsme ale až kolem čtyřicátého místa.[2] Vyrábíme jako elita, bohatneme jako průměr.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/prumysl-1.jpg",
+    sirka: 1136,
+    vyska: 456,
+    alt: "Graf: Umíme vyrábět jako nejbohatší ekonomiky světa. Pořadí zemí podle ekonomické komplexity a jejich HDP na obyvatele, Česko je sedmé.",
   },
   {
     typ: "p",
@@ -54,8 +62,22 @@ export const plneZneni: Blok[] = [
     text: "Zisky z naší práce odtékají pryč. Zisky zahraničních vlastníků českých firem dosáhly v roce 2025 sedmi procent HDP, tedy 602 miliard korun. Téměř 340 miliard z toho odešlo v dividendách do zahraničí a přes 262 miliard vlastníci reinvestovali.[10] Hlubší schodek prvotních důchodů, tedy rozdíl mezi tím, co ze země odteče na ziscích a mzdách, a tím, co přiteče, mají v Evropské unii už jen finanční centra jako Irsko, Lucembursko, Kypr a Malta a vedle nich Bulharsko.[11] Nejde o to zahraničním firmám cokoli vyčítat, chovají se racionálně. Jde o to, že nemáme dost vlastních firem, kterým by dividendy tekly opačným směrem.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/prumysl-2.jpg",
+    sirka: 1136,
+    vyska: 500,
+    alt: "Graf: Zisky a dividendy od nás odtékají jako málokde v Evropě. Saldo prvotních důchodů v zemích EU v % HDP, 2025, Česko −4,6 %.",
+  },
+  {
     typ: "p",
     text: "Do vlastního výzkumu dáváme málo a jeho výsledky drží jiní. Výdaje na výzkum a vývoj stagnují na 1,82 % HDP, zatímco průměr EU je 2,24 %[12] a Německo s Rakouskem přesahují 3 %. A i to málo nám patří jen zčásti: výdaje podnikatelského sektoru na výzkum a vývoj u nás v roce 2023 ze zhruba dvou třetin provedly firmy pod zahraniční kontrolou,[13] které patenty často přihlašují prostřednictvím mateřských firem v Německu nebo USA.[14] Vyvíjíme tu skvělé věci, licenční poplatky za ně ale tečou jinam. Veřejný výzkum na univerzitách a v Akademii věd je přitom silný, jen se jeho výsledky málokdy promítnou do ekonomiky.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/prumysl-3.jpg",
+    sirka: 1136,
+    vyska: 507,
+    alt: "Graf: Ve výzkumu za Evropou zaostáváme a rozdíl neumazáváme. Výdaje na výzkum a vývoj v % HDP 2010–2035: Česko 1,82 %, EU-27 2,24 %, cíl 2,5 % HDP v roce 2035.",
   },
   {
     typ: "p",

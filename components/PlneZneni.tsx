@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Blok } from "@/lib/topics";
 import styles from "./PlneZneni.module.css";
 
@@ -27,6 +28,12 @@ export function PlneZneni({ bloky, zdroje, prefix = "k11" }: { bloky: Blok[]; zd
       {bloky.map((b, i) => {
         if (b.typ === "h3") return <h2 key={i} className={styles.h3}>{b.text}</h2>;
         if (b.typ === "p") return <p key={i}>{withRefs(b.text, prefix)}</p>;
+        if (b.typ === "obr")
+          return (
+            <figure key={i} className={styles.obr}>
+              <Image src={b.src} alt={b.alt} width={b.sirka} height={b.vyska} sizes="(max-width: 760px) 100vw, 720px" />
+            </figure>
+          );
         if (b.typ === "ul")
           return (
             <ul key={i}>

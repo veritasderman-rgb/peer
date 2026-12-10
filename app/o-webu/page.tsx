@@ -108,7 +108,6 @@ export default function OWebuPage() {
           <Link className="btn" href="/strategie">Plné znění strategie</Link>
           <Link className="btn secondary" href="/hospodarska-strategie">Pilíře strategie</Link>
           <Link className="btn secondary" href="/kdo-je-kdo">Kdo je kdo</Link>
-          <Link className="btn secondary" href="/otazky">Otázky a námitky</Link>
         </p>
       </section>
     </article>

@@ -2,12 +2,20 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Českou energetiku čeká v příštích patnácti letech souběh tří velkých změn. Uhelné elektrárny, které dnes vyrábějí třetinu naší elektřiny,[1] přestávají vydělávat a jejich majitelé postupně ohlašují konec provozu. Nové jaderné bloky mají dodat první elektřinu nejdříve v polovině třicátých let, zkušenost srovnatelných projektů ale velí počítat se zpožděním. A spotřeba elektřiny mezitím poroste: elektřina přebírá práci uhlí, benzínu a plynu a dělá ji úsporněji, takže celková spotřeba energie klesá, zatímco spotřeba elektřiny roste. Očekává se proto růst z dnešních zhruba 59 na 82 – 92 TWh v roce 2040.[2]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/energie-1.jpg",
+    sirka: 1136,
+    vyska: 566,
+    alt: "Graf: Celková spotřeba energie klesá, spotřeba elektřiny roste. Výhled 2025–2040: energie celkem −31 %, elektřina +40 až +55 %.",
   },
   {
     typ: "p",
@@ -32,6 +40,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "Domácí nízkoemisní zdroje stavíme hluboko pod potenciálem i pod vlastními cíli. K cíli 10,1 GW fotovoltaiky do roku 2030[11] potřebujeme stavět přes 1 GW solárů ročně, loni to bylo 0,7 GW.[12] Maďarsko přitom za pět let zvýšilo podíl slunce na výrobě elektřiny ze 4 na zhruba 25 %.[13] Rozdíl nedělá počasí, které koriguje dražší kapitál v Maďarsku, ale povolování a přístup k síti.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/energie-2.jpg",
+    sirka: 1136,
+    vyska: 500,
+    alt: "Graf: Solární tempo. Nový solární výkon v ČR: 0,97 GW v roce 2023, 1,04 GW v roce 2024 a 0,70 GW v roce 2025; Maďarsko průměrně 1,60 GW ročně. Potřebné tempo pro cíl 2030 je asi 1,2 GW ročně.",
   },
   {
     typ: "p",

@@ -126,8 +126,6 @@ Každé video má namluvený komentář a hudební podkres, titulky zůstávají
 
 - `/kolik-ti-to-prinese` (`lib/kviz.ts`, `components/Kviz.tsx`): pět otázek o životní situaci, výsledek jen z čísel studie,
   odpovědi v hashi adresy (neodcházejí na server), obrázek výsledku ke stažení.
-- `/otazky` (`data/otazky.json`): otázky a námitky, odpovědi jen ze studie, s přiznanými mezerami a odkazem na téma;
-  strukturovaná data FAQPage.
 - `/moje-obec` (`data/kraje.json`, `components/MapaKraju.tsx`): mapa krajů; studie čísla po krajích skoro nemá, proto jsou
   to aktuální data veřejných zdrojů (exekuce, nezaměstnanost, mzdy, HDP) a stránka to říká.
 - „Našel jsi chybu?“ (`components/NahlasitChybu.tsx`): předvyplněný e-mail a nové issue na GitHubu, u garanta tématu,
@@ -144,8 +142,8 @@ Barvy a písma jsou podle [styleguide.pirati.cz](https://styleguide.pirati.cz/) 
 
 ## Zpětná vazba a analytika
 
-**Zpětná vazba.** Na konci každého tématu je box „Co ti tu chybí?“ a u každé odpovědi na `/otazky` palec nahoru/dolů.
-Oba posílají `POST /api/zpetna-vazba` s JSON `{ typ, stranka, text?, hodnota?, id?, web? }`, kde `typ` je
+**Zpětná vazba.** Na konci každého tématu je box „Co ti tu chybí?“.
+Posílá `POST /api/zpetna-vazba` s JSON `{ typ, stranka, text?, hodnota?, id?, web? }`, kde `typ` je
 `chybi` | `hlas` | `overeni` | `chyba`. Pole `web` je past na boty (vyplněné = tváří se jako úspěch, nic se neukládá).
 Limity: `stranka` ≤ 200 znaků, `text` ≤ 2000, `hodnota` a `id` ≤ 200; nejvýš 20 požadavků z jedné IP za 10 minut (429).
 Kam se záznam uloží, určují proměnné výše (webhook → GitHub issue → log). Hlasy u odpovědí si prohlížeč pamatuje

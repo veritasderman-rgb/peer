@@ -7,6 +7,8 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  /* graf nebo tabulka vyříznutá z PDF strategie */
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export type Mood = "neutral" | "surprised" | "thinking" | "happy" | "sleepy";

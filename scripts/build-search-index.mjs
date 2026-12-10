@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* Vyhledávací index pro /hledat: public/hledat.json = pole záznamů { url, titulek, typ, text, tema? }.
-   typ: "tema" | "opatreni" | "slovnik" | "otazka" | "plne-zneni" | "stranka".
+   typ: "tema" | "opatreni" | "slovnik" | "plne-zneni" | "stranka".
 
    Zdroje: registr témat (topics/index.ts, z něj data/<slug>.json + content/<slug>-plne-zneni.ts),
-   fakta z data/<slug>.json, otázky z data/otazky.json, komentáře z content/komentare.ts a metadata statických
+   fakta z data/<slug>.json, komentáře z content/komentare.ts a metadata statických
    stránek z app/<cesta>/page.tsx.
    Výstup je deterministický (pevné pořadí, jeden záznam na řádek), ať jsou rozdíly v gitu čitelné.
 
@@ -191,6 +191,7 @@ for (const t of serazena) {
     } else if (b.typ === "p") akt.casti.push(b.text);
     else if (b.typ === "ul") akt.casti.push(...b.polozky);
     else if (b.typ === "ol") akt.casti.push(...b.polozky.map((p) => `${p.nazev} ${p.text}`));
+    else if (b.typ === "obr") akt.casti.push(b.alt);
   }
   if (akt.casti.length) useky.push(akt);
   for (const u of useky) {
@@ -199,22 +200,6 @@ for (const t of serazena) {
     for (const k of kousky(spoj(u.casti))) {
       pridej({ url: `/strategie/${slug}`, titulek, typ: "plne-zneni", tema: slug, text: k });
     }
-  }
-}
-
-/* ---------- časté otázky (data/otazky.json): každá otázka má na /otazky kotvu se svým id ---------- */
-const otazky = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "otazky.json"), "utf8"));
-const slugy = new Set(serazena.map((t) => t.slug));
-for (const s of otazky.skupiny ?? []) {
-  for (const q of s.otazky ?? []) {
-    const temata = (q.temata ?? []).filter((x) => slugy.has(x));
-    pridej({
-      url: `/otazky#${q.id}`,
-      titulek: q.otazka,
-      typ: "otazka",
-      tema: temata.length === 1 ? temata[0] : undefined,
-      text: spoj(q.odpoved),
-    });
   }
 }
 
@@ -243,7 +228,6 @@ const STRANKY = [
   { url: "/dopad", titulek: "Velký obraz" },
   { url: "/kolik-ti-to-prinese", titulek: "Kolik ti strategie přinese?", text: "Kvíz a kalkulačka." },
   { url: "/moje-obec", titulek: "Jak je na tom můj kraj", text: "Mapa krajů." },
-  { url: "/otazky", titulek: "Časté otázky a námitky" },
   { url: "/kdo-je-kdo", titulek: "Kdo je kdo: garanti strategie", text: "Autoři strategie." },
   { url: "/o-webu", titulek: "O webu" },
   { url: "/strategie", titulek: "Hospodářská strategie 2026–2035: plné znění" },

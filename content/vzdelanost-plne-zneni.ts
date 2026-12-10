@@ -2,6 +2,7 @@ export type Blok =
   | { typ: "h3"; text: string }
   | { typ: "p"; text: string }
   | { typ: "ul"; polozky: string[] }
+  | { typ: "obr"; src: string; sirka: number; vyska: number; alt: string }
   | { typ: "ol"; polozky: { nazev: string; text: string }[] };
 
 export const plneZneni: Blok[] = [
@@ -24,6 +25,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "To vše za demografické situace, kdy na většině území dochází k výraznému poklesu počtu dětí v kohortách předškolního vzdělávání. Pouze v Praze a některých výjimečných lokalitách bude situace odlišná.",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/vzdelanost-1.jpg",
+    sirka: 1136,
+    vyska: 617,
+    alt: "Graf: Míra účasti dětí ve vzdělávání a péči v raném dětství v zemích OECD podle věku, 2022. Česko má jeden z nejnižších podílů dětí do 3 let.",
   },
   {
     typ: "h3",
@@ -112,6 +120,13 @@ export const plneZneni: Blok[] = [
     text: "V rámci zemí OECD máme druhý největší podíl mladých lidí (18–24 let), kteří ani nestudují, ani nejsou zaměstnaní, a to hned po Turecku. Jde zhruba o dvojnásobek průměru EU.[9] Dalším problémem je nevhodná struktura oborové nabídky a časná specializace při výběru střední školy. Česko v současnosti nabízí až 281 oborů středního vzdělávání,[10] zatímco například Švédsku stačí pouze 18.[11] Nadměrná a zastaralá oborová roztříštěnost navíc vede k tomu, že se značná část absolventů nakonec uplatňuje zcela mimo vystudovaný obor.",
   },
   {
+    typ: "obr",
+    src: "/strategie/grafy/vzdelanost-2.jpg",
+    sirka: 1136,
+    vyska: 1006,
+    alt: "Graf: Rozdělení mladých lidí ve věku 18–24 let podle zapojení do vzdělávání a zaměstnání v zemích OECD, v procentech.",
+  },
+  {
     typ: "p",
     text: "Dosažení alespoň středního vzdělání bez maturity oproti základnímu znamená zvýšení průměrných celoživotních pracovních příjmů jednotlivce o více než třetinu (8 mil. Kč). Úspěšné dokončení střední školy s maturitou znamená zvýšení příjmů o více než 60 % (17 mil. Kč) oproti získání pouze základního vzdělání. Lidé s vysokoškolským vzděláním mají dlouhodobě až 10krát nižší míru nezaměstnanosti než lidé s nejvýše základním vzděláním (kteří mají přes 20 %).[12] Zvýšené příjmy jednotlivců se projeví i zvýšenými příjmy veřejných rozpočtů. Například žák, který dokončí alespoň SŠ, odvede za svůj život do veřejných rozpočtů v průměru o 2,3–2,8 milionu Kč víc než žák pouze se základním vzděláním.[13]",
   },
@@ -163,6 +178,13 @@ export const plneZneni: Blok[] = [
   {
     typ: "p",
     text: "V mezinárodním srovnání má Česko málo vysokoškolsky vzdělanou populaci.[15] Jak podíl dnešních občanů v produktivním věku, tak jejich rodičů, kteří mají vysokoškolské vzdělání, je výrazně nižší než průměr OECD (viz graf níže).[16] Naopak v rámci VŠ absolventů máme vysoký podíl těch, kteří absolvují magisterský stupeň oproti těm, kteří svoje formální vzdělávání zakončí bakalářským titulem. Např. v roce 2025/26 pokračovalo 94,1 % bakalářských absolventů v magisterském studiu.[17]",
+  },
+  {
+    typ: "obr",
+    src: "/strategie/grafy/vzdelanost-3.jpg",
+    sirka: 1136,
+    vyska: 799,
+    alt: "Graf: Souvislost mezi terciárním vzděláním dospělých a jejich rodičů v evropských zemích.",
   },
   {
     typ: "p",

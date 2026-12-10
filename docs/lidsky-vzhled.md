@@ -38,7 +38,7 @@ styleguide je ostřejší a plakátovější, takže stačí se ho držet a web 
 ## Hotovo ve druhém kroku
 
 7. **Kratší hlavní menu.** V řadě jen Témata · Příběh · Kolik ti to přinese · Můj kraj · Videa; Velký obraz,
-   Cesta do 2035, Jak se to zaplatí, Otázky a námitky, O webu, English a PEER jsou pod rozbalovacím „Více“
+   Cesta do 2035, Jak se to zaplatí, O webu, English a PEER jsou pod rozbalovacím „Více“
    (zavře se klávesou Escape i kliknutím mimo). Na telefonu jsou v menu všechny odkazy pod sebou, v patičce
    zůstávají taky všechny.
 8. **Pryč sekce „Tři hloubky“ a věta „Tenhle web ho vysvětluje bez ekonomické hantýrky.“** z úvodní stránky.
