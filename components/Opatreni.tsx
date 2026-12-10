@@ -14,7 +14,7 @@ export function OpatreniGrid({ polozky }: { polozky: Opatreni[] }) {
           {o.klicoveCislo && <span className={styles.key}>{o.klicoveCislo}</span>}
           <p className={styles.forYou}><span className="eyebrow">Pro tebe</span> {o.proTebe}</p>
           <details className={styles.details}>
-            <summary>Jak to studie navrhuje</summary>
+            <summary>Znění ve strategii</summary>
             <p>{o.popis}</p>
           </details>
         </li>

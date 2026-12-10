@@ -90,7 +90,7 @@ function PastKarta({ p, i, on }: { p: PribehData["past"][number]; i: number; on:
 function StagePast({ past, sub }: { past: PribehData["past"]; sub: number }) {
   return (
     <div className={s.col}>
-      <p className={s.stageNadpis}>Tři čísla, tři pasti</p>
+      <p className={s.stageNadpis}>Bydlení, exekuce a služby státu</p>
       <div className={s.pastList}>
         {past.map((p, i) => (
           <PastKarta key={p.slug} p={p} i={i} on={i <= sub} />

@@ -56,7 +56,7 @@ export function IndexChart({
         className={s.svg}
         viewBox={`0 0 ${W} ${H}`}
         role="img"
-        aria-label={`${title ?? "Index"} ${startYear} až ${endYear}, základ 100: ${series.map((r) => `${r.label} ${r.end}`).join(", ")}`}
+        aria-label={`${title ?? `Index ${startYear} až ${endYear}`}, základ 100: ${series.map((r) => `${r.label} ${r.end}`).join(", ")}`}
       >
         {grid.map((g) => (
           <g key={g}>

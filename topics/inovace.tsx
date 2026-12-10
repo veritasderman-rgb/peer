@@ -16,23 +16,17 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Nápad v šuplíku",
     text: <>Spousta vývojářů a vědců má nápad, třeba na AI pro průmysl, a chtěla by založit vlastní firmu. Pořád ale váhají. Bojí se, že to nevyjde, a nemají kapitál.</>,
-    bobr: "Strach z neúspěchu je první brzda. A velmi česká.",
   },
   {
-    mood: "thinking",
     title: "Proč je firem málo",
     text: <>Česká výroba dělá hlavně na zakázku pro zahraniční firmy. Tlak na cenu roste. V tržní sofistikovanosti jsme na <b>73. místě</b> na světě. Víme a umíme, ale neumíme to prodat.</>,
-    bobr: "Technologie umíme. Prodávat je nás nikdo neučil.",
     scena: { typ: "cislo", hodnota: 73, popis: "místo na světě v tržní sofistikovanosti" }, // fakta: pozice_trzni_sofistikovanost
   },
   {
-    mood: "surprised",
     title: "Startupů je málo",
-    text: <>V Česku je <b>131 startupů</b> na milion obyvatel. Izrael jich má <b>410</b>, Rakousko dvakrát tolik a předběhlo nás i Maďarsko. Talent se rodí všude. Jen ho neumíme vyzdvihnout.</>,
-    bobr: "Nápadů je dost. Firem z nich vzniká málo.",
+    text: <>V Česku je <b>131 startupů</b> na milion obyvatel. Izrael jich má <b>410</b>, Rakousko dvakrát tolik a předběhlo nás i Maďarsko. Talent se rodí všude, jen ho neumíme vyzdvihnout.</>,
     scena: { // fakta: startupy_cr, startupy_izrael, startupy_rakousko
       typ: "srovnani",
       nadpis: "Startupy na milion obyvatel",
@@ -41,21 +35,16 @@ const steps: StoryStep[] = [
         { nazev: "Česko", hodnota: 131, zvyrazni: true },
         { nazev: "Izrael", hodnota: 410 },
       ],
-      popis: "Rakousko má dvojnásobek české hodnoty",
+      popis: "Rakousko: dvojnásobek české hodnoty",
     },
   },
   {
-    mood: "neutral",
     title: "Co zakladatelům dnes brání",
     text: <>Odpočet nákladů na vývoj je nejasný a firmy se bojí zpětného doměření s pokutou. Dotace jsou roztříštěné. ESOP je schválený, ale slabý a komplikovaný. A krach znamená stigma na roky.</>,
-    bobr: "Každá z těch překážek se dá odstranit.",
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Startupy podpoří fondy s vysokou účastí státu podle izraelské Yozmy z roku <b>1993</b>. Přijde plnohodnotný ESOP a programy druhé šance. Inkubátor jako Jihomoravský JIC vznikne v dalších městech.</>,
-    bobr: "Sedm rolí státu. Ukážu ti je jednu po druhé.",
     scena: { // fakta: startupy_cr, startupy_izrael, yozma_izrael
       typ: "predtim-potom",
       predtim: { hodnota: "131", popis: "startupů na milion obyvatel v Česku" },
@@ -73,15 +62,14 @@ export const inovace: TopicConfig = {
   kratkyNazev: "Inovace",
   kapitola: "3.3",
   pilir: "Moderní energetika a průmysl",
-  popisMeta: "V Česku je 131 startupů na milion obyvatel, v Izraeli 410. Proč u nás vzniká tak málo firem a co navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a příběhem.",
+  popisMeta: "V Česku je 131 startupů na milion obyvatel, v Izraeli 410. Proč u nás vzniká tak málo firem a co navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč u nás vzniká tak málo firem?",
     value: data.hook.hodnota,
     unit: data.hook.jednotka,
     label: "Česko",
-    lede: "Izrael jich má 410. Rakousko dvakrát tolik než my. Předběhlo nás i Maďarsko.",
+    lede: "Izrael jich má 410, Rakousko dvakrát tolik než my a předběhlo nás i Maďarsko.",
     source: "Text kapitoly 3.3, studie s. 73. Původní zdroj údajů studie neuvádí.",
-    bobr: "Jen 131 startupů na milion lidí. To je málo. Pojď, ukážu ti, kde se ztrácí talent.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom ve světě",
@@ -120,7 +108,7 @@ export const inovace: TopicConfig = {
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Dvě čísla, která to vysvětlují",
+    nadpis: "Pozice v EU a odtok dividend",
     grafy: [
       {
         typ: "bignumber",
@@ -139,7 +127,7 @@ export const inovace: TopicConfig = {
       },
     ],
   },
-  opatreniUvod: "Sedm rolí státu. Stát musí být aktivní ve všech a na přiměřeně dobré úrovni. U každé role je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Sedm rolí státu. Stát musí být aktivní ve všech a na přiměřeně dobré úrovni.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: [
     {
@@ -164,17 +152,11 @@ export const inovace: TopicConfig = {
       "Daňové prázdniny a nedanění zisku v prvních letech startupu odkládají příjmy státu. Studie je označuje za dlouhodobě rozpočtově neutrální, protože stát své peníze dostane o několik let později. Do té doby ale chybí v rozpočtu.",
       "Lákání zahraničních talentů je citlivé téma. Studie navrhuje trvalé nebo dlouhodobé právo pobytu a jednodušší integraci pro poměrně malé počty lidí. Někdo to uvítá, jiný se bude ptát, proč zrovna jim. Částky za jednotlivá opatření studie v této kapitole nevyčísluje.",
     ],
-    bobr: "Peníze ze státního fondu se mohou i ztratit. Tohle ti nezatajím.",
   },
   garant: {
     jmeno: data.garant.jmeno,
     role: data.garant.role,
     initials: "JH",
-    citace: "Neobjevujeme kolo. Vycházíme z ekonomického výzkumu, zkušeností úspěšných zemí i práce předních think-tanků. Přidanou hodnotou PEER je, že jsme tyto poznatky spojili do jednoho komplexního plánu a u jednotlivých opatření se díváme také na jejich měřitelný dopad.",
-    citaceZdroj: {
-      text: "představení PEER, pirati.cz, 2. 9. 2026",
-      url: "https://www.pirati.cz/jak-pirati-pracuji/pirati-predstavuji-novou-expertni-ekonomickou-radu-peer-prichazi-s-hospodarskou-strategii-a-s-planem-jak-z-ceska-udelat-v-ekonomice-evropskeho-tygra/",
-    },
   },
   plneZneniNadpis: "Plné znění kapitoly 3.3",
   plneZneni,

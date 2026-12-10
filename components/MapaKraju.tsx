@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import mapa from "@/data/kraje-mapa.json";
 import styles from "./MapaKraju.module.css";
 
-/* Kartogram krajů: čtrnáct dlaždic v pevné mřížce, která zhruba kopíruje sousedství krajů.
-   Není to zeměpisná mapa a nepoužívá žádná externí geodata. Barva dlaždice = hodnota vybrané metriky
-   (pětistupňová stupnice, rovnoměrné pásy mezi nejnižší a nejvyšší hodnotou ze čtrnácti krajů). */
+/* Mapa krajů se skutečnými hranicemi (NUTS 3, Eurostat GISCO; cesty v data/kraje-mapa.json generuje
+   jednorázový převod z GeoJSON). Barva kraje = hodnota vybrané metriky (pětistupňová stupnice,
+   rovnoměrné pásy mezi nejnižší a nejvyšší hodnotou ze čtrnácti krajů). */
 
 export type Kraj = { id: string; nazev: string; nuts: string };
 
@@ -37,29 +38,25 @@ type Props = { kraje: Kraj[]; metriky: Metrika[] };
 
 const STORAGE_KEY = "peer-moje-kraj";
 const KROKU = 5;
-const TILE = 72;
-const GAP = 6;
-const SLOUPCU = 5;
-const RADKU = 3;
-const VB_W = SLOUPCU * TILE + (SLOUPCU - 1) * GAP;
-const VB_H = RADKU * TILE + (RADKU - 1) * GAP;
+type Tvar = { d: string; x: number; y: number };
+const TVARY = mapa.kraje as Record<string, Tvar>;
 
-/* Pozice dlaždic [řádek, sloupec] a popisky (zalomené ručně, aby se vešly do dlaždice). */
-const DLAZDICE: Record<string, { r: number; c: number; popisek: string[] }> = {
-  KVK: { r: 0, c: 0, popisek: ["Karlovar-", "ský"] },
-  ULK: { r: 0, c: 1, popisek: ["Ústecký"] },
-  LBK: { r: 0, c: 2, popisek: ["Liberecký"] },
-  HKK: { r: 0, c: 3, popisek: ["Králové-", "hradecký"] },
-  PLK: { r: 1, c: 0, popisek: ["Plzeňský"] },
-  PHA: { r: 1, c: 1, popisek: ["Praha"] },
-  STC: { r: 1, c: 2, popisek: ["Středo-", "český"] },
-  PAK: { r: 1, c: 3, popisek: ["Pardu-", "bický"] },
-  OLK: { r: 1, c: 4, popisek: ["Olomoucký"] },
-  JHC: { r: 2, c: 0, popisek: ["Jiho-", "český"] },
-  VYS: { r: 2, c: 1, popisek: ["Vysočina"] },
-  JHM: { r: 2, c: 2, popisek: ["Jiho-", "moravský"] },
-  ZLK: { r: 2, c: 3, popisek: ["Zlínský"] },
-  MSK: { r: 2, c: 4, popisek: ["Moravsko-", "slezský"] },
+/* Krátké názvy do mapy a ruční posun popisku tam, kde těžiště nesedí (Středočeský kraj má uprostřed Prahu). */
+const POPISKY: Record<string, { nazev: string; dx?: number; dy?: number }> = {
+  KVK: { nazev: "Karlovarský", dy: -4 },
+  ULK: { nazev: "Ústecký", dx: -8 },
+  LBK: { nazev: "Liberecký", dy: 4 },
+  HKK: { nazev: "Královéhradecký", dy: 8 },
+  PLK: { nazev: "Plzeňský" },
+  PHA: { nazev: "Praha" },
+  STC: { nazev: "Středočeský", dx: 20, dy: 62 },
+  PAK: { nazev: "Pardubický", dy: 6 },
+  OLK: { nazev: "Olomoucký", dx: -12, dy: 30 },
+  JHC: { nazev: "Jihočeský" },
+  VYS: { nazev: "Vysočina" },
+  JHM: { nazev: "Jihomoravský", dy: -6 },
+  ZLK: { nazev: "Zlínský" },
+  MSK: { nazev: "Moravskoslezský", dy: -8 },
 };
 
 const NBSP = " ";
@@ -75,7 +72,7 @@ function plna(m: Metrika, v: number): string {
   return `${cislo(v, m.desetiny)}${NBSP}${m.jednotka}`;
 }
 
-/* Krátká hodnota do dlaždice a legendy: „5,5 %“, „46,9“ (tisíce Kč). */
+/* Krátká hodnota do mapy a legendy: „5,5 %“, „46,9“ (tisíce Kč). */
 function kratka(m: Metrika, v: number): string {
   if (m.kompaktDelitel) return cislo(v / m.kompaktDelitel, 1);
   return `${cislo(v, m.desetiny)}${NBSP}${m.jednotka}`;
@@ -156,9 +153,10 @@ export function MapaKraju({ kraje, metriky }: Props) {
     [kraje, metrika],
   );
 
-  const poradiDlazdic = useMemo(
-    () => [...kraje].sort((a, b) => DLAZDICE[a.id].r - DLAZDICE[b.id].r || DLAZDICE[a.id].c - DLAZDICE[b.id].c),
-    [kraje],
+  /* vybraný kraj se kreslí poslední, aby jeho obrys nepřekryli sousedé; Praha vždy nad Středočeským */
+  const poradiKresleni = useMemo(
+    () => [...kraje].sort((a, b) => Number(a.id === krajId) - Number(b.id === krajId) || Number(a.id === "PHA") - Number(b.id === "PHA")),
+    [kraje, krajId],
   );
 
   function klavesa(e: KeyboardEvent<SVGGElement>, id: string) {
@@ -213,62 +211,60 @@ export function MapaKraju({ kraje, metriky }: Props) {
 
           <svg
             className={styles.svg}
-            viewBox={`0 0 ${VB_W} ${VB_H}`}
+            viewBox={`-6 -6 ${mapa.w + 12} ${mapa.h + 12}`}
             role="group"
-            aria-label={`Kartogram krajů ČR: ${metrika.nazev}. Dlaždice odpovídají krajům, barva udává hodnotu.`}
+            aria-label={`Mapa krajů ČR: ${metrika.nazev}. Barva kraje udává hodnotu.`}
           >
-            {poradiDlazdic.map((k) => {
-              const p = DLAZDICE[k.id];
+            {poradiKresleni.map((k) => {
+              const t = TVARY[k.id];
               const v = metrika.hodnoty[k.id];
-              const s = krok(metrika, v, min, max);
-              const x = p.c * (TILE + GAP);
-              const y = p.r * (TILE + GAP);
+              const st = krok(metrika, v, min, max);
               const vybrany = k.id === krajId;
-              const dvouradkovy = p.popisek.length > 1;
               return (
                 <g
                   key={k.id}
-                  className={`${styles.tile} ${styles[`step${s}`]} ${vybrany ? styles.tileOn : ""}`}
-                  transform={`translate(${x} ${y})`}
+                  className={`${styles.tile} ${styles[`step${st}`]} ${vybrany ? styles.tileOn : ""}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={vybrany}
+                  aria-label={`${k.nazev}: ${plna(metrika, v)}, ${poradi(metrika, k.id)}. z ${kraje.length} od nejlepšího`}
                   onClick={() => vyber(k.id)}
+                  onKeyDown={(e) => klavesa(e, k.id)}
                 >
-                  {/* Tlačítko nese jen plochy a jméno (aria-label); viditelný text je mimo něj a pro čtečky skrytý,
-                      aby se název tlačítka nepřetahoval s popiskem v dlaždici (WCAG 2.5.3, Label in Name). */}
-                  <g
-                    className={styles.hit}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={vybrany}
-                    aria-label={`${k.nazev}: ${plna(metrika, v)}, ${poradi(metrika, k.id)}. z ${kraje.length} od nejlepšího`}
-                    onKeyDown={(e) => klavesa(e, k.id)}
-                  >
-                    <rect className={styles.bg} width={TILE} height={TILE} />
-                    <rect className={styles.ring} x={-2} y={-2} width={TILE + 4} height={TILE + 4} />
-                  </g>
-                  {p.popisek.map((radek, i) => (
-                    <text
-                      key={radek}
-                      className={styles.label}
-                      x={TILE / 2}
-                      y={(dvouradkovy ? 17 : 25) + i * 13.5}
-                      textAnchor="middle"
-                      aria-hidden="true"
-                    >
-                      {radek}
-                    </text>
-                  ))}
-                  <text className={styles.value} x={TILE / 2} y={57} textAnchor="middle" aria-hidden="true">
-                    {kratka(metrika, v)}
-                  </text>
-                  {vybrany ? <circle className={styles.dot} cx={TILE - 9} cy={9} r={4.5} /> : null}
+                  {vybrany ? <path className={styles.ring} d={t.d} /> : null}
+                  <path className={styles.bg} d={t.d} fillRule="evenodd" />
                 </g>
               );
             })}
+            {/* popisky nad všemi kraji, pro čtečky skryté (název a hodnotu nese tlačítko kraje) */}
+            <g aria-hidden="true">
+              {kraje.map((k) => {
+                const t = TVARY[k.id];
+                const p = POPISKY[k.id];
+                const st = krok(metrika, metrika.hodnoty[k.id], min, max);
+                const x = t.x + (p.dx ?? 0);
+                const y = t.y + (p.dy ?? 0);
+                const praha = k.id === "PHA";
+                return (
+                  <g key={k.id} className={`${styles.popisek} ${styles[`step${st}`]}`}>
+                    {praha ? null : (
+                      <text className={styles.label} x={x} y={y - 6} textAnchor="middle">
+                        {p.nazev}
+                      </text>
+                    )}
+                    <text className={praha ? styles.valuePraha : styles.value} x={x} y={praha ? y + 6 : y + 20} textAnchor="middle">
+                      {kratka(metrika, metrika.hodnoty[k.id])}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
           </svg>
+          <p className={styles.mapZdroj}>Hranice krajů: {mapa.zdroj}</p>
 
           <div className={styles.legend}>
             <p className={styles.legendTitle}>
-              {metrika.kompaktDelitel ? `Hodnota v dlaždici: ${metrika.kompaktJednotka} měsíčně` : `Hodnota v dlaždici: ${metrika.jednotka}`}
+              {metrika.kompaktDelitel ? `Hodnota v mapě: ${metrika.kompaktJednotka} měsíčně` : `Hodnota v mapě: ${metrika.jednotka}`}
               {" · tmavší = vyšší hodnota · "}
               {metrika.lepsiJe === "min" ? "lepší je nižší" : "lepší je vyšší"}
             </p>
@@ -335,8 +331,8 @@ export function MapaKraju({ kraje, metriky }: Props) {
             <div className={styles.empty}>
               <h3 className={styles.detailName}>Vyber svůj kraj</h3>
               <p>
-                Klepni na dlaždici na mapě nebo kraj vyber ve výběru nahoře. Ukážu ti jeho čísla vedle průměru ČR a to, co s nimi
-                chce udělat strategie. Kraj si zapamatuju jen ve tvém prohlížeči.
+                Klepni na kraj v mapě nebo ho vyber ve výběru nahoře. Uvidíš jeho čísla vedle průměru ČR a to, co s nimi
+                chce udělat strategie. Vybraný kraj se ukládá jen ve tvém prohlížeči.
               </p>
               <p className={styles.rowNar}>
                 Nejlepší a nejhorší kraj pro „{metrika.nazev.toLowerCase()}“:{" "}

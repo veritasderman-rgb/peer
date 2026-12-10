@@ -11,7 +11,7 @@ export const situace: Situace[] = [
   {
     id: "rodic",
     label: "Mám malé děti",
-    uvod: "Školka už od dvou let, strop na cenu dětské skupiny a postupný návrat do práce. Tohle se tě týká nejvíc.",
+    uvod: "Školka už od dvou let, strop na cenu dětské skupiny a postupný návrat do práce.",
     temata: [
       { slug: "zeny", opatreni: [2, 1, 4] },
       { slug: "vzdelanost", opatreni: [1, 2, 4] },
@@ -21,7 +21,7 @@ export const situace: Situace[] = [
   {
     id: "hypoteka",
     label: "Hypotéka nebo nájem",
-    uvod: "Cena bytu, nájem a úroky z hypotéky. Tady je, co s nimi chce strategie udělat.",
+    uvod: "Strategie řeší cenu bytu, nájem a úroky z hypotéky.",
     temata: [
       { slug: "bydleni", opatreni: [5, 6, 4] },
       { slug: "euro", opatreni: [3] },
@@ -31,7 +31,7 @@ export const situace: Situace[] = [
   {
     id: "podnikam",
     label: "Podnikám",
-    uvod: "Jeden vstup do státní správy, okamžité odpisy a půjčka místo dotace. Tohle se hodí, když podnikáš nebo začínáš.",
+    uvod: "Jeden vstup do státní správy, okamžité odpisy a půjčka místo dotace.",
     temata: [
       { slug: "stat", opatreni: [1] },
       { slug: "prumysl", opatreni: [4, 5] },
@@ -41,7 +41,7 @@ export const situace: Situace[] = [
   {
     id: "nizkyPrijem",
     label: "Mám nízký příjem",
-    uvod: "Vyšší minimální mzda, polovina výplaty chráněná před exekucí a vrácená část z povolenek. Tohle se tě týká nejvíc.",
+    uvod: "Vyšší minimální mzda, polovina výplaty chráněná před exekucí a vrácená část z povolenek.",
     temata: [
       { slug: "prace", opatreni: [2, 3] },
       { slug: "exekuce", opatreni: [1, 3] },
@@ -52,7 +52,7 @@ export const situace: Situace[] = [
   {
     id: "senior",
     label: "Blíží se důchod",
-    uvod: "Péče, která přijde domů, klidnější ceny energií a levnější penzijko. Tohle se tě týká, když je důchod blízko.",
+    uvod: "Péče, která přijde domů, klidnější ceny energií a levnější penzijko.",
     temata: [
       { slug: "zdravi", opatreni: [6, 3, 10] },
       { slug: "energie", opatreni: [6, 14, 7] },
@@ -62,7 +62,7 @@ export const situace: Situace[] = [
   {
     id: "pecuji",
     label: "Pečuji o blízkého",
-    uvod: "Služba, která přijde domů, odlehčovací pobyt a méně běhání po úřadech. Tohle se tě týká, když o někoho pečuješ.",
+    uvod: "Služba, která přijde domů, odlehčovací pobyt a méně běhání po úřadech.",
     temata: [
       { slug: "zdravi", opatreni: [5, 6, 8] },
       { slug: "stat", opatreni: [1] },
@@ -71,7 +71,7 @@ export const situace: Situace[] = [
   {
     id: "venkov",
     label: "Bydlím na vsi",
-    uvod: "Obec dostane z rozvoje víc, větrník jí přinese peníze a malí farmáři nebudou ve stínu velkých. Tohle se tě týká.",
+    uvod: "Obec dostane z rozvoje víc, větrník jí přinese peníze a malí farmáři nebudou ve stínu velkých.",
     temata: [
       { slug: "regiony", opatreni: [1, 2, 5] },
       { slug: "bydleni", opatreni: [1] },
@@ -93,7 +93,7 @@ export const situace: Situace[] = [
   {
     id: "zamestnanec",
     label: "Jsem zaměstnanec",
-    uvod: "Kratší výpověď, vlastní vzdělávací účet a levnější penzijko. Tohle se tě týká jako zaměstnance.",
+    uvod: "Kratší výpověď, vlastní vzdělávací účet a levnější penzijko.",
     temata: [
       { slug: "prace", opatreni: [1, 4] },
       { slug: "vzdelanost", opatreni: [20, 21, 19] },
@@ -103,7 +103,7 @@ export const situace: Situace[] = [
   {
     id: "energie",
     label: "Účty za energie",
-    uvod: "Kupón z povolenek, předvídatelné ceny a výhodná půjčka na renovaci. Tohle může zmírnit účty za energie.",
+    uvod: "Kupón z povolenek, předvídatelné ceny a výhodná půjčka na renovaci.",
     temata: [{ slug: "energie", opatreni: [7, 6, 14] }],
   },
 ];

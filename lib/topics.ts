@@ -11,7 +11,7 @@ export type Blok =
 
 export type Mood = "neutral" | "surprised" | "thinking" | "happy" | "sleepy";
 
-/* Vizuální scéna ke kroku příběhu: ukáže se v přilepeném panelu vedle garanta a animuje se, když krok
+/* Vizuální scéna ke kroku příběhu: ukáže se v přilepeném panelu vedle textu a animuje se, když krok
    přijde do záběru (počítadlo, pruhy, „vaflový“ podíl, předtím/potom). Čísla musí být ze studie (data/*.json). */
 export type Scena =
   | { typ: "cislo"; hodnota: number; desetinna?: number; predpona?: string; jednotka?: string; popis: string }
@@ -20,12 +20,8 @@ export type Scena =
   | { typ: "predtim-potom"; predtim: { hodnota: string; popis: string }; potom: { hodnota: string; popis: string } };
 
 export type StoryStep = {
-  mood: Mood;
-  pointing?: boolean;
   title?: string;
   text: ReactNode;
-  /* co k tomu říká garant kapitoly (pole se jmenuje bobr z historických důvodů) */
-  bobr?: string;
   /* volitelná vizuální scéna ke kroku */
   scena?: Scena;
 };
@@ -83,10 +79,6 @@ export type TopicConfig = {
     label: string;
     lede: string;
     source: string;
-    /* věta, kterou v bublině říká garant kapitoly (název pole zůstal z doby maskota) */
-    bobr: string;
-    /* nálada garanta u té věty */
-    bobrMood?: Mood;
   };
   srovnani?: { nadpis: string; grafy: ChartSpec[]; poznamka?: string };
   pribehNadpis: string;
@@ -96,9 +88,9 @@ export type TopicConfig = {
   opatreniUvod: string;
   opatreni: Opatreni[];
   cile: { hodnota: number | string; jednotka: string; cil: string }[];
-  stoji: { odstavce: string[]; /* poznámka garanta kapitoly (název pole zůstal z doby maskota) */ bobr: string };
+  stoji: { odstavce: string[] };
   kalkulacky?: ComponentType[];
-  garant: { jmeno: string; role: string; initials: string; citace?: string; citaceZdroj?: { text: string; url: string } };
+  garant: { jmeno: string; role: string; initials: string };
   plneZneniNadpis: string;
   plneZneni: Blok[];
   zdroje: { index: number; citace: string }[];

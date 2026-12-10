@@ -21,23 +21,17 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Díl na zakázku",
-    text: <>Vezmi subdodavatelskou strojírnu, která vyrábí díly pro německou automobilku. Cenu určuje zákazník a každý rok tlačí marži níž. Lidé ve výrobě odvádějí kvalitní práci, ale díl nese cizí značku.</>,
-    bobr: "Vyrábět umí. Cenu ale určuje někdo jiný.",
+    text: <>Subdodavatelská strojírna vyrábí díly pro německou automobilku. Cenu určuje zákazník a každý rok tlačí marži níž. Lidé ve výrobě odvádějí kvalitní práci, ale díl nese cizí značku.</>,
   },
   {
-    mood: "thinking",
     title: "Komu patří hodnota",
     text: <>Firmy pod zahraniční kontrolou vytvářejí <b>60 %</b> přidané hodnoty našeho zpracovatelského průmyslu a <b>83 %</b> jeho vývozu. Návrh, značka, software a zákazník jsou jinde, a tam leží marže.</>,
-    bobr: "Zahraniční investice nám po roce 1989 pomohly. Strop mezd ale zůstává.",
     scena: { typ: "podil", hodnota: 60, popis: "přidané hodnoty průmyslu: firmy pod zahraniční kontrolou" }, // fakta: pridana_hodnota_zahranicni_kontrola
   },
   {
-    mood: "surprised",
     title: "Kam jdou zisky",
     text: <>Zisky zahraničních vlastníků dosáhly v roce 2025 <b>602 mld. Kč</b>, tedy 7 % HDP. Téměř <b>340 mld. Kč</b> odešlo v dividendách. Přes 262 mld. Kč vlastníci reinvestovali.</>,
-    bobr: "Vlastníci mají na zisk právo. Otázka je, kolik hodnoty zůstane tady.",
     scena: { // fakta: zisky_zahranicnich_vlastniku_2025_kc, dividendy_odesle_2025, reinvestice_2025
       typ: "srovnani",
       nadpis: "Zisky zahraničních vlastníků v roce 2025",
@@ -51,18 +45,13 @@ const steps: StoryStep[] = [
     },
   },
   {
-    mood: "neutral",
     title: "Proč vlastní produkt nevzniká",
     text: <>Daňový odpočet na vývoj využilo v roce 2024 jen <b>721 firem</b>. Penzijní fondy drží <b>63 %</b> úspor v dluhopisech, ne v růstových firmách. A univerzity mají <b>86</b> spin-offů, zatímco samotná ETH Zurich pomohla loni založit <b>46</b> nových firem.</>,
-    bobr: "Nápady jsou. Chybí zákazník, kapitál a rychlé smlouvy.",
     scena: { typ: "cislo", hodnota: 721, jednotka: "firem", popis: "firem využilo odpočet na VaV, nejméně od roku 2010" }, // fakta: danovy_odpocet_firmy_2024
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Stát se stane prvním zákazníkem: až <b>1 %</b> zakázek, zhruba <b>8,4 mld. Kč</b> ročně na vývoj nových řešení. Investice do automatizace a softwaru půjdou odepsat hned v prvním roce. Podpora poteče k projektům s vyšší přidanou hodnotou. Cíl je <b>200</b> nových spin-offů do roku 2032.</>,
-    bobr: "Jedenáct opatření ve čtyřech liniích. Ukážu ti je.",
     scena: { // fakta: spin_offy_rocne, cil_spin_offy_2027_2032, cil_spin_offy_tempo
       typ: "predtim-potom",
       predtim: { hodnota: "~6 ročně", popis: "nových univerzitních spin-offů dnes" },
@@ -80,7 +69,7 @@ export const prumysl: TopicConfig = {
   kratkyNazev: "Průmysl",
   kapitola: "3.1",
   pilir: "Moderní energetika a průmysl",
-  popisMeta: "Česko je 7. nejkomplexnější ekonomika světa, ale v životní úrovni jsme kolem 40. místa. Proč to tak je a co navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou.",
+  popisMeta: "Česko je 7. nejkomplexnější ekonomika světa, ale v životní úrovni jsme kolem 40. místa. Proč to tak je a co navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Vyrábíme jako elita. Proč bohatneme jako průměr?",
     value: 340,
@@ -88,15 +77,13 @@ export const prumysl: TopicConfig = {
     label: "odešlo v roce 2025 v dividendách do zahraničí",
     lede: "Česko je 7. nejkomplexnější ekonomikou světa, ale v HDP na obyvatele jsme kolem 40. místa. Zisky zahraničních vlastníků dosáhly 602 mld. Kč, tedy 7 % HDP.",
     source: "Harvard Atlas of Economic Complexity, MMF, ČSÚ, studie s. 54–56.",
-    bobr: "Umíme vyrobit skoro cokoli, tak pojď zjistit, proč se to tolik nepozná na výplatě.",
-    bobrMood: "thinking",
   },
   srovnani: {
     nadpis: "Elita ve výrobě, průměr v životní úrovni",
     grafy: [
       {
         typ: "compare",
-        title: "Dvě pořadí, dvě různé země",
+        title: "Pořadí Česka v komplexitě a v životní úrovni",
         left: { label: "Komplexita ekonomiky", value: "7. místo", sub: "Index ekonomické komplexity, data 2024" },
         right: { label: "Životní úroveň", value: "~40. místo", sub: "HDP na obyvatele v paritě kupní síly" },
         source: "Harvard Growth Lab, Atlas of Economic Complexity; MMF, World Economic Outlook (duben 2026)",
@@ -124,7 +111,7 @@ export const prumysl: TopicConfig = {
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Přidaná hodnota, odpočet na vývoj a spin-offy",
     grafy: [
       {
         typ: "bar",
@@ -154,17 +141,16 @@ export const prumysl: TopicConfig = {
     ],
     poznamka: "Zahraniční investice po roce 1989 nastartovaly ekonomiku a přinesly know-how i dobře placená místa. Strop vzniká tam, kde hodnotu vytvořenou u nás oceňuje a prodává někdo jiný.",
   },
-  opatreniUvod: "Jedenáct opatření ve čtyřech liniích: stát jako první zákazník, kapitál a chytřejší nástroje, podpora přidané hodnoty a cesta z laboratoří na trhy. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Jedenáct opatření ve čtyřech liniích: stát jako první zákazník, kapitál a chytřejší nástroje, podpora přidané hodnoty a cesta z laboratoří na trhy.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile,
   stoji: {
     odstavce: [
       "Okamžité odpisy krátkodobě sníží výběr daně z příjmů firem. Studie to označuje z velké části za odklad příjmu, který se vrátí. Část výpadku je ale trvalý náklad a studie s ním počítá.",
-      "Přepnutí pobídek na přidanou hodnotu znamená, že část velkých objemových investic půjde jinam. To je záměr.",
+      "Přepnutí pobídek na přidanou hodnotu záměrně pošle část velkých objemových investic jinam.",
       "Podmínka udržení práv k výsledkům může odradit část korporátních vývojových center. Studie to chce vyvážit tím, že Česko bude nejrychlejším a nejpředvídatelnějším místem pro pokročilé podnikání v regionu.",
       "Studie neslibuje vyšší mzdy příští rok. Chce vytvořit místa, která vyšší mzdy unesou: vývojová pracoviště, vlastní produkty a podíly zaměstnanců na úspěchu firem.",
     ],
-    bobr: "Tuhle stranu účtu říká studie sama. Já ji nezatajím.",
   },
   kalkulacky: [KalkulackaPenze],
   garant: {

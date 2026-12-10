@@ -29,6 +29,7 @@
   font-size: var(--s0);
   line-height: 1.2;
 }
+.nadpis::first-letter { text-transform: uppercase; }
 
 /* --- číslo --- */
 .cislo {

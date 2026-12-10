@@ -15,44 +15,33 @@ const proTebe: Record<number, string> = {
   8: "Služba domů funguje jen tehdy, když ji má kdo udělat. Proto roste počet pracovníků v terénu a sester v domácí péči, kterých je dnes proti pobytovým službám několikrát méně.",
   9: "Stát, kraj a obec budou mít jasně dané role. Jestli se k tobě služba dostane, nebude záležet na tom, jaké priority má zrovna tvoje obec.",
   10: "U seniorů strategie jen prověří vyšší spoluúčast, pojištění dlouhodobé péče a majetkové testování. Zatím nejde o hotové rozhodnutí. U lidí s postižením má zůstat silná role státu a služby dostupné bez ohledu na bydliště.",
-  11: "Je ti do 40 let? Pojišťovna ti může nabídnout nižší platbu, když doložíš, že o zdraví pečuješ. Odměňuje se chování, ne to, jestli jsi zdravý. Začíná se pilotně.",
+  11: "Pokud je ti do 40 let, pojišťovna ti může nabídnout nižší platbu, když doložíš, že o zdraví pečuješ. Odměňuje se chování, ne to, jestli jsi zdravý. Začíná se pilotně.",
 };
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Odešla z práce",
     text: <>Když rodič onemocní demencí a péče se nedá zvládnout vedle práce, pečující z práce odchází. Neformálně pečuje <b>250–300 tisíc</b> lidí, podle některých odhadů až <b>milion</b>.</>,
-    bobr: "Přesné číslo nikdo nezná, protože o pečujících se nevede statistika.",
     scena: { typ: "cislo", predpona: "250–", hodnota: 300, jednotka: "tisíc lidí", popis: "neformálně pečuje, podle některých odhadů až milion" }, // fakta: neformalni_pecujici_pocet
   },
   {
-    mood: "thinking",
     title: "Kdo to dělá",
     text: <>Dvě třetiny pečujících jsou ženy ve věku <b>35 až 64</b> let. Zkrácený úvazek by pomohl, jenže částečné úvazky tvoří jen asi <b>7 %</b>. Po skončení péče se na trh práce vrací těžko.</>,
-    bobr: "Odejít je rychlé. Vrátit se je dlouhá cesta.",
     scena: { typ: "podil", hodnota: 7, popis: "pracovních úvazků je částečných, pečujícím by pomohly" }, // fakta: castecne_uvazky_sucasne, neformalni_pecujici_zeny
   },
   {
-    mood: "surprised",
     title: "Služba, která nepřijde",
     text: <>Pomoc, která by přišla domů, chybí. Terénní služby pokrývají jen <b>5–10 %</b> potřeb. V Praze podle odhadů chybí až <b>3 000</b> sociálních pracovníků a pracovníků v sociálních službách.</>,
-    bobr: "Když služba nepřijde, zůstane péče na rodině.",
     scena: { typ: "cislo", predpona: "5–", hodnota: 10, jednotka: "%", popis: "potřeb pokrývají terénní služby, doma pomoc chybí" }, // fakta: terenni_kapacity_pokryti, praha_chybi_pracovniku
   },
   {
-    mood: "neutral",
     title: "Týká se to nás všech",
     text: <>V roce 2024 bylo denně v pracovní neschopnosti přes <b>182 tisíc</b> lidí. Celých <b>62 %</b> ztracených zdravých let dopadá na lidi v produktivním věku, ne na seniory. A <b>72 %</b> potenciálu zlepšení jde řešit prevencí a životosprávou.</>,
-    bobr: "Zdraví není jen věc ordinace. Je to věc výplaty i rodinného rozpočtu.",
     scena: { typ: "podil", hodnota: 62, popis: "ztracených zdravých let dopadá na lidi v produktivním věku" }, // fakta: mck_ztracene_roky_produktivni, prace_neschopnost_2024, mck_potencial_prevence
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co by se změnilo",
     text: <>Terénní a odlehčovací služby se mají během deseti let posílit o <b>40–50 mld. Kč</b>. Částečné úvazky mají do roku 2040 vzrůst na <b>15 %</b>. Kdo pečuje, mohl by zároveň zůstat v práci.</>,
-    bobr: "Jedenáct opatření ve čtyřech liniích. Projdeme je po jedné.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "7 %", popis: "částečné úvazky dnes" }, potom: { hodnota: "15 %", popis: "cíl do roku 2040" } }, // fakta: castecne_uvazky_sucasne, castecne_uvazky_cil_2040, terenni_financovani_navyseni
   },
 ];
@@ -73,7 +62,7 @@ export const zdravi: TopicConfig = {
   kratkyNazev: "Zdraví",
   kapitola: "1.4",
   pilir: "Lidský potenciál",
-  popisMeta: "Špatné zdraví a předčasná úmrtí stojí Česko zhruba 700 miliard korun ročně. Co s tím navrhuje Hospodářská strategie PEER: prevence, péče na správném místě a podpora pečujících. S garantem kapitoly a grafy.",
+  popisMeta: "Špatné zdraví a předčasná úmrtí stojí Česko zhruba 700 miliard korun ročně. Co s tím navrhuje Hospodářská strategie PEER: prevence, péče na správném místě a podpora pečujících.",
   hook: {
     h1: "Kolik nás stojí, že jsme nemocní?",
     value: 700,
@@ -81,7 +70,6 @@ export const zdravi: TopicConfig = {
     label: "ztráta ekonomiky kvůli špatnému zdraví a předčasným úmrtím (~14 % HDP)",
     lede: "Muž v Česku prožije ve zdraví 61,2 roku. Ve Švédsku zhruba 71. Přitom 62 % ztracených zdravých let dopadá na lidi v produktivním věku.",
     source: "McKinsey Global Institute, studie s. 39–40.",
-    bobr: "Sedm set miliard ročně. Tolik výkonu ekonomika nedostane, protože jsou lidé nemocní nebo umírají předčasně. Pojď se podívat, kde se ztrácí.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom proti Evropě",
@@ -116,12 +104,12 @@ export const zdravi: TopicConfig = {
   pribehNadpis: "Péče, která se nedá zvládnout vedle práce",
   steps,
   proc: {
-    uvod: "Strategie popisuje tři kroky, které se samy roztáčejí. Stárne populace, výdaje rostou a příjmy stojí na těch, kdo pracují. Vedle toho stojí několik dalších příčin, které to zhoršují.",
+    uvod: "Strategie popisuje tři kroky, které se samy roztáčejí. Stárne populace, výdaje rostou a příjmy stojí na těch, kdo pracují. Několik dalších příčin to zhoršuje.",
     retezec: data.priciny.filter((p) => p.typ === "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Zdravé roky, peníze na služby a návratnost investic",
     grafy: [
       {
         typ: "donut",
@@ -156,7 +144,7 @@ export const zdravi: TopicConfig = {
     ],
     poznamka: "Většina ztráty není ve stáří, ale v produktivním věku. Na pobytové služby jde ze státního rozpočtu 67 % a z krajských 77 %, obce dávají na terénní a ambulantní služby 49 %. Údaj o poměru 10 : 1 uvádí podklad s odkazem na Lancet, který není mezi číslovanými zdroji kapitoly.",
   },
-  opatreniUvod: "Jedenáct provázaných opatření ve čtyřech liniích: prevence, správná péče na správném místě, soběstačnost a podpora pečujících, zdroje a odpovědnost. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Jedenáct provázaných opatření ve čtyřech liniích: prevence, správná péče na správném místě, soběstačnost a podpora pečujících, zdroje a odpovědnost.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: [
     ...data.cile.slice(0, 4),
@@ -173,7 +161,6 @@ export const zdravi: TopicConfig = {
       "Přesun péče z lůžek znamená měnit regionální sítě nemocnic. To bude citlivé tam, kde nemocnice patří k místnímu životu. Proto strategie chce, aby domácí a terénní kapacity vznikaly ve stejné době, ne až po zavírání lůžek.",
       "Pojistné navázané na životní styl je kontroverzní. Strategie ho navrhuje jen pilotně a povinně jen pro ročníky do 40 let, odměňuje chování, ne zdravotní stav, a doprovází ho reforma DPFO.",
     ],
-    bobr: "Čtyři věci stojí peníze nebo vyvolají spory. Říkám je rovnou.",
   },
   garant: {
     jmeno: data.garant.jmeno,

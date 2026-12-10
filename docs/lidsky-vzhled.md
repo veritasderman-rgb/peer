@@ -14,7 +14,7 @@ a přímé měření komponent ve styleguide (tlačítka, karty, praporky, citac
 | Citace | levá linka 2 px černá, kurzíva | žlutý 4px proužek; stejný proužek i u boxů, které citace nejsou |
 
 Zaoblené karty s tenkým rámečkem, pilulková tlačítka, barevný proužek na levé hraně každého boxu a malý
-nadtitulek nad každým nadpisem jsou dnes nejčastější znaky webů „vygenerovaných na jedno zadání“. Pirátský
+nadtitulek nad každým nadpisem jsou dnes nejčastější znaky webů ze šablony. Pirátský
 styleguide je ostřejší a plakátovější, takže stačí se ho držet a web přestane působit šablonovitě.
 
 ## Hotovo v tomto kroku (jen vzhled, obsah beze změny)
@@ -25,7 +25,7 @@ styleguide je ostřejší a plakátovější, takže stačí se ho držet a web 
 3. **Karty se stínem místo rámečku** (`--shadow` ze styleguide; v tmavém režimu tenký obrys, protože stín na
    tmavé nevidět).
 4. **Konec proužků na levé hraně.** Citace mají styleguide linku 2 px černou; informační boxy („A co to stojí“,
-   poznámky na /cesta, /dopad, /jak-vznikl, /pro-sdileni) mají barvu nahoře jako lištu, „Pro tebe“
+   poznámky na /cesta, /dopad, /o-webu, /pro-sdileni) mají barvu nahoře jako lištu, „Pro tebe“
    u opatření je oddělené jen čarou. Proužky, které nesou význam (časová osa: opatření / cíl / dopad,
    postup scrollytellingu), zůstaly.
 5. **Úvodní stránka:** nadtitulek nad H1 je teď pirátský praporek; pryč nadtitulky „Za minutu“ a „Nevíš, kde
@@ -69,9 +69,9 @@ Web je vždy světlý. Tmavá varianta (podle nastavení systému) je zrušená 
 vypíná i automatické ztmavování v Chrome. Zmínky o tmavém režimu výš popisují stav před touto změnou.
 Doplňky prohlížeče typu Dark Reader si stránku ztmaví dál po svém; to web neovlivní.
 
-## Proti dojmu „AI slop“
+## Úpravy textu a obsahu
 
-Po zpětné vazbě, že web působí jako „AI slop“:
+Po zpětné vazbě na první verzi:
 
 - **Nezlomitelné mezery** (`scripts/nbsp.mjs`, běží v `prebuild`, ručně `npm run typo`): za jednopísmennými
   předložkami a spojkami, mezi číslem a jednotkou, v tisícových řádech a za zkratkami před číslem. Mění jen texty
@@ -96,14 +96,12 @@ Po zpětné vazbě, že web působí jako „AI slop“:
 - **Méně identických mřížek tří karet.** Témata, příčiny i opatření jsou všechno stejná mřížka.
   U opatření by fungoval číslovaný seznam v jednom sloupci (jako „Program point list“ ve styleguide).
 - **Fotky místo prázdných ploch.** Styleguide počítá s fotkou v hero (organisms/hero). Jedna reálná fotka
-  na téma (sídliště, školka, fabrika) z vlastního nebo volně licencovaného zdroje, ne generovaná.
+  na téma (sídliště, školka, fabrika) z vlastního nebo volně licencovaného zdroje.
 
 ### Text
 
 - **Hlas garantů nechat napsat garanty.** Věty jako „Pojď, ukážu ti, proč to tak je“ jsou u všech stejně
   stavěné. Stačí každému garantovi poslat jeho 3–4 bubliny k přepsání vlastními slovy.
-- **Upozornění v patičce „Web postavila AI pod lidským vedením“ ponechat.** Je to poctivé a do budoucna
-  chrání před výtkou, že se něco tajilo. Lidský dojem má vzniknout z obsahu a fotek, ne ze zamlčení.
 
 ## Zdroje
 
@@ -112,3 +110,11 @@ Po zpětné vazbě, že web působí jako „AI slop“:
   molecules/chips, organisms/hero (změřeno v prohlížeči: `border-radius: 0`, `.btn__body` padding 12px 32px,
   `.card` box-shadow, `.card__body` padding 32px, citace `border-left: 2px solid #000; font-style: italic`)
 - loga ke stažení: https://www.pirati.cz/download/
+
+## Sjednocení s pirati.cz (prosinec 2026)
+
+- Fialový akcent a přechod fialová → žlutá jsou pryč. Barvy: černá, bílá, šedé a pirátská žlutá `#fec934`.
+  Token `--river` zůstal kvůli názvům v CSS, je ale černý (v černém pásu žlutý).
+- Hlavička je bílá s černým logem strany (`public/pirati-logo.svg`), patička černá s bílým logem a nadpisy v Bebas Neue.
+- Postranní komentáře garantů (bubliny) a jejich citace na stránkách témat jsou zrušené.
+- Scény v příběhu mají popisek nahoře jako název grafu.

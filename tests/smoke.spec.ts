@@ -6,7 +6,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const STATIC = [
   "/", "/pribeh", "/videa", "/dopad", "/kolik-ti-to-prinese", "/moje-obec", "/otazky",
-  "/en", "/kdo-je-kdo", "/jak-vznikl", "/hledat",
+  "/en", "/kdo-je-kdo", "/o-webu", "/strategie", "/strategie/bydleni", "/strategie/evaluace", "/hledat",
+  "/co-si-o-tom-myslime", "/co-si-o-tom-myslime/dan-ktera-minula-cil",
 ];
 /* podklady pro členy a novináře: fungují, ale nejsou v sitemapě ani ve vyhledávačích (noindex) */
 const INTERNI = ["/podklady", "/argumentar", "/pro-media", "/pro-sdileni"];

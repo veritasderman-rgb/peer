@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Garant } from "@/components/Garant";
-import { GarantBubble } from "@/components/GarantBubble";
 import en from "@/data/en.json";
 import styles from "./page.module.css";
 
 const PDF_URL = "https://majak.pirati.cz/documents/647/Piratska_Hospodarska_strategie.pdf";
 const DESCRIPTION =
-  "Czechia makes things like an elite but grows only like an average economy. The Pirate Expert Economic Council (PEER) has a plan for one percentage point more growth a year: CZK 1,000 billion more output a year by 2035. An English summary of the 14 topics.";
+  "Czechia makes things like an elite but grows like an average economy. PEER's plan for one percentage point more growth a year, in English: 14 topics.";
 
 export const metadata: Metadata = {
   title: { absolute: "Czechia can do better – PEER Economic Strategy 2026–2035" },
@@ -22,7 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-/* Překlad z češtiny: DeepL (viz data/en.json, pole "generated"). Text v data/en.json se tu neupravuje.
+/* Text v data/en.json se tu neupravuje.
    about[0..2] = o PEER, about[3] = jak web vznikl. */
 export default function EnglishPage() {
   const aboutPeer = en.about.slice(0, 3);
@@ -37,11 +35,6 @@ export default function EnglishPage() {
           <p className={`muted ${styles.langNote}`}>
             Czech original: <Link href="/">Česko má na víc!</Link>
           </p>
-        </div>
-        <div className={styles.heroBobr}>
-          <GarantBubble kdo="rada" mood="thinking" pointing>
-            {en.hero.bobr}
-          </GarantBubble>
         </div>
       </section>
 
@@ -110,7 +103,7 @@ export default function EnglishPage() {
 
       <section className={`wrap ${styles.section} ${styles.madeWith}`} aria-labelledby="site">
         <div className={styles.madeText}>
-          <h2 id="site">How this site was made</h2>
+          <h2 id="site">About this site</h2>
           <div className={`prose ${styles.stack}`}>
             <p>{aboutSite}</p>
             {en.site.map((p) => (
@@ -118,17 +111,12 @@ export default function EnglishPage() {
             ))}
           </div>
           <p>
-            <Link className="btn secondary" href="/jak-vznikl" hrefLang="cs">
-              How it was built (Czech)
+            <Link className="btn secondary" href="/strategie" hrefLang="cs">
+              Full text of the strategy (Czech)
             </Link>
           </p>
         </div>
-        <div className={styles.madeBobr}>
-          <Garant kdo="rada" size={120} />
-        </div>
       </section>
-
-      <p className={`wrap src ${styles.generated}`}>Machine translation from Czech: {en.generated}.</p>
     </div>
   );
 }

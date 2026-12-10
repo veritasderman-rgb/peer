@@ -603,8 +603,8 @@ export function vyhodnot(odpovedi: Odpovedi, mzda: number, d: KvizData): Vyslede
   const top = osobni[0];
   /* věta pro bublinu rady */
   const bobr = top
-    ? `Podle čísel ze studie se tě nejvíc týká tohle: ${top.nadpis.charAt(0).toLowerCase()}${top.nadpis.slice(1)}. Je to odhad, ne slib.`
-    : "Podle čísel ze studie se tě týká hlavně růst mezd v celé ekonomice. Je to odhad, ne slib.";
+    ? `Podle čísel ze studie se tě nejvíc týká tohle: ${top.nadpis.charAt(0).toLowerCase()}${top.nadpis.slice(1)}. Je to odhad.`
+    : "Podle čísel ze studie se tě týká hlavně růst mezd v celé ekonomice. Je to odhad.";
 
   const souhrn = odpovedi.map((v, i) => OTAZKY[i]?.moznosti[v]).filter(Boolean).join(" · ");
 

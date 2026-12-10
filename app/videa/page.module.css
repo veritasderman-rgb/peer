@@ -1,6 +1,6 @@
 .page { display: grid; }
 .section { padding-block: 2.5rem 0; display: grid; gap: 1.25rem; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: center; padding-block: 3rem 0.5rem; }
+.hero { display: grid; gap: 1rem; padding-block: 3rem 0.5rem; }
 .heroText { display: grid; gap: 0.9rem; min-width: 0; }
 .lede { font-size: var(--s1); max-width: 52ch; }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }

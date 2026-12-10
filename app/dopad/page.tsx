@@ -3,7 +3,6 @@ import Link from "next/link";
 import dopad from "@/data/dopad.json";
 import { getTopic } from "@/topics";
 import { BigNumber } from "@/components/BigNumber";
-import { GarantBubble } from "@/components/GarantBubble";
 import { NabehChart } from "@/components/NabehChart";
 import { CestaSekce } from "@/app/cesta/Cesta";
 import { ZaplaceniSekce } from "@/app/zaplaceni/Zaplaceni";
@@ -11,7 +10,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Velký obraz",
-  description: "Co strategie slibuje dohromady: o 1 procentní bod rychlejší růst, bilion korun ročně na konci dekády, 68 000 Kč ročně na pracujícího. Jak se k tomu došlo, co se stane kdy a kdo to zaplatí.",
+  description: "Růst rychlejší o 1 procentní bod, bilion korun ročně na konci dekády a 68 000 Kč ročně na pracujícího. Výpočet, časová osa a kdo to zaplatí.",
   alternates: { canonical: "/dopad" },
 };
 
@@ -28,20 +27,15 @@ export default function DopadPage() {
     <article className={styles.page}>
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.heroText}>
-          <p className="eyebrow">Velký obraz · závěr strategie</p>
           <h1>Co to přinese dohromady</h1>
           <p className={styles.lede}>
-            Strategie má jeden cíl: zrychlit růst české ekonomiky o {s.rustNavicPb} procentní bod ročně. Tady je, co z toho
-            plyne, jak se k tomu číslu došlo, co se má stát kdy a kdo to zaplatí.
+            Strategie má jeden cíl: zrychlit růst české ekonomiky o {s.rustNavicPb} procentní bod ročně.
           </p>
         </div>
-        <GarantBubble kdo="rada" mood="thinking" side="left">
-          Jeden procentní bod zní jako nic. Za deset let je z toho bilion korun ročně.
-        </GarantBubble>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="cisla">
-        <h2 id="cisla">Tři čísla na konci dekády</h2>
+        <h2 id="cisla">HDP, rozpočet a mzdy na konci dekády</h2>
         <div className={styles.three}>
           <div className={`card ${styles.big}`}>
             <BigNumber value={s.hdpNavicMldRocneKonecDekady} unit="mld. Kč" label="vyšší výkon ekonomiky každý rok" />
@@ -74,11 +68,11 @@ export default function DopadPage() {
             {s.text.map((p, i) => <p key={i}>{p}</p>)}
           </div>
           <div className={`card ${styles.note}`}>
-            <h3>Poctivá poznámka</h3>
+            <h3>Poznámka k součtu</h3>
             <p>
               Studie říká, že z dílčích odhadů je zvýšení růstu o 1 procentní bod „snadno odvoditelné“, ale samotný součet
               neukazuje. Dílčí přínosy níže jsou v různých jednotkách (ročně, kumulativně, za dekádu) a část opatření vyčíslená není.
-              Berte proto bilion jako cíl a řádovou představu, ne jako účetní součet.
+              Ber proto bilion jako cíl a řádovou představu, ne jako účetní součet.
             </p>
           </div>
         </div>

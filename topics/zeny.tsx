@@ -13,38 +13,27 @@ const proTebe: Record<number, string> = {
 
 const steps: StoryStep[] = [
   {
-    mood: "neutral",
     title: "Zpátky po rodičovské",
-    text: <>Po rodičovské se ženy vracejí do práce. Typicky na horší pozici a s nižším platem. Je to běžný vzorec, ne výjimka.</>,
-    bobr: "Nejde o to, jak dobře pracují, ale o to, že se vracejí po dítěti.",
+    text: <>Po rodičovské se ženy typicky vracejí do práce na horší pozici a s nižším platem.</>,
   },
   {
-    mood: "thinking",
     title: "Cena mateřství",
     text: <>Žena, která si pořídí dítě, vydělává v následujících <b>20 letech</b> průměrně o <b>10 %</b> méně než bezdětná kolegyně. Největší ztrátu mají vysokoškolačky.</>,
-    bobr: "Deset procent po dvacet let se pěkně sečte.",
     scena: { typ: "cislo", predpona: "−", hodnota: 10, jednotka: "%", popis: "výdělek matky po dobu 20 let oproti bezdětné kolegyni" }, // fakta: ztrata_po_narozeni_deti
   },
   {
-    mood: "surprised",
     title: "Školka, která není",
     text: <>Pro malé dítě se místo ve školce často nenajde. Do brzké péče chodí jen <b>4 %</b> dětí do 3 let (kapitola o vzdělanosti) a Česku chybí <b>30–40 tisíc</b> míst.</>,
-    bobr: "Bez místa ve školce se do práce naplno nevrátíš.",
     scena: { typ: "podil", hodnota: 4, popis: "dětí do 3 let chodí do brzké péče, chybí 30–40 tisíc míst" }, // fakta: ucast_do_3_let_cr, potreba_mist_predskolni_pece
   },
   {
-    mood: "neutral",
     title: "Když místo je, je drahé",
     text: <>Veřejně podporovaná dětská skupina může účtovat až třetinu minimální mzdy, dnes až <b>7 466 Kč</b> měsíčně. Pro mnoho rodin se taková služba nevyplatí.</>,
-    bobr: "Drahá péče je pro spoustu rodin jako žádná.",
     scena: { typ: "cislo", predpona: "až", hodnota: 7466, jednotka: "Kč měsíčně", popis: "strop platby za veřejně podporovanou dětskou skupinu" }, // fakta: max_platba_detska_skupina_dnes
   },
   {
-    mood: "happy",
-    pointing: true,
     title: "Co se změní",
     text: <>Strop ceny klesne na cca <b>3 750 Kč</b> měsíčně a péče bude od jednoho roku věku. Každé místo ve školce vytvoří <b>0,54</b> pracovního místa a přinese rozpočtům více než <b>100 000 Kč</b> ročně.</>,
-    bobr: "Školka se státu vyplatí. Ukážu ti čtyři opatření.",
     scena: { typ: "predtim-potom", predtim: { hodnota: "7 466 Kč", popis: "strop měsíční platby za dětskou skupinu" }, potom: { hodnota: "3 750 Kč", popis: "strop podle návrhu" } }, // fakta: max_platba_detska_skupina_dnes, navrh_cenovy_strop
   },
 ];
@@ -58,7 +47,7 @@ export const zeny: TopicConfig = {
   kratkyNazev: "Ženy",
   kapitola: "1.3",
   pilir: "Lidský potenciál",
-  popisMeta: "Mzdový rozdíl mezi muži a ženami je v Česku 18,5 %, druhý nejvyšší v EU. Proč nás v mzdách předběhlo Polsko a co navrhuje Hospodářská strategie PEER. S garantem kapitoly, grafy a kalkulačkou školky.",
+  popisMeta: "Mzdový rozdíl mezi muži a ženami je v Česku 18,5 %, druhý nejvyšší v EU. Proč nás v mzdách předběhlo Polsko a co navrhuje Hospodářská strategie PEER.",
   hook: {
     h1: "Proč nás v mzdách předběhlo Polsko?",
     value: 18.5,
@@ -67,7 +56,6 @@ export const zeny: TopicConfig = {
     label: "mezi muži a ženami, druhý nejvyšší v EU",
     lede: "Polky i Litevky vydělávají víc než Češky. Ve veřejném sektoru je rozdíl 17 %, nejvíc v EU. Každé 1 % snížení mzdové mezery v soukromém sektoru přidá do rozpočtů 4,9 mld. Kč ročně.",
     source: "Eurostat (podle Euronews, 2026), studie s. 25–27.",
-    bobr: "Osmnáct a půl procenta. Tolik je rozdíl mezi výdělky žen a mužů. Pojď, ukážu ti, kde se ty peníze ztrácejí.",
   },
   srovnani: {
     nadpis: "Jak jsme na tom proti sousedům",
@@ -101,7 +89,7 @@ export const zeny: TopicConfig = {
     dalsi: data.priciny.filter((p) => p.typ !== "řetězec").map((p) => ({ nazev: p.pricina, popis: p.popis })),
   },
   cisla: {
-    nadpis: "Tři čísla, která to vysvětlují",
+    nadpis: "Zaměstnanost matek a přínos pro rozpočty",
     grafy: [
       {
         typ: "compare",
@@ -130,7 +118,7 @@ export const zeny: TopicConfig = {
     ],
     poznamka: "Přínos místa ve školce tvoří daně a odvody matky (58 000–81 000 Kč), daň z příjmu firem (asi 54 000 Kč, odhad podle předpokladů výzkumníků Akademie věd) a DPH se spotřebními daněmi (12 000–15 000 Kč). Sto tisíc míst by znamenalo asi 10 mld. Kč ročně.",
   },
-  opatreniUvod: "Čtyři opatření, která se navzájem doplňují. U každého je nejdřív to, co znamená pro tebe, a pod tím přesné znění návrhu ze studie.",
+  opatreniUvod: "Čtyři opatření, která se navzájem doplňují.",
   opatreni: data.opatreni.map((o) => ({ ...o, proTebe: proTebe[o.cislo] ?? "" })),
   cile: data.cile,
   stoji: {
@@ -139,7 +127,6 @@ export const zeny: TopicConfig = {
       "Studie počítá s tím, že se část nákladů vrátí. Jedno místo ve školce stojí asi 95 000 Kč ročně a rozpočtům přinese více než 100 000 Kč na daních a odvodech. Po odečtení nákladů je čistý přínos podle tabulky IDEA CERGE-EI asi 46 600 až 64 300 Kč ročně.",
       "Celkový účet všech opatření kapitola nevyčísluje.",
     ],
-    bobr: "Školka není zadarmo. Ale chybějící školka taky ne.",
   },
   kalkulacky: [KalkulackaSkolka],
   garant: {

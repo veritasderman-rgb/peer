@@ -2,9 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
-import { Garant } from "@/components/Garant";
 import { Scena } from "@/components/Scena";
-import type { Mluvci } from "@/lib/garanti";
 import type { Mood, StoryStep } from "@/lib/topics";
 import styles from "./Story.module.css";
 
@@ -24,11 +22,9 @@ export function useVyskaHlavicky() {
   }, []);
 }
 
-/* Scrollytelling: text kroky projíždějí kolem, garant kapitoly zůstává přilepený a mění náladu
-   podle kroku, který je zrovna uprostřed obrazovky. Bublina u garanta nese jeho poznámku
-   (pole kroku se z historických důvodů jmenuje bobr). Má-li krok `scena`, ukáže se pod garantem
-   a rozběhne se (components/Scena.tsx); krok bez scény nechá v panelu ztlumenou poslední předchozí scénu.
-   Na telefonu je přilepená jen kompaktní hlavička (garant + bublina + tečky), scéna je přímo v kroku nad textem. */
+/* Scrollytelling: kroky textu projíždějí kolem přilepeného panelu se scénou (components/Scena.tsx).
+   Krok bez scény nechá v panelu ztlumenou poslední předchozí scénu. Na telefonu jsou přilepené
+   jen tečky s kroky, scéna je přímo v kroku nad textem. */
 function Step({
   step,
   index,
@@ -70,14 +66,13 @@ function Step({
   );
 }
 
-export function Story({ steps, kdo }: { steps: StoryStep[]; kdo: Mluvci }) {
+export function Story({ steps }: { steps: StoryStep[] }) {
   const [active, setActive] = useState(0);
   useVyskaHlavicky();
   const els = useRef<(HTMLDivElement | null)[]>([]);
   const register = useCallback((i: number, el: HTMLDivElement | null) => {
     els.current[i] = el;
   }, []);
-  const step = steps[active] ?? steps[0];
   const maScenu = steps.some((s) => s.scena);
   /* poslední krok se scénou, který už čtenář minul (nebo právě čte) */
   let scenaIdx = -1;
@@ -96,12 +91,6 @@ export function Story({ steps, kdo }: { steps: StoryStep[]; kdo: Mluvci }) {
   return (
     <div className={styles.story} data-scena={maScenu || undefined}>
       <div className={styles.sticky}>
-        <div className={styles.bobrBox}>
-          <Garant kdo={kdo} size={44} jmenovka />
-          {step.bobr && (
-            <p className={styles.bubble} aria-live="polite">{step.bobr}</p>
-          )}
-        </div>
         {scena && (
           <div key={scenaIdx} className={styles.panelScena} data-dim={scenaIdx !== active || undefined}>
             <Scena scena={scena} active />

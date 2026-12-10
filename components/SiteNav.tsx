@@ -17,7 +17,11 @@ const polozky = [
 const dalsi = [
   { href: "/dopad", label: "Velký obraz" },
   { href: "/otazky", label: "Otázky a námitky" },
-  { href: "/jak-vznikl", label: "O webu" },
+  { href: "/co-si-o-tom-myslime", label: "Co si o tom myslíme" },
+  { href: "/hospodarska-strategie", label: "Pilíře strategie" },
+  { href: "/strategie", label: "Plné znění strategie" },
+  { href: "/kdo-je-kdo", label: "Kdo je kdo" },
+  { href: "/o-webu", label: "O webu" },
   { href: "/en", label: "English" },
 ];
 
@@ -55,8 +59,9 @@ export function SiteNav() {
     <header className={styles.header}>
       <div className={`wrap ${styles.inner}`}>
         <Link href="/" className={styles.brand}>
-          <span className={styles.flag} aria-hidden="true" />
-          <span className="display gradient">Česko má na víc!</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/pirati-logo.svg" alt="Pirátská strana" width={144} height={40} className={styles.logo} />
+          <span className={`display ${styles.nazev}`}>Česko má na víc!</span>
         </Link>
         <HledaniBox kompaktni className={styles.hledaniDesktop} />
         <button

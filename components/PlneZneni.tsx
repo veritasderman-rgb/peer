@@ -25,7 +25,7 @@ export function PlneZneni({ bloky, zdroje, prefix = "k11" }: { bloky: Blok[]; zd
   return (
     <div className={styles.root}>
       {bloky.map((b, i) => {
-        if (b.typ === "h3") return <h3 key={i} className={styles.h3}>{b.text}</h3>;
+        if (b.typ === "h3") return <h2 key={i} className={styles.h3}>{b.text}</h2>;
         if (b.typ === "p") return <p key={i}>{withRefs(b.text, prefix)}</p>;
         if (b.typ === "ul")
           return (
@@ -43,12 +43,16 @@ export function PlneZneni({ bloky, zdroje, prefix = "k11" }: { bloky: Blok[]; zd
           </ol>
         );
       })}
-      <h3 className={styles.h3}>Rejstřík zdrojů</h3>
-      <ol className={styles.sources}>
-        {zdroje.map((z) => (
-          <li key={z.index} id={`${prefix}-zdroj-${z.index}`} value={z.index}>{z.citace}</li>
-        ))}
-      </ol>
+      {zdroje.length > 0 && (
+        <>
+          <h2 className={styles.h3} id="zdroje">Rejstřík zdrojů</h2>
+          <ol className={styles.sources}>
+            {zdroje.map((z) => (
+              <li key={z.index} id={`${prefix}-zdroj-${z.index}`} value={z.index}>{z.citace}</li>
+            ))}
+          </ol>
+        </>
+      )}
     </div>
   );
 }

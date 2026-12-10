@@ -1,0 +1,24 @@
+.page { padding-block: 3rem 4rem; display: grid; gap: 2.5rem; }
+.head { display: grid; gap: 1rem; }
+.head h1 { font-size: var(--s4); }
+.lede { font-size: var(--s1); max-width: var(--prose); }
+.crumbs { font-family: var(--f-data); font-size: var(--s-1); color: var(--muted); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.crumbs li + li::before { content: "›"; margin-right: 0.3rem; }
+.crumbs a { color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.section { display: grid; gap: 1.25rem; }
+.text { display: grid; gap: 1rem; max-width: var(--prose); }
+
+.obsah { display: grid; gap: 1.75rem; }
+.pilir { display: grid; gap: 0.5rem; }
+.pilir h3 { font-family: var(--f-data); font-size: var(--s0); text-transform: uppercase; letter-spacing: 0.02em; }
+.kapitoly { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.kapitoly li { border-bottom: 1px solid var(--line); }
+.kapitoly a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 0.5rem; padding: 0.7rem 0; color: var(--ink); text-decoration: none; font-family: var(--f-data); font-size: var(--s1); font-weight: 700; }
+.kapitoly a:hover { background: var(--sun); color: var(--sun-ink); }
+.kapCislo { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 400; }
+.kapitoly a:hover .kapCislo { color: inherit; }
+
+.sousede { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; font-family: var(--f-data); font-weight: 700; }
+.sousede a { color: var(--ink); }

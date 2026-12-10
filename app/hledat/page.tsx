@@ -18,7 +18,6 @@ export default function HledatPage() {
   return (
     <article className={styles.page}>
       <section className={`wrap ${styles.hero}`}>
-        <p className="eyebrow">Hledání na webu</p>
         <h1>Hledat</h1>
         <p className={`muted ${styles.lede}`}>Témata, opatření, slovník, otázky i plné znění strategie na jednom místě.</p>
       </section>

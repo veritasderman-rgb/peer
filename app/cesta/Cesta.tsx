@@ -37,8 +37,7 @@ export function CestaSekce() {
               tedy až po roce 2040.
             </p>
             <p>
-              Pokud se vám zdá, že nějaký termín chybí, je to spíš tím, že ho studie neuvádí, než že bychom ho vynechali. Ke každému
-              milníku je zdroj, aby šel dohledat.
+              Když ti tu nějaký termín chybí, studie ho nejspíš neuvádí.
             </p>
           </div>
           <div className={`card ${styles.note}`}>

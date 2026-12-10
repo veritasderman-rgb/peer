@@ -3,7 +3,8 @@
    typ: "tema" | "opatreni" | "slovnik" | "otazka" | "plne-zneni" | "stranka".
 
    Zdroje: registr témat (topics/index.ts, z něj data/<slug>.json + content/<slug>-plne-zneni.ts),
-   fakta z data/<slug>.json, otázky z data/otazky.json a metadata statických stránek z app/<cesta>/page.tsx.
+   fakta z data/<slug>.json, otázky z data/otazky.json, komentáře z content/komentare.ts a metadata statických
+   stránek z app/<cesta>/page.tsx.
    Výstup je deterministický (pevné pořadí, jeden záznam na řádek), ať jsou rozdíly v gitu čitelné.
 
    Spouští se samo před buildem (npm run prebuild), ručně: node scripts/build-search-index.mjs */
@@ -23,7 +24,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "peer-hledat-"));
 const bundle = path.join(tmp, "topics.cjs");
 try {
   await build({
-    stdin: { contents: `export { topics } from "./topics/index";`, resolveDir: ROOT, loader: "ts" },
+    stdin: { contents: `export { topics } from "./topics/index"; export { komentare } from "./content/komentare";`, resolveDir: ROOT, loader: "ts" },
     bundle: true,
     format: "cjs",
     platform: "node",
@@ -37,7 +38,7 @@ try {
   fs.rmSync(tmp, { recursive: true, force: true });
   throw e;
 }
-const { topics } = createRequire(import.meta.url)(bundle);
+const { topics, komentare } = createRequire(import.meta.url)(bundle);
 fs.rmSync(tmp, { recursive: true, force: true });
 
 /* ---------- pomocné funkce ---------- */
@@ -180,7 +181,7 @@ for (const t of serazena) {
     pridej({ url: `${url}#slovnik`, titulek: s.pojem, typ: "slovnik", tema: slug, text: s.vysvetleni });
   }
 
-  /* 8) plné znění (sekce id="plne-zneni"): po nadpisech h3, dlouhé úseky rozdělené po větách */
+  /* 8) plné znění (stránka /strategie/<slug>): po nadpisech h3, dlouhé úseky rozdělené po větách */
   const useky = [];
   let akt = { nadpis: t.plneZneniNadpis, casti: [] };
   for (const b of t.plneZneni ?? []) {
@@ -196,7 +197,7 @@ for (const t of serazena) {
     const nadpis = cisty(u.nadpis);
     const titulek = nadpis === cisty(t.plneZneniNadpis) ? `${nazev}: ${nadpis}` : `${nazev}, plné znění: ${nadpis}`;
     for (const k of kousky(spoj(u.casti))) {
-      pridej({ url: `${url}#plne-zneni`, titulek, typ: "plne-zneni", tema: slug, text: k });
+      pridej({ url: `/strategie/${slug}`, titulek, typ: "plne-zneni", tema: slug, text: k });
     }
   }
 }
@@ -244,12 +245,35 @@ const STRANKY = [
   { url: "/moje-obec", titulek: "Jak je na tom můj kraj", text: "Mapa krajů." },
   { url: "/otazky", titulek: "Časté otázky a námitky" },
   { url: "/kdo-je-kdo", titulek: "Kdo je kdo: garanti strategie", text: "Autoři strategie." },
-  { url: "/jak-vznikl", titulek: "Jak vznikl tento web" },
+  { url: "/o-webu", titulek: "O webu" },
+  { url: "/strategie", titulek: "Hospodářská strategie 2026–2035: plné znění" },
   { url: "/en", titulek: "Czechia can do better – PEER Economic Strategy 2026–2035" },
+  { url: "/co-si-o-tom-myslime", titulek: "Co si o tom myslíme", popis: "Experti PEER komentují aktuální kroky vlády." },
 ];
 for (const s of STRANKY) {
   const m = s.url === "/" ? {} : metadataStranky(s.url);
   pridej({ url: s.url, titulek: m.titulek ?? s.titulek, typ: "stranka", text: spoj(m.popis ?? s.popis, s.text) });
+}
+
+/* ---------- komentáře rubriky „Co si o tom myslíme“ (content/komentare.ts): perex + text po nadpisech ---------- */
+for (const k of [...komentare].sort((a, b) => Date.parse(b.datum) - Date.parse(a.datum))) {
+  const url = `/co-si-o-tom-myslime/${k.slug}`;
+  pridej({ url, titulek: k.titulek, typ: "stranka", text: k.perex });
+  let nadpis = "";
+  let casti = [];
+  const uloz = () => {
+    for (const kus of kousky(spoj(casti))) pridej({ url, titulek: nadpis ? `${k.titulek}: ${nadpis}` : k.titulek, typ: "stranka", text: kus });
+    casti = [];
+  };
+  for (const b of k.bloky) {
+    if (b.typ === "h3") {
+      uloz();
+      nadpis = b.text;
+    } else if (b.typ === "p") casti.push(b.text);
+    else if (b.typ === "ul") casti.push(...b.polozky);
+    else if (b.typ === "citat") casti.push(b.kdo, ...b.odstavce);
+  }
+  uloz();
 }
 
 /* ---------- zápis: jeden záznam na řádek ---------- */

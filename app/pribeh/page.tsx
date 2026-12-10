@@ -4,13 +4,13 @@ import { Pribeh } from "./Pribeh";
 import styles from "./page.module.css";
 
 const POPIS =
-  "Celá Hospodářská strategie 2026–2035 jako příběh na scrollování: 68 000 Kč ročně navíc na pracujícího, proč Česko uvízlo v montovně, tři směry, jak z ní ven, a co to přinese tobě.";
+  "Hospodářská strategie 2026–2035 jako příběh: proč Česko uvízlo v montovně, tři směry, jak z ní ven, a 68 000 Kč ročně navíc na pracujícího.";
 
 export const metadata: Metadata = {
   title: "Příběh strategie za pět minut",
   description: POPIS,
   alternates: { canonical: "/pribeh" },
-  openGraph: { type: "article", title: "Příběh strategie za pět minut", description: POPIS, url: "/pribeh" },
+  openGraph: { type: "article", title: "Příběh strategie za pět minut", description: POPIS, url: "/pribeh", images: ["/opengraph-image"] },
 };
 
 /* /pribeh: celá strategie jako scrollytelling v devíti scénách. Data (čísla podle id faktů ze studie)
@@ -20,7 +20,6 @@ export default function PribehPage() {
   return (
     <article className={styles.page}>
       <header className={`wrap ${styles.hero}`}>
-        <p className="eyebrow">Příběh strategie · 5 minut čtení</p>
         <h1>Příběh strategie za pět minut</h1>
         <p className={styles.lede}>
           Od jednoho čísla k celé Hospodářské strategii 2026–2035. Scrolluj a scény se budou měnit s textem.

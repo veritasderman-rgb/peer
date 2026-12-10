@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GarantBubble } from "@/components/GarantBubble";
 import { PiktogramOdznak, jePiktogram } from "@/components/Piktogram";
 import { TopicVideo } from "@/components/TopicVideo";
 import { TymFoto } from "@/components/TymFoto";
@@ -8,6 +7,8 @@ import { uvodVideo } from "@/topics";
 import { getTopic } from "@/topics";
 import { Situace } from "@/components/Situace";
 import { buildSituaceView } from "@/lib/situace-view";
+import { peerUvod } from "@/content/peer-strategie";
+import { RUBRIKA, RUBRIKA_CESTA, cestaKomentare, datumCesky, serazeneKomentare } from "@/lib/komentare";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -34,6 +35,8 @@ const topicList = [
   { n: 13, slug: "regiony", title: "Úspěšné regiony", hook: "2 % příjmů obcí z místní ekonomiky" },
   { n: 14, slug: "stat", title: "Stát jako lídr", hook: "18 % státních služeb digitálně" },
 ];
+/* tři nejnovější komentáře rubriky */
+const komentare = serazeneKomentare.slice(0, 3);
 /* Karta je aktivní, jakmile téma existuje v registru. */
 const topics = topicList.map((t) => ({ ...t, href: getTopic(t.slug) ? `/${t.slug}` : undefined }));
 
@@ -43,7 +46,7 @@ export default function Home() {
       <section className={`band-dark ${styles.hero}`}>
         <div className="wrap">
           <p className={styles.kicker}>Hospodářská strategie 2026–2035 · PEER</p>
-          <h1 className={`gradient ${styles.heroTitle}`}>Česko má na víc!</h1>
+          <h1 className={styles.heroTitle}>Česko má na víc!</h1>
           <div className={styles.heroRow}>
             <div className={styles.heroText}>
               <p className={styles.lead}>
@@ -52,38 +55,48 @@ export default function Home() {
               </p>
               <div className={styles.actions}>
                 <Link className="btn sun" href="/pribeh">Přečti si příběh</Link>
+                <Link className="btn secondary" href="/strategie">Plné znění strategie</Link>
                 <Link className="btn secondary" href="/bydleni">Začni bydlením</Link>
                 <Link className="btn secondary" href="/kdo-je-kdo">Kdo je kdo</Link>
               </div>
-            </div>
-            <div className={styles.heroBobr}>
-              <GarantBubble kdo="rada" mood="neutral" pointing>
-                <p><b>Jsme PEER. Pirátská Expertní Ekonomická Rada</b></p>
-                <p>
-                  Tým ekonomů, podnikatelů a dalších odborníků, kteří spojují zkušenosti z byznysu, veřejné správy
-                  i akademické sféry.
-                </p>
-                <details className={styles.vic}>
-                  <summary>Víc o nás</summary>
-                  <p>
-                    Sdílíme znalosti, propojujeme různé pohledy na ekonomiku a společně hledáme řešení, která obstojí
-                    nejen na papíře, ale hlavně v reálném světě.
-                  </p>
-                  <p>
-                    Naším cílem je převést teoretickou ekonomickou expertizu v konkrétní kroky, které Česku pomohou
-                    znovu růst a lidem přinesou vyšší životní úroveň.
-                  </p>
-                </details>
-              </GarantBubble>
             </div>
           </div>
         </div>
       </section>
 
-      <section className={`wrap ${styles.section}`} aria-label="Kdo strategii napsal">
-        <TymFoto>
-          Strategii napsala Pirátská expertní ekonomická rada. <Link href="/kdo-je-kdo">Kdo je kdo</Link>.
-        </TymFoto>
+      <section className={`wrap ${styles.section}`} aria-labelledby="jsme-peer">
+        <h2 id="jsme-peer">{peerUvod.jsmePeer.nadpis}</h2>
+        <div className={styles.peer}>
+          <div className={styles.peerText}>
+            {peerUvod.jsmePeer.odstavce.map((o) => <p key={o}>{o}</p>)}
+            <p className={styles.actions}>
+              <Link className="btn" href="/kdo-je-kdo">Kdo je kdo</Link>
+              <Link className="btn secondary" href="/hospodarska-strategie">Hospodářská strategie</Link>
+            </p>
+          </div>
+          <TymFoto>Pirátská expertní ekonomická rada se strategií.</TymFoto>
+        </div>
+      </section>
+
+      <section className={`wrap ${styles.section}`} aria-labelledby="komentare">
+        <h2 id="komentare">{RUBRIKA}</h2>
+        <p className={`prose ${styles.depthIntro}`}>
+          Experti PEER pravidelně komentují, co dělá vláda a co se děje v ekonomice.
+        </p>
+        <ul className={styles.komentare}>
+          {komentare.map((k) => (
+            <li key={k.slug} className={styles.komentarItem}>
+              <Link href={cestaKomentare(k)} className={`card ${styles.komentar}`}>
+                <time className={styles.komentarDatum} dateTime={k.datum}>{datumCesky(k.datum, false)}</time>
+                <h3>{k.titulek}</h3>
+                <p>{k.perex}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className={styles.vice}>
+          <Link className="btn" href={RUBRIKA_CESTA}>Více článků</Link>
+        </p>
       </section>
 
       <section className={`wrap ${styles.section}`} aria-labelledby="uvodni-video">
@@ -109,11 +122,14 @@ export default function Home() {
           <ul className={styles.impacts}>
             {impacts.map((i) => (
               <li key={i.value} className={styles.impact}>
-                <span className={`display gradient ${styles.impactValue}`}>{i.value}</span>
+                <span className={`display ${styles.impactValue}`}>{i.value}</span>
                 <span className={styles.impactLabel}>{i.label}</span>
               </li>
             ))}
           </ul>
+          <div className={styles.bandText}>
+            {peerUvod.coToPrinese.odstavce.map((o) => <p key={o}>{o}</p>)}
+          </div>
           <p className={`src ${styles.bandSrc}`}>
             Zdroj: Hospodářská strategie PEER, souhrnný dopad (s. 88); peer.pirati.cz.
           </p>
