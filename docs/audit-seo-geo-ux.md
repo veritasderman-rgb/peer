@@ -45,7 +45,6 @@ v částech „Zbývá“.
 
 ### Zbývá
 
-- **Osoby**: na `/kdo-je-kdo` doplnit ke každému členovi `Person` se `sameAs` (weby a sítě z `data/tym.json`).
 - **Čísla jako data**: 14 hlavních čísel se zdrojem vystavit i strojově (například `/cisla.json` nebo `Dataset`).
 - **Anglická verze** je jedna stránka. Pro dotazy v angličtině by pomohl aspoň překlad obsahu a předmluvy strategie.
 - **Videa** jsou jen na webu. Na YouTube s přepisem by je asistenti i vyhledávání videí našli snáz.
