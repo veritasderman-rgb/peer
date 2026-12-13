@@ -117,4 +117,3 @@ Souhrn financování je sestavený jen z textu studie; při skládání vyšly n
 - **LinkedIn** má ověřený jen Václav Vislous; ostatní profily LinkedIn na svých stránkách neuvádějí.
 
 ## Mrtvé odkazy (kontrola 16. 10. 2026)
-- **3.3/stat**: odkaz na souhrnnou zprávu NKÚ o digitalizaci veřejné správy 2026 (`nku.cz/.../souhrnna-zprava-digitalizaceverejne-spravy-2026.pdf`, data/stat.json a plné znění) vrací 404; nejspíš chybí pomlčka v názvu souboru nebo byl přesunut. Potřeba dohledat správnou adresu u NKÚ.
