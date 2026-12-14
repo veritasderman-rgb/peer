@@ -71,3 +71,54 @@ v částech „Zbývá“.
 - **Názvy v mapě** na telefonu jsou malé (mapa se zmenší na šířku displeje). Kraj jde vybrat i ze seznamu nad mapou.
 - **Obrázky komentářů** jsou převzaté grafiky PEER s fialovým pozadím, které se s novým vzhledem tluče.
 - **Tři externí články** ve výpisu komentářů vedou na pirati.cz a nemají obrázek.
+
+## Druhý audit (14. 12. 2026)
+
+Audit hotového webu v prohlížeči: všech 50 adres ze sitemapy, úvodka a `/bydleni` na šířce 1440 a 375 px.
+Každý nález byl před opravou ověřen skriptem nad produkčním buildem.
+
+### Opraveno: SEO a GEO
+
+- **Přesměrování z testovací adresy.** `next.config.ts` přesměruje `peer-seven-alpha.vercel.app` kódem 301 na adresu
+  webu, jakmile je jiná (proměnná `NEXT_PUBLIC_SITE_URL`, nebo produkční doména projektu ve Vercelu). Do té doby nedělá nic.
+- **`/en` má `<html lang="en">`.** Web má dva kořenové layouty, `app/(cs)` a `app/(en)`, se společnou kostrou
+  `components/Kostra.tsx`. Adresy se nezměnily. Hlavička a patička mají na `/en` `lang="cs"`.
+- **hreflang** (`cs`, `en`, `x-default`) je na české úvodce i na `/en`.
+- **Data u článků.** `Article` u 14 témat má `datePublished` a `dateModified`, `Chapter` a `Report` plného znění
+  `dateModified`. Data jsou z historie gitu v `data/datumy.json` (`npm run datumy`), sitemapa je používá jako `lastmod`.
+- **og:url** chybělo na 8 stránkách, **og:image** na 2 a **og:site_name** na 42 (stránka s vlastním `openGraph`
+  přepíše celý objekt z layoutu). Stránky teď skládají `openGraph` přes `og()` v `lib/meta.ts`.
+- **Drobnosti:** odkaz na `llms.txt` v hlavičce stránky, AI roboti jmenovitě v `robots.txt`, `theme-color`,
+  `apple-touch-icon`, nový `/llms-full.txt` s plným zněním, úvodka v sitemapě bez lomítka jako canonical,
+  nadpisy sloupců v patičce už nejsou `<h2>`.
+
+### Opraveno: UI
+
+- **Čísla ve videu a v grafu na `/bydleni`** (+246 % a +188 %) jsou obě ze studie, jde o jiné ukazatele. Pod grafy je
+  poznámka, co který měří. U ostatních 13 témat čísla z obrazu videa sedí s daty stránky (u eura a zdraví jen zaokrouhlení).
+- **Plochy pro prst:** odkazy v patičce a pod videem mají na telefonu výšku 44 px.
+- **Úvod:** jedno hlavní a jedno vedlejší tlačítko, „Začni bydlením“ a „Kdo je kdo“ jako textové odkazy.
+- **Hlavička na telefonu** je na jednom řádku (logo, název, Menu vpravo), 57 px místo necelých 100.
+- **Stránka tématu:** lišta „Na této stránce“ se lepí pod hlavičku a má odkaz Nahoru. Slovník na telefonu ukáže první
+  tři pojmy a zbytek po kliknutí.
+- **Bílý pás** nad patičkou na úvodce je pryč.
+- **Velikost textu:** souvislý text v kartách a boxech má 16 px (`--s-text`), 14 px zůstalo popiskům a zdrojům.
+- **Karty „Co si o tom myslíme“** mají přes obrázek štítky s tématy článku.
+- Nadtitulek úvodu se nezalomí před „· PEER“, čísla v mřížce témat lícují.
+
+### Záměrně beze změny
+
+- **„Všechna práva vyhlazena“** v patičce není překlep ani „vyhrazena“: je to pirátská slovní hříčka, stejná věta je
+  v patičce pirati.cz. S licencí CC-BY-SA se nevylučuje.
+- **Žlutá `#fec934`** je Pirati Yellow podle styleguide.pirati.cz. Audit uváděl `#FEC900` z grafického manuálu; pro web
+  platí styleguide. Červená `#cc0b4d` je tmavší odstín Red 600 (`#d60d53`) ze styleguide kvůli kontrastu textu.
+- **Tři rodiny písma** (Bebas Neue, Roboto, Roboto Condensed) předepisuje styleguide.
+- **Tmavý režim** web nemá, je to záměr.
+
+### Zbývá
+
+- **Finální doména.** Potvrdit `peer.pirati.cz`, přidat ji k projektu ve Vercelu (nebo nastavit `NEXT_PUBLIC_SITE_URL`).
+  Canonical, sitemapa, `llms.txt` i JSON-LD se přepnou samy.
+- **Po spuštění:** Search Console a Bing Webmaster Tools, Rich Results Test, Facebook Sharing Debugger.
+- **Neověřeno:** tablet, ovládání jen klávesnicí, čtečka obrazovky.
+- **Next.js 16.4.2** hlásí při buildu známou bezpečnostní chybu a doporučuje aktualizaci.

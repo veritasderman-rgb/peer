@@ -1,0 +1,78 @@
+{
+  "temata": {
+    "bydleni": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-14"
+    },
+    "energie": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "euro": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "exekuce": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "inovace": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "kapital": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "oligarchie": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "prace": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "prumysl": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "regiony": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "stat": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-13"
+    },
+    "vzdelanost": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "zdravi": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    },
+    "zeny": {
+      "zverejneno": "2026-10-16",
+      "zmeneno": "2026-12-10"
+    }
+  },
+  "kapitoly": {
+    "bydleni": "2026-12-10",
+    "energie": "2026-12-10",
+    "euro": "2026-12-10",
+    "exekuce": "2026-12-10",
+    "inovace": "2026-12-10",
+    "kapital": "2026-10-30",
+    "oligarchie": "2026-12-10",
+    "prace": "2026-12-10",
+    "prumysl": "2026-12-10",
+    "regiony": "2026-12-10",
+    "stat": "2026-12-13",
+    "vzdelanost": "2026-12-10",
+    "zdravi": "2026-12-10",
+    "zeny": "2026-12-10",
+    "evaluace": "2026-12-10"
+  },
+  "strategie": "2026-12-13"
+}

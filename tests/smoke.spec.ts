@@ -84,6 +84,20 @@ test.describe("technické soubory", () => {
     }
   });
 
+  test("/llms-full.txt má plné znění všech kapitol", async ({ request }) => {
+    const res = await request.get("/llms-full.txt");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toMatch(/^text\/plain/);
+    const text = await res.text();
+    for (const slug of [...SLUGS, "evaluace"]) expect(text, slug).toContain(`/strategie/${slug}`);
+  });
+
+  test("/apple-icon je obrázek", async ({ request }) => {
+    const res = await request.get("/apple-icon");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toMatch(/^image\/png/);
+  });
+
   test("/llms.txt se vrací jako text", async ({ request }) => {
     const res = await request.get("/llms.txt");
     expect(res.status()).toBe(200);
@@ -100,6 +114,52 @@ test.describe("technické soubory", () => {
   }
 });
 
+test.describe("metadata pro vyhledávače a sdílení", () => {
+  test("každá veřejná stránka má og:url, og:image, název webu a odkaz na llms.txt", async ({ request }) => {
+    const chyby: string[] = [];
+    for (const path of VEREJNE) {
+      const html = await (await request.get(path)).text();
+      for (const [co, re] of [
+        ["og:url", /property="og:url"/],
+        ["og:image", /property="og:image"/],
+        ["og:site_name", /property="og:site_name"/],
+        ["llms.txt", /rel="alternate"[^>]*href="\/llms\.txt"/],
+      ] as const) {
+        if (!re.test(html)) chyby.push(`${path}: chybí ${co}`);
+      }
+    }
+    expect(chyby, chyby.join("\n")).toEqual([]);
+  });
+
+  test("/en má lang=en a jazykové verze na sebe odkazují z obou stran", async ({ page }) => {
+    for (const [path, lang] of [["/", "cs"], ["/en", "en"]]) {
+      await page.goto(path);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      for (const hreflang of ["cs", "en", "x-default"]) {
+        await expect(page.locator(`link[rel="alternate"][hreflang="${hreflang}"]`), `${path} ${hreflang}`).toHaveCount(1);
+      }
+    }
+  });
+
+  test("témata a kapitoly mají ve strukturovaných datech datum zveřejnění i změny", async ({ request }) => {
+    const chyby: string[] = [];
+    for (const path of [...TOPICS, "/strategie", "/strategie/bydleni", "/strategie/evaluace"]) {
+      const html = await (await request.get(path)).text();
+      const bloky = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const uzly = bloky.flatMap((b) => b["@graph"] ?? [b]).filter((n) => /^(Article|Chapter|Report)$/.test(n["@type"]));
+      if (uzly.length === 0) chyby.push(`${path}: žádný Article, Chapter ani Report`);
+      for (const n of uzly) if (!n.datePublished || !n.dateModified) chyby.push(`${path}: ${n["@type"]} bez data`);
+    }
+    expect(chyby, chyby.join("\n")).toEqual([]);
+  });
+
+  test("adresa o více částech, která neexistuje, vrací českou 404", async ({ page }) => {
+    const res = await page.goto("/neco/co/neni");
+    expect(res?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1, name: "Tahle stránka tu není" })).toBeVisible();
+  });
+});
+
 test.describe("stránka tématu", () => {
   test("/bydleni: video má titulky a jsou tam tlačítka sdílení", async ({ page }) => {
     await page.goto("/bydleni");
@@ -108,6 +168,25 @@ test.describe("stránka tématu", () => {
     await expect(page.getByText("Sdílet:").first()).toBeVisible();
     await expect(page.getByRole("link", { name: "LinkedIn" }).first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Kopírovat odkaz" }).first()).toBeVisible();
+  });
+
+  test("/bydleni na telefonu: lišta s kotvami zůstává vidět a slovník se rozbalí", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/bydleni");
+    const lista = page.getByRole("navigation", { name: "Na této stránce" });
+    await page.evaluate(() => window.scrollTo(0, 6000));
+    await expect(lista).toBeInViewport();
+    /* hlavička a lišta se vejdou do 120 px (dřív měla hlavička sama skoro 100 px) */
+    const spodek = await lista.evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(spodek).toBeLessThanOrEqual(120);
+    const pojmy = page.locator("#slovnik dt");
+    const tlacitko = page.getByRole("button", { name: /Zobrazit všechny pojmy/ });
+    await tlacitko.scrollIntoViewIfNeeded();
+    await expect(pojmy.nth(3)).toBeHidden();
+    await expect(async () => {
+      await tlacitko.click({ timeout: 1000 });
+      await expect(pojmy.nth(3)).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
   });
 
   test("každé téma má video s titulky a sdílení", async ({ page }) => {

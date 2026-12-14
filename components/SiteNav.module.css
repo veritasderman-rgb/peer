@@ -96,7 +96,12 @@
 .burger { width: 16px; height: 2px; background: currentColor; box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor; }
 
 @media (max-width: 760px) {
-  .toggle { display: inline-flex; }
+  /* logo, název a tlačítko Menu na jednom řádku: menší logo i název, tlačítko vpravo */
+  .inner { gap: 0.5rem 0.75rem; }
+  .brand { min-width: 0; gap: 0.5rem; font-size: 1.1rem; }
+  .logo { height: 28px; }
+  .nazev { padding-left: 0.5rem; white-space: nowrap; }
+  .toggle { display: inline-flex; flex: none; margin-inline-start: auto; padding: 0.55rem 0.75rem; }
   .nav { display: none; flex-direction: column; gap: 0; width: 100%; padding-block: 0.4rem 0.6rem; border-top: 1px solid var(--line); }
   .navOpen { display: flex; }
   .inner .hledaniDesktop { display: none; }
@@ -107,4 +112,8 @@
   .vice, .viceMenu, .viceMenu[data-open] { display: contents; }
   .viceTlacitko { display: none; }
   .viceMenu a:last-child { border-bottom: 1px solid var(--line); }
+}
+/* na nejužších telefonech zůstane jen logo strany a Menu */
+@media (max-width: 349px) {
+  .nazev { display: none; }
 }

@@ -37,6 +37,6 @@
 }
 .forYou { padding-top: 0.6rem; border-top: 1px solid var(--line); }
 .forYou .eyebrow { display: block; }
-.details { font-size: var(--s-1); color: var(--muted); }
+.details { font-size: var(--s-text); color: var(--muted); }
 .details summary { cursor: pointer; font-family: var(--f-data); font-weight: 700; color: var(--river); }
 .details p { margin-top: 0.5rem; }

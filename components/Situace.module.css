@@ -26,6 +26,6 @@
 .topicTitle a { color: var(--ink); text-decoration: none; }
 .topicTitle a:hover { text-decoration: underline; }
 .topicHook { font-size: var(--s-1); color: var(--river); font-weight: 700; }
-.items { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: var(--s-1); line-height: 1.5; }
+.items { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.4rem; font-size: var(--s-text); line-height: 1.5; }
 .items b { font-family: var(--f-data); }
 .more { font-family: var(--f-data); font-weight: 700; font-size: var(--s-1); }

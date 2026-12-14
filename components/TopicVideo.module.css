@@ -1,10 +1,11 @@
 .root { margin: 0; padding: 0.75rem; display: grid; gap: 0.7rem; min-width: 0; }
 .wide { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: 0; display: block; }
 .reel { width: 100%; max-width: 420px; aspect-ratio: 9 / 16; background: var(--ink); border-radius: 0; display: block; margin-inline: auto; }
-.caption { display: grid; gap: 0.3rem; font-size: var(--s-1); }
+.caption { display: grid; gap: 0.3rem; font-size: var(--s-text); }
 .title { font-family: var(--f-data); font-weight: 700; font-size: var(--s0); }
-.links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
-.links a { font-family: var(--f-data); font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+/* odkazy ke stažení: plocha pro prst vysoká 44 px */
+.links a { font-family: var(--f-data); font-weight: 700; display: inline-flex; align-items: center; min-height: 44px; }
 .prepis { margin-top: 0.3rem; }
-.prepis summary { cursor: pointer; font-family: var(--f-data); font-weight: 700; }
+.prepis summary { cursor: pointer; font-family: var(--f-data); font-weight: 700; min-height: 44px; padding-block: 0.6rem; }
 .prepis p { margin: 0.5rem 0 0; line-height: 1.5; max-width: 62ch; }

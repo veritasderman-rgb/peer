@@ -1,0 +1,121 @@
+/* úvod jako na pirati.cz: černý pás, obří bílý titulek, text v Roboto Condensed */
+.hero { padding-block: 3.5rem 4rem; }
+.kicker { font-family: var(--f-data); font-size: var(--s0); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+/* roky a „· PEER“ se nezalomí: na telefonu přejdou na druhý řádek celé */
+.spolu { white-space: nowrap; }
+.heroTitle { font-size: var(--s6); margin: 0.5rem 0 2rem; padding-bottom: 0.05em; }
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.heroText { flex: 1 1 340px; min-width: 0; display: grid; gap: 1.5rem; }
+.lead { font-family: var(--f-data); font-size: var(--s1); line-height: 1.4; max-width: 52ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+
+/* vedlejší cesty z úvodu: textové odkazy s plochou pro prst vysokou 44 px */
+.dalsiCesty { display: flex; flex-wrap: wrap; gap: 0 1.75rem; font-family: var(--f-data); font-weight: 700; }
+.dalsiCesty a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.band { padding-block: 3.5rem; margin-top: 2rem; }
+.bandTitle { margin-bottom: 1.5rem; }
+.impacts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.impact { display: grid; gap: 0.25rem; align-content: start; }
+.impactValue { font-size: var(--s4); color: var(--river); overflow-wrap: anywhere; }
+.impactLabel { font-family: var(--f-data); font-size: var(--s0); }
+.bandSrc { margin-top: 1.5rem; }
+
+.section { padding-block: 3rem; }
+.section > h2 { margin-bottom: 1.5rem; }
+/* poslední sekce: pod ní už je jen odstup patičky, vlastní spodní okraj by dělal prázdný bílý pás */
+.last { padding-bottom: 0; }
+
+.topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.topicItem { display: flex; min-width: 0; }
+.topic {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.topicNum {
+  flex: none;
+  min-width: 1.6ch;
+  font-family: var(--f-display);
+  font-size: var(--s3);
+  line-height: 0.85;
+  color: var(--muted);
+}
+/* název nahoře, číslo dole: karty v řadě jsou stejně vysoké, takže čísla lícují, i když má název dva řádky */
+.topicBody { flex: 1; min-width: 0; align-self: stretch; display: grid; gap: 0.35rem; align-content: space-between; }
+.hook { color: var(--muted); font-size: var(--s-1); }
+.soon {
+  justify-self: start;
+  font-family: var(--f-data);
+  font-size: var(--s-1);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.active .topicNum { color: var(--ink); }
+.active .hook { color: var(--ink); font-weight: 700; }
+.active:hover { box-shadow: inset 0 -5px 0 var(--sun); }
+
+.disabled { opacity: 0.65; background: var(--paper); border-style: dashed; cursor: default; }
+
+.depthIntro { font-size: var(--s1); margin-bottom: 1.5rem; }
+
+/* Jsme PEER: text rady vedle fotky */
+.peer { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.peerText { display: grid; gap: 1rem; font-size: var(--s1); }
+.peerText p { margin: 0; }
+
+/* Co si o tom myslíme: tři nejnovější komentáře */
+.komentare {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+.komentarItem { display: flex; min-width: 0; }
+.komentar {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1.1rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.komentar p { margin: 0; }
+.komentarFoto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.komentar:hover { box-shadow: inset 0 -5px 0 var(--sun); }
+.komentarDatum { font-family: var(--f-data); font-size: var(--s-1); color: var(--muted); }
+.vice { margin: 1.5rem 0 0; }
+
+.bandText { display: grid; gap: 1rem; max-width: var(--prose); margin-top: 2rem; }
+.bandText p { margin: 0; }

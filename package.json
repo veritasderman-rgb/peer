@@ -14,7 +14,8 @@
     "check:links": "node scripts/check-links.mjs --allow-list scripts/link-allow.txt",
     "media:upload": "node scripts/upload-media.mjs",
     "garanti:export": "node scripts/export-garanti.mjs",
-    "search:index": "node scripts/build-search-index.mjs"
+    "search:index": "node scripts/build-search-index.mjs",
+    "datumy": "node scripts/datumy.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

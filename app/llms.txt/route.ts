@@ -40,6 +40,7 @@ export function GET() {
     "## Plné znění strategie (HTML)",
     "",
     `- [Obsah a předmluva](${abs("/strategie")}): doslovné znění studie po kapitolách, se zdroji.`,
+    `- [Plné znění v jednom souboru](${abs("/llms-full.txt")}): všechny kapitoly a zdroje jako prostý text.`,
     ...kapitoly.map((k) => `- [${sCislem(k)}](${abs(`/strategie/${k.slug}`)}): ${k.popis}`),
     "",
     "## Komentáře PEER",

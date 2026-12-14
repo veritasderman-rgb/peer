@@ -15,6 +15,20 @@ export const serazeneKomentare: Komentar[] = [...komentare].sort(odNejnovejsiho)
 
 export const getKomentar = (slug: string): Komentar | undefined => komentare.find((k) => k.slug === slug);
 
+/* Témata článku jako krátké štítky na kartě ve výpisu. Grafiky rubriky jsou si podobné (portréty expertů
+   na stejném pozadí), štítky karty odliší. Jsou odvozené z mezititulků článku; text článků se nemění. */
+const STITKY: Record<string, string[]> = {
+  "hypoteky-dukovany-a-skrty-ve-vede": ["Hypotéky", "Dukovany", "Věda"],
+  "vlada-vytahuje-cenove-stropy": ["Média", "Energie", "Cenové stropy"],
+  "nebezpecne-hry-o-miliardy-z-verejnych-rozpoctu": ["Zdravotnictví", "Dotace"],
+  "dan-ktera-minula-cil": ["Windfall tax", "Švarcsystém", "Energie"],
+  "sance-na-vzdelavani-cesko-jako-ropna-velmoc": ["Těžba", "Vzdělání"],
+  "vystavba-bytu-trh-prace-zasoby-plynu": ["Bydlení", "Trh práce", "Plyn"],
+  "statni-rozpocet-kosmeticke-upravy-schodku-a-skryty-dluh": ["Státní rozpočet", "Pohonné hmoty"],
+  "co-rikaji-nasi-experti-z-peer-na-zpravy-poslednich-dni": ["Hypotéky", "Státní rozpočet", "Energie"],
+};
+export const stitkyKomentare = (slug: string): string[] => STITKY[slug] ?? [];
+
 export const cestaKomentare = (k: Pick<Komentar, "slug">) => `${RUBRIKA_CESTA}/${k.slug}`;
 
 /** Novější a starší článek vedle daného (pro navigaci pod textem). */

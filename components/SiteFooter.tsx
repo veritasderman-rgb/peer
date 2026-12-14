@@ -3,7 +3,9 @@ import { topics } from "@/topics";
 import { NahlasitChybu } from "@/components/NahlasitChybu";
 import styles from "./SiteFooter.module.css";
 
-/* Patička = mapa webu: témata, přehledy, o webu, zdroje. Autorství v jedné větě. */
+/* Patička = mapa webu: témata, přehledy, o webu, zdroje. Autorství v jedné větě.
+   Nadpisy sloupců jsou obyčejné odstavce, ne <h2>: jinak by každá stránka měla v osnově čtyři nadpisy navíc
+   a úvodka dvakrát „Témata“. */
 export function SiteFooter() {
   return (
     <footer className={`band-dark ${styles.footer}`}>
@@ -13,7 +15,7 @@ export function SiteFooter() {
       </div>
       <div className={`wrap ${styles.grid}`}>
         <div className={styles.col}>
-          <h2 className={styles.h}>Témata</h2>
+          <p className={styles.h}>Témata</p>
           <ol className={styles.temata}>
             {topics.map((t) => (
               <li key={t.slug}>
@@ -23,7 +25,7 @@ export function SiteFooter() {
           </ol>
         </div>
         <div className={styles.col}>
-          <h2 className={styles.h}>Přehledy</h2>
+          <p className={styles.h}>Přehledy</p>
           <ul className={styles.list}>
             <li><Link href="/co-si-o-tom-myslime">Co si o tom myslíme</Link></li>
             <li><Link href="/pribeh">Příběh strategie</Link></li>
@@ -32,7 +34,7 @@ export function SiteFooter() {
             <li><Link href="/kolik-ti-to-prinese">Kolik ti to přinese</Link></li>
             <li><Link href="/moje-obec">Můj kraj v číslech</Link></li>
           </ul>
-          <h2 className={styles.h}>O webu</h2>
+          <p className={styles.h}>O webu</p>
           <ul className={styles.list}>
             <li><Link href="/hledat">Hledat na webu</Link></li>
             <li><Link href="/kdo-je-kdo">Kdo je kdo</Link></li>
@@ -42,7 +44,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div className={styles.col}>
-          <h2 className={styles.h}>Zdroj</h2>
+          <p className={styles.h}>Zdroj</p>
           <ul className={styles.list}>
             <li><Link href="/hospodarska-strategie">Pilíře hospodářské strategie</Link></li>
             <li><Link href="/strategie">Plné znění strategie</Link></li>
