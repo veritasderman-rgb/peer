@@ -14,4 +14,10 @@
   min-width: 0;
 }
 .item dt { font-family: var(--f-data); font-weight: 700; }
-.item dd { margin: 0; font-size: var(--s-1); color: var(--muted); }
+.item dd { margin: 0; font-size: 1rem; color: var(--muted); }
+/* tlačítko a skrývání jen na telefonu */
+.vice { display: none; }
+@media (max-width: 760px) {
+  .list:not([data-vse]) .dalsi { display: none; }
+  .vice { display: block; }
+}

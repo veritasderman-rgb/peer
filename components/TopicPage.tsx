@@ -42,18 +42,30 @@ export function TopicPage({ t }: { t: TopicConfig }) {
           <BigNumber value={t.hook.value} decimals={t.hook.decimals} unit={t.hook.unit} label={t.hook.label} />
           <p className={styles.lede}>{t.hook.lede}</p>
           <p className="src"><b>Zdroj:</b> {t.hook.source}</p>
-          <nav className={styles.depthNav} aria-label="Na této stránce">
-            {t.video && <a href="#video">Video</a>}
-            <a href="#navrh">Co navrhujeme</a>
-            {t.kalkulacky && t.kalkulacky.length > 0 && <a href="#spocitej">Kalkulačka</a>}
-            <Link href={`/strategie/${t.slug}`}>Plné znění kapitoly</Link>
-          </nav>
           <div className={styles.sdilet}>
             <Sdilet titulek={t.hook.h1} text={`${nf.format(t.hook.value)} ${t.hook.unit}: ${t.hook.label}`} />
           </div>
         </div>
         </div>
       </section>
+
+      {/* Lišta s kotvami se lepí pod hlavičku a zůstává vidět po celou stránku (na telefonu má téma přes 20 obrazovek).
+          Na úzkém displeji se posouvá do stran, odkaz Nahoru zůstává vpravo. */}
+      <nav className={styles.naStrance} aria-label="Na této stránce">
+        <div className={`wrap ${styles.naStranceRada}`}>
+          <ul className={styles.naStranceOdkazy}>
+            {t.video && <li><a href="#video">Video</a></li>}
+            <li><a href="#pribeh">Příběh</a></li>
+            <li><a href="#proc">Proč</a></li>
+            <li><a href="#navrh">Co navrhujeme</a></li>
+            <li><a href="#prinese">Co to přinese</a></li>
+            {t.kalkulacky && t.kalkulacky.length > 0 && <li><a href="#spocitej">Kalkulačka</a></li>}
+            <li><a href="#slovnik">Slovník</a></li>
+            <li><Link href={`/strategie/${t.slug}`}>Plné znění</Link></li>
+          </ul>
+          <a className={styles.nahoru} href="#hook"><span aria-hidden="true">↑</span> Nahoru</a>
+        </div>
+      </nav>
 
       {t.video && (
         <section className={`wrap ${styles.section}`} id="video" aria-labelledby="video-h">
@@ -85,8 +97,8 @@ export function TopicPage({ t }: { t: TopicConfig }) {
         <Story steps={t.steps} />
       </section>
 
-      <section className={`wrap ${styles.section}`} aria-labelledby="proc">
-        <h2 id="proc">Proč to tak je</h2>
+      <section className={`wrap ${styles.section}`} id="proc" aria-labelledby="proc-h">
+        <h2 id="proc-h">Proč to tak je</h2>
         <p className="prose muted">{t.proc.uvod}</p>
         <Spirala kroky={t.proc.retezec} loop={t.proc.loop} />
         {t.proc.dalsi.length > 0 && (
@@ -117,10 +129,10 @@ export function TopicPage({ t }: { t: TopicConfig }) {
         <OpatreniGrid polozky={t.opatreni} />
       </section>
 
-      <section className={`wrap ${styles.section}`} aria-labelledby="prinese">
+      <section className={`wrap ${styles.section}`} id="prinese" aria-labelledby="prinese-h">
         <div className={styles.twoCol}>
           <div>
-            <h2 id="prinese">Co to přinese</h2>
+            <h2 id="prinese-h">Co to přinese</h2>
             <ul className={styles.goals}>
               {t.cile.map((c) => (
                 <li key={c.cil}>

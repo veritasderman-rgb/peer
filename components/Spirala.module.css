@@ -28,7 +28,7 @@
   color: var(--alert);
 }
 .name { font-family: var(--f-data); font-weight: 700; }
-.desc { font-size: var(--s-1); color: var(--muted); }
+.desc { font-size: var(--s-text); color: var(--muted); }
 .arrow {
   position: absolute;
   right: -1.35rem;

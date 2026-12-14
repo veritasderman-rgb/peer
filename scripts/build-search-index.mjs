@@ -208,8 +208,11 @@ const site = fs.readFileSync(path.join(ROOT, "lib", "site.ts"), "utf8");
 const konst = (src, jmeno) => src.match(new RegExp(`const ${jmeno}\\s*=\\s*\\n?\\s*"([^"]+)"`))?.[1];
 
 function metadataStranky(cesta) {
-  const file = path.join(ROOT, "app", cesta.replace(/^\//, ""), "page.tsx");
-  if (!fs.existsSync(file)) return {};
+  /* stránky leží ve skupinách app/(cs) a app/(en); skupina se do adresy nepropisuje */
+  const file = ["(cs)", "(en)", ""]
+    .map((skupina) => path.join(ROOT, "app", skupina, cesta.replace(/^\//, ""), "page.tsx"))
+    .find((f) => fs.existsSync(f));
+  if (!file) return {};
   const src = fs.readFileSync(file, "utf8");
   const blok = src.match(/export const metadata[^=]*=\s*\{([\s\S]*?)\n\};/)?.[1] ?? "";
   const str = (klic) => {

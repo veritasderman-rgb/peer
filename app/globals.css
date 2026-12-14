@@ -25,7 +25,8 @@
   --f-body: var(--font-roboto), Helvetica, Arial, sans-serif;
   --f-data: var(--font-roboto-condensed), var(--font-roboto), Helvetica, Arial, sans-serif;
 
-  --s-1: 0.875rem;
+  --s-1: 0.875rem; /* 14 px: jen popisky, zdroje a drobný tisk */
+  --s-text: 1rem; /* 16 px: souvislý text v kartách a boxech (věty a odstavce), ať se dá číst i na telefonu */
   --s0: 1.125rem;
   --s1: 1.3rem;
   --s2: 1.75rem;
@@ -48,7 +49,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 /* cíl odkazu s # nemá zajet pod lepicí hlavičku */
-[id] { scroll-margin-top: 5rem; }
+[id] { scroll-margin-top: calc(var(--hlavicka, 3.6rem) + 1.25rem); }
 body {
   margin: 0;
   background: var(--paper);

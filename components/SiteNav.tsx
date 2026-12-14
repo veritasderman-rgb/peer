@@ -53,9 +53,21 @@ export function SiteNav() {
       document.removeEventListener("keydown", esc);
     };
   }, [vice]);
+  /* Výška hlavičky jako CSS proměnná --hlavicka: podle ní se pod hlavičku lepí lišta „Na této stránce“
+     a odsazují cíle odkazů s #. Při rozbaleném menu na telefonu se neměří (hlavička je dočasně vyšší). */
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || open) return;
+    const zmer = () => document.documentElement.style.setProperty("--hlavicka", `${el.offsetHeight}px`);
+    zmer();
+    const ro = new ResizeObserver(zmer);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
   const viceAktivni = dalsi.some((p) => jeAktivni(pathname, p.href));
   return (
-    <header className={styles.header}>
+    <header ref={headerRef} className={styles.header}>
       <div className={`wrap ${styles.inner}`}>
         <Link href="/" className={styles.brand}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

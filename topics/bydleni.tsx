@@ -76,6 +76,9 @@ export const bydleni: TopicConfig = {
       },
       { typ: "index", title: "Ceny bytů, nájmy a příjmy domácností 2014–2025" },
     ],
+    /* video uvádí +246 % a +86 %, graf +188 % a +82 %: obojí je ze studie, jen jde o jiné ukazatele */
+    poznamka:
+      "Graf ukazuje realizované kupní ceny bytů (index 288, tedy +188 %) a čisté příjmy domácností (+82 %) od roku 2014 podle ČSÚ. Video mluví o jiných ukazatelích ze stejné kapitoly studie: průměrná nabídková cena za m² vzrostla za posledních deset let o 246 % a průměrná hrubá mzda o 86 %.",
   },
   pribehNadpis: "Byt, na který se nedá našetřit",
   steps,

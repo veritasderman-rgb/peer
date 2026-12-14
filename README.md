@@ -48,7 +48,8 @@ Totéž běží v GitHub Actions (`.github/workflows/ci.yml`): testy při každ�
 
 | Cesta | Co je v ní |
 |---|---|
-| `app/` | stránky (App Router): `/`, `/bydleni`, `/kdo-je-kdo` |
+| `app/` | stránky (App Router). České stránky jsou ve skupině `app/(cs)/`, anglická `/en` v `app/(en)/` (kvůli `<html lang>`); skupina se do adresy nepropisuje. Sdílecí obrázky, `robots`, `sitemap` a `llms.txt` leží přímo v `app/` |
+| `data/datumy.json` | data zveřejnění a poslední změny témat a kapitol pro strukturovaná data a sitemapu; po úpravě obsahu `npm run datumy` a commit |
 | `components/` | značky garantů a piktogramy témat (`Garant`, `GarantBubble`, `GarantSvg`, `Piktogram`), grafy (`BarChart`, `Donut`, `IndexChart`, `BigNumber`), kalkulačky, scrollytelling (`Story`), řetězec příčin (`Spirala`), opatření, plné znění, slovník |
 | `public/garanti/` | statické SVG značek garantů; generuje `scripts/export-garanti.mjs`, data v `lib/garanti.ts` |
 | `data/bydleni.json` | všechna čísla kapitoly 1.1 se zdroji; z něj čtou text, grafy i kalkulačky |

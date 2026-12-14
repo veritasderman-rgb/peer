@@ -2,6 +2,7 @@ import type { TopicConfig } from "./topics";
 import { SITE_NAME, SITE_URL, ORG, abs, media } from "./site";
 import { scripts } from "@/video/scripts";
 import { FPS, buildTimeline } from "@/video/timeline";
+import { datumy } from "./datumy";
 
 /* Objekty JSON-LD pro web (WebSite, Organization) a pro stránku tématu (Article + VideoObject + Breadcrumb).
    Garant kapitoly je autor; vydavatel je PEER. Přepis videa se dává do VideoObject, ať ho vyhledávače
@@ -52,6 +53,9 @@ export function topicJsonLd(t: TopicConfig) {
       isPartOf: { "@id": `${SITE_URL}/#web` },
       about: `Hospodářská strategie 2026–2035, kapitola ${t.kapitola}`,
       keywords: [t.kratkyNazev, "hospodářská strategie", "PEER", "Piráti"].join(", "),
+      ...(datumy.temata[t.slug]
+        ? { datePublished: datumy.temata[t.slug].zverejneno, dateModified: datumy.temata[t.slug].zmeneno }
+        : {}),
     },
     {
       "@type": "BreadcrumbList",

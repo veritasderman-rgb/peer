@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
 import { topics } from "@/topics";
-import { abs, media } from "@/lib/site";
+import { SITE_URL, abs, media } from "@/lib/site";
+import { datumy } from "@/lib/datumy";
 import { kapitoly } from "@/lib/strategie";
 import { RUBRIKA_CESTA, cestaKomentare, serazeneKomentare } from "@/lib/komentare";
 
-/* Sitemapa: úvodka, přehledové stránky a všech 14 témat (s obrázky a videi, ať je indexují i vyhledávače videí). */
+/* Sitemapa: úvodka, přehledové stránky a všech 14 témat (s obrázky a videi, ať je indexují i vyhledávače videí).
+   Témata a kapitoly plného znění mají skutečné datum poslední změny obsahu (data/datumy.json), ostatní čas buildu.
+   Úvodka je bez lomítka na konci, stejně jako její canonical. */
+const den = (iso?: string) => (iso ? new Date(iso) : undefined);
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const staticke: { path: string; priority: number }[] = [
@@ -24,10 +28,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/hledat", priority: 0.4 },
   ];
   return [
-    ...staticke.map((s) => ({ url: abs(s.path), lastModified, changeFrequency: "weekly" as const, priority: s.priority })),
+    ...staticke.map((s) => ({
+      url: s.path === "/" ? SITE_URL : abs(s.path),
+      lastModified:
+        (s.path === "/strategie" ? den(datumy.strategie) : den(datumy.kapitoly[s.path.replace(/^\/strategie\//, "")])) ?? lastModified,
+      changeFrequency: "weekly" as const,
+      priority: s.priority,
+    })),
     ...topics.map((t) => ({
       url: abs(`/${t.slug}`),
-      lastModified,
+      lastModified: den(datumy.temata[t.slug]?.zmeneno) ?? lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.9,
       images: [abs(`/${t.slug}/opengraph-image`)],

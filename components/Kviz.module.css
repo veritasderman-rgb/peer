@@ -49,15 +49,15 @@
 .stitek { font-family: var(--f-data); font-size: var(--s-1); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; color: var(--river); }
 .kartaNadpis { font-size: var(--s1); }
 .hodnota { font-size: var(--s2); line-height: 1; overflow-wrap: anywhere; }
-.poznamka { font-size: var(--s-1); line-height: 1.5; }
+.poznamka { font-size: var(--s-text); line-height: 1.5; }
 .zdroj { line-height: 1.45; overflow-wrap: anywhere; }
 .pole { font-family: var(--f-data); }
 .odkaz { font-family: var(--f-data); font-weight: 700; font-size: var(--s-1); justify-self: start; }
 
 .stoji { padding: 1.1rem 1.15rem; display: grid; gap: 0.7rem; border-top: 6px solid var(--alert); min-width: 0; }
 .stojiNadpis { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: var(--s2); line-height: 1.05; }
-.stojiUvod { font-size: var(--s-1); max-width: var(--prose); }
-.stojiSeznam { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.7rem; font-size: var(--s-1); line-height: 1.5; }
+.stojiUvod { font-size: var(--s-text); max-width: var(--prose); }
+.stojiSeznam { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.7rem; font-size: var(--s-text); line-height: 1.5; }
 .proc { display: block; font-family: var(--f-data); font-weight: 700; }
 .kolik { display: inline-block; margin-left: 0.4rem; padding: 0 0.4rem; border-radius: 0; background: var(--alert-soft); font-weight: 700; font-size: 0.95em; }
 .stojiZdroj { display: block; overflow-wrap: anywhere; }
