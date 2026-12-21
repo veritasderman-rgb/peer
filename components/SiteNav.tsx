@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./SiteNav.module.css";
 import { HledaniBox } from "@/components/HledaniBox";
+import { jeAktivni } from "@/lib/navigace";
 
 /* Hlavní menu jen s tím, kam míří většina lidí; zbytek je pod „Více“ a celý v patičce. */
 const polozky = [
@@ -23,8 +24,6 @@ const dalsi = [
   { href: "/o-webu", label: "O webu" },
   { href: "/en", label: "English" },
 ];
-
-const jeAktivni = (pathname: string, href: string) => href !== "/#temata" && (pathname === href || pathname.startsWith(href + "/"));
 
 /* Hlavička: na počítači pět odkazů v řadě a rozbalovací „Více“, na telefonu tlačítko Menu
    a pod ním všechny odkazy včetně těch z „Více“. Obě nabídky se zavřou po přechodu na jinou stránku,

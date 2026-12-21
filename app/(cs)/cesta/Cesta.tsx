@@ -1,4 +1,3 @@
-import Link from "next/link";
 import osa from "@/data/osa.json";
 import { CasovaOsa, type Milnik } from "@/components/CasovaOsa";
 import styles from "./page.module.css";

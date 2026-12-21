@@ -4,7 +4,7 @@ import { GarantSvg, popisMluvciho } from "../components/GarantSvg";
 import { jmenoMluvciho, type Mluvci } from "../lib/garanti";
 import { fitSize, textWidth } from "./measure";
 import { C, F, type Layout } from "./theme";
-import { activeSegment, XFADE, type SceneId, type Segment } from "./timeline";
+import { activeSegment, XFADE, type Segment } from "./timeline";
 
 /* ---------- layout ---------- */
 
