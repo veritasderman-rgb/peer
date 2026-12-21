@@ -218,7 +218,11 @@ export default function ProMediaPage() {
           <div className={`card ${styles.dlBox}`}>
             <h3>Sdílecí obrázky (1200 × 630)</h3>
             <ul>
-              <li><a href="/opengraph-image">Výchozí obrázek webu</a></li>
+              <li>
+                {/* obrázek z route handleru, ne stránka: Link by se ho snažil přednačíst */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/opengraph-image">Výchozí obrázek webu</a>
+              </li>
               {topics.map((t) => (
                 <li key={t.slug}>
                   <a href={`/${t.slug}/opengraph-image`}>

@@ -26,12 +26,11 @@ function splitLabel(text: string): string[] {
 
 export function Donut({ parts, centerValue, centerLabel, title, source }: DonutProps) {
   const total = parts.reduce((a, p) => a + p.value, 0);
-  let acc = 0;
+  const delky = parts.map((p) => (p.value / total) * C);
   const arcs = parts.map((p, i) => {
-    const len = (p.value / total) * C;
+    const len = delky[i];
     const gap = Math.min(3, len * 0.2);
-    const arc = { ...p, color: p.color ?? DEFAULTS[i % DEFAULTS.length], len, gap, start: acc, pct: Math.round((p.value / total) * 100) };
-    acc += len;
+    const arc = { ...p, color: p.color ?? DEFAULTS[i % DEFAULTS.length], len, gap, start: delky.slice(0, i).reduce((a, d) => a + d, 0), pct: Math.round((p.value / total) * 100) };
     return arc;
   });
   const lines = splitLabel(centerLabel);

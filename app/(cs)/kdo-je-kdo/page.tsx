@@ -5,7 +5,6 @@ import { Garant } from "@/components/Garant";
 import { JsonLd } from "@/components/JsonLd";
 import { TymFoto } from "@/components/TymFoto";
 import { Socialni } from "@/components/Socialni";
-import tym from "@/data/tym.json";
 import { garantPodleJmena } from "@/lib/garanti";
 import { abs } from "@/lib/site";
 import { clenove, odkazyClena } from "@/lib/tym";

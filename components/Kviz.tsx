@@ -58,7 +58,7 @@ export function Kviz({ data, url, nazvy }: Props) {
     nacti();
     window.addEventListener("hashchange", nacti);
     return () => window.removeEventListener("hashchange", nacti);
-  }, []);
+  }, [prumer]);
 
   /* po přepnutí pohledu přesunout fokus, ať čtečka i klávesnice začnou nahoře */
   useEffect(() => {
