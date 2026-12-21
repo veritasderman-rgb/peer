@@ -32,7 +32,7 @@ export function RangeField({ id, label, value, min, max, step, inputStep, unit, 
           id={`${id}-num`}
           className={`${s.number} num`}
           type="number"
-          inputMode="numeric"
+          inputMode={Number.isInteger(inputStep ?? step) ? "numeric" : "decimal"}
           min={min}
           max={max}
           step={inputStep ?? step}
