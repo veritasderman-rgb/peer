@@ -24,7 +24,7 @@ const dalsi = [
   { href: "/en", label: "English" },
 ];
 
-const jeAktivni = (pathname: string, href: string) => href !== "/#temata" && pathname.startsWith(href);
+const jeAktivni = (pathname: string, href: string) => href !== "/#temata" && (pathname === href || pathname.startsWith(href + "/"));
 
 /* Hlavička: na počítači pět odkazů v řadě a rozbalovací „Více“, na telefonu tlačítko Menu
    a pod ním všechny odkazy včetně těch z „Více“. Obě nabídky se zavřou po přechodu na jinou stránku,
