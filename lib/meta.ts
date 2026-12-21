@@ -26,7 +26,13 @@ export const JAZYKY = { cs: "/", en: "/en", "x-default": "/" };
    app/en/opengraph-image.tsx. Leží mimo skupiny (cs) a (en) schválně: uvnitř skupiny by Next přidal k adrese
    obrázku hash a /opengraph-image i /<téma>/opengraph-image (odkazy v sitemapě, podkladech pro média
    a ve sdílených příspěvcích) by přestaly platit. Stránky proto obrázek uvádějí výslovně. */
-const sdileciObrazek = (url: string, alt: string) => ({ url, width: 1200, height: 630, alt, type: "image/png" });
+/* Na náhledu pull requestu musí og:image mířit na náhled: relativní cestu by Next doplnil z metadataBase,
+   tedy z produkce, kde je starý obrázek (u nové stránky žádný). Kanonické odkazy a og:url zůstávají produkční. */
+export function zakladObrazku(env: Record<string, string | undefined> = process.env) {
+  const host = env.VERCEL_ENV === "preview" ? env.VERCEL_BRANCH_URL || env.VERCEL_URL : undefined;
+  return host ? `https://${host}` : "";
+}
+const sdileciObrazek = (url: string, alt: string) => ({ url: `${zakladObrazku()}${url}`, width: 1200, height: 630, alt, type: "image/png" });
 const VYCHOZI_OBRAZEK = sdileciObrazek("/opengraph-image", "Česko má na víc! Hospodářská strategie PEER vysvětlená pro lidi");
 
 /* openGraph stránky. Next objekt openGraph z layoutu nedědí po položkách: jakmile ho stránka nastaví, přepíše

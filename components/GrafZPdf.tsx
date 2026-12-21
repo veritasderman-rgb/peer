@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { bezpecneSvg } from "@/lib/bezpecne-svg";
 import styles from "./GrafZPdf.module.css";
 
 type Props = { src: string; svg?: string; titulek: string; data: string; sirka: number; vyska: number; alt: string };
@@ -47,12 +48,15 @@ export function GrafZPdf({ src, svg, titulek, data, sirka, vyska, alt }: Props) 
         fetch(svg)
           .then((res) => (res.ok ? res.text() : Promise.reject(new Error(String(res.status)))))
           .then((text) => {
-            if (zruseno || !text.trimStart().startsWith("<svg")) return;
+            if (zruseno) return;
             const holder = el.querySelector<HTMLDivElement>("[data-svg]");
             if (!holder) return;
-            holder.innerHTML = text;
-            const koren = holder.querySelector("svg");
-            if (!koren) return;
+            const koren = bezpecneSvg(text);
+            if (!koren) {
+              el.dataset.videt = "1";
+              return;
+            }
+            holder.replaceChildren(koren);
             koren.setAttribute("aria-hidden", "true");
             koren.setAttribute("focusable", "false");
             const vb = koren.viewBox.baseVal;
