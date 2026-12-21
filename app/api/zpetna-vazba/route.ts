@@ -46,6 +46,14 @@ function adresa(h: Headers): string {
 /* Hodnoty do titulku a Markdownu issue: bez konců řádků, řídicích a neviditelných formátovacích znaků. */
 const jedenRadek = (s: string) => s.replace(/[\p{Cc}\p{Zl}\p{Zp}]+/gu, " ").replace(/\p{Cf}/gu, "").trim();
 
+/* Text od návštěvníka nesmí v issue nikoho zmínit, odkázat ani načíst. V těle je proto v bloku kódu s plotem delším,
+   než je nejdelší řada zpětných apostrofů uvnitř; za každé @ se navíc vkládá neviditelná mezera (i do titulku). */
+const bezZminek = (s: string) => s.replace(/@/g, "@\u200B");
+function blokKodu(s: string): string {
+  const plot = "`".repeat(Math.max(2, ...(s.match(/`+/g) ?? []).map((r) => r.length)) + 1);
+  return `${plot}\n${bezZminek(s)}\n${plot}`;
+}
+
 const chyba = (status: number, text: string) => Response.json({ ok: false, chyba: text }, { status });
 
 function retezec(v: unknown, max: number, pole: string): { ok: true; v?: string } | { ok: false; chyba: string } {
@@ -76,14 +84,17 @@ async function uloz(z: Zaznam, ua: string) {
     if (!m) throw new Error("NEXT_PUBLIC_REPO_URL není adresa repa na GitHubu");
     const [, owner, repo] = m;
     const kde = z.stranka.replace(/^\//, "") || "uvod";
+    const udaje = [
+      `Stránka: ${z.stranka}`,
+      z.id ? `ID: ${z.id}` : "",
+      z.hodnota ? `Hodnota: ${z.hodnota}` : "",
+      `Prohlížeč: ${jedenRadek(zaznam.ua)}`,
+    ].filter(Boolean);
     const radky = [
       `**Typ:** ${z.typ}`,
-      `**Stránka:** ${z.stranka}`,
-      z.id ? `**ID:** ${z.id}` : "",
-      z.hodnota ? `**Hodnota:** ${z.hodnota}` : "",
       `**Kdy:** ${zaznam.kdy}`,
-      `**Prohlížeč:** ${zaznam.ua}`,
-      z.text ? `\n${z.text.replace(/^/gm, "> ")}` : "",
+      `\n**Údaje od odesílatele:**\n${blokKodu(udaje.join("\n"))}`,
+      z.text ? `\n**Text:**\n${blokKodu(z.text)}` : "",
     ].filter(Boolean);
     const r = await fetch(`https://api.github.com/repos/${owner}/${repo.replace(/\.git$/, "")}/issues`, {
       method: "POST",
@@ -94,7 +105,7 @@ async function uloz(z: Zaznam, ua: string) {
         "user-agent": "cesko-ma-na-vic",
       },
       body: JSON.stringify({
-        title: `[${z.typ}] ${kde}`.slice(0, 120),
+        title: bezZminek(`[${z.typ}] ${kde}`).slice(0, 120),
         body: radky.join("\n"),
         labels: ["zpetna-vazba", z.typ],
       }),
