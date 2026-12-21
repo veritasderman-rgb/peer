@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -6,12 +7,13 @@ import stavy from "@/data/overeni.json";
 import { Overeni } from "@/components/Overeni";
 import { GARANTI } from "@/lib/garanti";
 import { nactiOvereni, type StavOvereni } from "@/lib/overeni";
+import { COOKIE_OVERENI, maPristup } from "@/lib/overeni-pristup";
 import styles from "./page.module.css";
 
 /* Skrytá stránka pro garanty kapitol: body z docs/k-overeni.md, stav z data/overeni.json, formuláře posílají
    na /api/zpetna-vazba (typ "overeni"). Není v navigaci, sitemapě ani llms.txt a má noindex.
-   Přístup: když je nastavená proměnná OVERENI_KLIC, pustí se jen ?klic=<hodnota>, jinak 404;
-   bez proměnné je stránka otevřená (vývoj) a ukáže varování. */
+   Přístup: jen s podepsanou cookie, kterou po otevření odkazu ?klic=<OVERENI_KLIC> nastaví proxy.ts; jinak 404.
+   Bez proměnné OVERENI_KLIC je v produkci vždy 404, při vývoji je stránka otevřená a ukáže varování. */
 export const metadata: Metadata = {
   title: "Ověření pro garanty",
   robots: { index: false, follow: false },
@@ -55,14 +57,10 @@ function Inline({ text }: { text: string }): ReactNode {
   });
 }
 
-export default async function OvereniPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
-}) {
+export default async function OvereniPage() {
   const klic = process.env.OVERENI_KLIC;
-  const zadany = (await searchParams).klic;
-  if (klic && zadany !== klic) notFound();
+  const cookie = (await cookies()).get(COOKIE_OVERENI)?.value;
+  if (!maPristup({ klic, cookie, produkce: process.env.NODE_ENV === "production", ted: Date.now() })) notFound();
 
   const sekce = nactiOvereni();
   const pocet = sekce.reduce((n, s) => n + s.polozky.length, 0);

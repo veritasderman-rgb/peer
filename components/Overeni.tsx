@@ -103,6 +103,11 @@ export function Overeni({
           text: txt ? `${kdo}: ${txt}` : kdo,
         }),
       });
+      if (r.status === 401) {
+        setChyba("Přihlášení vypršelo. Otevři znovu odkaz, který máš v e-mailu.");
+        setStav(predtim === "oprava" ? "oprava" : "nabidka");
+        return;
+      }
       if (!r.ok) throw new Error(String(r.status));
       const o: Odeslano = { hodnota, kdo };
       pis(klic(id), JSON.stringify(o));

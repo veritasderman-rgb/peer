@@ -10,12 +10,15 @@ const AI_ROBOTI = [
   "Google-Extended", "Applebot-Extended", "CCBot",
 ];
 
-/* Vše je veřejné; vyhledávače a asistenti dostanou i llms.txt (viz app/llms.txt/route.ts). */
+/* Skrytá stránka pro garanty. Zákaz musí být u obou skupin: jmenovaný robot se řídí jen tou svou. */
+const ZAKAZANO = "/overeni";
+
+/* Vše ostatní je veřejné; vyhledávače a asistenti dostanou i llms.txt (viz app/llms.txt/route.ts). */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: AI_ROBOTI, allow: "/" },
+      { userAgent: "*", allow: "/", disallow: ZAKAZANO },
+      { userAgent: AI_ROBOTI, allow: "/", disallow: ZAKAZANO },
     ],
     sitemap: abs("/sitemap.xml"),
   };
