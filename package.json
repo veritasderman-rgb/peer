@@ -33,7 +33,7 @@
     "@remotion/cli": "4.0.551",
     "@remotion/fonts": "4.0.551",
     "@remotion/renderer": "4.0.551",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vercel/blob": "^2.8.2",
