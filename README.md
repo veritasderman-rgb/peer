@@ -169,8 +169,10 @@ formulář „Potvrzuji“ / „Opravit“, který posílá `POST /api/zpetna-va
 `id` bodu, `hodnota` `potvrzeno` | `opraveno` a `text` ve tvaru `<jméno>: <poznámka>`. Tlačítko „Potvrdit celou kapitolu“
 posílá jeden záznam s `id` sekce. Stránka má `noindex`, není v navigaci, sitemapě ani `llms.txt`.
 
-- **Přístup:** je-li nastavená proměnná `OVERENI_KLIC`, stránka se otevře jen na `/overeni?klic=<hodnota>`, jinak je 404.
-  Bez proměnné je stránka otevřená a ukazuje žluté varování.
+- **Přístup:** garant otevře odkaz `/overeni?klic=<hodnota OVERENI_KLIC>`. `proxy.ts` klíč ověří, nastaví na 30 dní podepsanou
+  `httpOnly` cookie a přesměruje na `/overeni` bez klíče; bez platné cookie je stránka 404 a API vrací pro `typ: "overeni"` 401.
+  Změna `OVERENI_KLIC` odhlásí všechny. Bez proměnné je stránka v produkci (i v náhledech na Vercelu) vždy 404,
+  při vývoji (`npm run dev`) otevřená se žlutým varováním.
 - **Id bodu** = id sekce (slug nadpisu, např. `1-1-bydleni`) + šestiznakový hash textu bodu (`1-1-bydleni-1yjmes`). Přeskládání
   bodů stavy nerozbije; přepsání znění bodu dá nové id a bod se vrátí do stavu „čeká“. Id je u každého bodu vidět na stránce.
 - **Stavy** jsou v `data/overeni.json`: `{ "<id>": { "stav": "potvrzeno" | "opraveno" | "sporne", "kdo": "Jméno", "kdy": "RRRR-MM-DD", "poznamka"?: "…" } }`.
