@@ -9,6 +9,9 @@ on:
     - cron: "0 6 * * 1" # pondělí 06:00 UTC: kontrola externích odkazů
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     if: github.event_name != 'schedule'
