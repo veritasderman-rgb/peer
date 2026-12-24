@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "motion": "^14.3.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0"
